@@ -9,7 +9,7 @@ Update this file in the same change as the work it describes. Plan lives in `PLA
 - [x] 0.1 Scaffold Vite + React + TS; React Router 8, R3F 9, drei 10, three 0.188 installed; oxlint for linting (Prettier deliberately not added yet). `npm run build` and `npm run lint` pass. Note: single 1.2 MB JS chunk (three.js); fix with lazy-loaded viewer in Phase 4
 - [x] 0.2 `git init`, `.gitignore`, pre-commit size/secret check (`scripts/check-staged.mjs` via `.githooks`, enabled with `core.hooksPath`)
 - [x] 0.3 Base path `/lacunae/` (overridable via `VITE_BASE`); Router basename wired to `import.meta.env.BASE_URL`
-- [~] 0.4 GitHub repo `rolyhudson/lacunae` exists, public, empty (renamed from `lacunae-site`); `origin` set locally. To do: first push, Pages via Actions workflow, Settings -> Pages -> Source = GitHub Actions
+- [~] 0.4 GitHub repo `rolyhudson/lacunae` public; first push done; `.github/workflows/deploy.yml` added (lint, build, 404.html fallback, 25 MB budget, deploy). **Owner:** Settings -> Pages -> Source = "GitHub Actions" (workflow fails at deploy until set)
 - Local folder is still named `lacunae-site`; the repo and package are `lacunae`. Rename the folder later if wanted (update paths in `PLAN.md` and `CLAUDE.md`)
 - [ ] 0.5 Blank site deploys from CI (exit)
 
