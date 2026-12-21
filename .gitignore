@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# --- Lacunae hard rules (see CLAUDE.md) ---
+# Legacy source material must never land in this repo
+source/
+S3-dump/
+legacy/
+# Server code, credentials and junk from the old site
+*.php
+.htaccess
+error_log
+*.exe
+*.crdownload
+*.pem
+*.key
+# Raw climate data (lives in the separate climate repos)
+*.epw
+results/
+CentroCiclistaBoyacense/
+# Scratch
+.claude/settings.local.json
+
+# Private working notes
+CLAUDE.local.md
