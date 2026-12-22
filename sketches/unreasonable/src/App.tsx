@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { BANDS, PROJECTS, type BandId } from '../../plausible/src/projects'
 import { SIZES, fmtSize } from './sizes'
+import { Card } from './Card'
 
 // One continuous zoom, 20 cm to 3,000 km. Scroll maps to log10 of the frame width through a
 // content-weighted warp (built below ITEMS): scales with projects in view get more scroll, empty ones less.
@@ -88,8 +89,25 @@ function presence(s: number, w: number) {
 }
 
 interface Geo { bowl: Float32Array | null; sg50: Float32Array | null }
+// What draw() put where, for click hit-testing: label rows pick one project, squares pick a size group.
+type Hit = { kind: 'label'; item: Item; x: number; y: number; w: number; h: number } | { kind: 'square'; group: number; cx: number; cy: number; half: number }
 
-function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string, wash: string, hi: number | null) {
+function hitTest(hits: Hit[], x: number, y: number): { group: number; item: Item | null } | null {
+  for (const h of hits) if (h.kind === 'label' && x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return { group: h.item.group, item: h.item }
+  const squares = hits.filter((h): h is Extract<Hit, { kind: 'square' }> => h.kind === 'square')
+  // Nearest edge within 10 px wins; otherwise the smallest square containing the point.
+  let best: { group: number; d: number } | null = null
+  for (const q of squares) {
+    const d = Math.abs(Math.max(Math.abs(x - q.cx), Math.abs(y - q.cy)) - q.half)
+    if (d <= 10 && (!best || d < best.d)) best = { group: q.group, d }
+  }
+  if (best) return { group: best.group, item: null }
+  const inside = squares.filter((q) => Math.abs(x - q.cx) <= q.half && Math.abs(y - q.cy) <= q.half).sort((a, b) => a.half - b.half)
+  return inside.length ? { group: inside[0].group, item: null } : null
+}
+
+function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string, wash: string, hi: number | null): Hit[] {
+  const hits: Hit[] = []
   ctx.clearRect(0, 0, w, h)
   const px = (Math.min(w, h) * 0.78) / frameM // pixels per metre
   const cx = w / 2
@@ -154,6 +172,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: numbe
     ctx.setLineDash(measured ? [] : [5, 4])
     ctx.strokeRect(cx - half, cy - half, half * 2, half * 2)
     ctx.setLineDash([])
+    if (a > 0.3) hits.push({ kind: 'square', group: g, cx, cy, half })
     const r = s / frameM
     if (r < 0.1 || r > 1.25) continue
     // Alternate groups label inside the top edge or outside the bottom edge, so nested squares don't collide.
@@ -166,22 +185,29 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: numbe
     y += 18
     ctx.font = '800 15px "Arial Narrow", Arial, sans-serif'
     for (const it of items.sort((p, q) => p.year - q.year)) {
-      label(`${it.year}  ${it.title.toUpperCase()}  ${it.model ? '(measured)' : '\u2248 ' + fmtSize(it.size)}`, x, y)
+      const t = `${it.year}  ${it.title.toUpperCase()}  ${it.model ? '(measured)' : '\u2248 ' + fmtSize(it.size)}`
+      label(t, x, y)
+      hits.push({ kind: 'label', item: it, x, y, w: ctx.measureText(t).width, h: 17 })
       y += 18
     }
   }
   ctx.globalAlpha = 1
+  return hits
 }
+
+const groupItems = (g: number) => ITEMS.filter((i) => i.group === g).sort((a, b) => a.year - b.year)
 
 export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const geo = useRef<Geo>({ bowl: null, sg50: null })
+  const [geo, setGeo] = useState<Geo>({ bowl: null, sg50: null })
   const [frameM, setFrameM] = useState(() => (STILL > 0 ? STILL : 10 ** LOG_MIN))
   const [missing, setMissing] = useState(false)
-  const [loaded, setLoaded] = useState(0)
   const [hi, setHi] = useState<number | null>(null) // index into STRIP: hovered or focused tick
   const [cursor, setCursor] = useState(0) // roving tab stop within the strip
   const ticks = useRef<(HTMLButtonElement | null)[]>([])
+  const hits = useRef<Hit[]>([])
+  const [card, setCard] = useState<{ group: number; item: Item | null } | null>(null)
+  const opener = useRef<HTMLElement | null>(null) // focus returns here when the card closes
 
   // Scroll drives the zoom.
   useEffect(() => {
@@ -209,7 +235,7 @@ export default function App() {
   // Real geometry: bowl mesh vertices (plan = x, y) and SG50 step 4 linework (plan = x, z).
   useEffect(() => {
     Promise.all([f32('bowl/bowl.pos.bin'), f32('sg50/step-04.pos.bin')]).then(
-      ([bowl, sg50]) => { geo.current = { bowl, sg50 }; setLoaded(1) },
+      ([bowl, sg50]) => setGeo({ bowl, sg50 }),
       () => setMissing(true),
     )
   }, [])
@@ -224,8 +250,23 @@ export default function App() {
     const ctx = c.getContext('2d')!
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     const css = getComputedStyle(document.documentElement)
-    draw(ctx, w, h, frameM, geo.current, css.getPropertyValue('--ink').trim(), css.getPropertyValue('--wash').trim() || '#ececec', hi === null ? null : STRIP[hi].it.group)
-  }, [frameM, loaded, hi])
+    const lit = card ? card.group : hi === null ? null : STRIP[hi].it.group // open card wins over hover
+    hits.current = draw(ctx, w, h, frameM, geo, css.getPropertyValue('--ink').trim(), css.getPropertyValue('--wash').trim() || '#ececec', lit)
+  }, [frameM, geo, hi, card])
+
+  const openCard = (group: number, item: Item | null, from: HTMLElement | null) => {
+    if (!card) opener.current = from
+    const all = groupItems(group)
+    setCard({ group, item: item ?? (all.length === 1 ? all[0] : null) })
+  }
+  const closeCard = () => {
+    setCard(null)
+    opener.current?.focus()
+  }
+  const at = (e: React.MouseEvent) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    return hitTest(hits.current, e.clientX - r.left, e.clientY - r.top)
+  }
 
   const band = bandFor(frameM)
   const visible = ITEMS.filter((i) => presence(i.size, frameM) > 0.6)
@@ -258,7 +299,14 @@ export default function App() {
           <span className="tag">Unreasonable sketch: one continuous zoom</span>
         </header>
 
-        <canvas ref={canvas} className="world" aria-hidden="true" />
+        {/* Pointer path to the cards; the keyboard path is the time strip (Enter opens the same card). */}
+        <canvas
+          ref={canvas}
+          className="world"
+          aria-hidden="true"
+          onClick={(e) => { const t = at(e); if (t) openCard(t.group, t.item, null); else if (card) closeCard() }}
+          onMouseMove={(e) => { e.currentTarget.style.cursor = at(e) ? 'pointer' : '' }}
+        />
 
         <div className="hud" aria-live="polite">
           <p className="eyebrow">Frame</p>
@@ -289,7 +337,7 @@ export default function App() {
               onMouseEnter={() => setHi(i)}
               onFocus={() => { setHi(i); setCursor(i) }}
               onBlur={() => setHi(null)}
-              onClick={() => flyTo(frameFor(it))}
+              onClick={(e) => { flyTo(frameFor(it)); openCard(it.group, it, e.currentTarget) }}
             />
           ))}
           {hi !== null && (
@@ -302,6 +350,16 @@ export default function App() {
           ))}
         </div>
       </div>
+
+      {card && (
+        <Card
+          items={groupItems(card.group)}
+          pick={card.item}
+          geo={geo}
+          onPick={(it) => setCard({ group: card.group, item: it ? ITEMS.find((i) => i.title === it.title)! : null })}
+          onClose={closeCard}
+        />
+      )}
 
       {/* Text equivalent of the canvas, and the no-canvas fallback. */}
       <section className="sr">

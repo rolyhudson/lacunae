@@ -28,7 +28,24 @@
 .time .tip { position: absolute; bottom: 100%; margin-bottom: 0.35rem; font: 0.75rem var(--mono); white-space: nowrap; background: var(--paper); border: 1px solid var(--rule); padding: 0.2rem 0.45rem; pointer-events: none; }
 .time .yr { position: absolute; bottom: 0; font: 0.7rem var(--mono); color: var(--grey); border-left: 1px solid var(--grey); padding-left: 0.25rem; }
 
+/* Preview card: docked bottom left, above the time strip. */
+.card { position: fixed; left: 1.5rem; bottom: 4.75rem; z-index: 2; width: min(24rem, calc(100vw - 3rem)); max-height: calc(100vh - 12rem); overflow: auto; background: var(--paper); border: var(--hair) solid var(--rule); padding: 1rem 1.1rem 1.1rem; }
+.card .eyebrow { margin: 0 2rem 0.4rem 0; font: 0.72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.card h2 { margin: 0 0 0.5rem; font-size: 1.5rem; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+.card .says { margin: 0 0 0.8rem; font: 0.9rem/1.4 var(--mono); }
+.card .says.todo { color: var(--grey); font-style: italic; }
+.card .plan { display: block; width: 100%; height: 9rem; margin-bottom: 0.8rem; border-top: var(--hair) solid var(--rule); }
+.card .x { position: absolute; top: 0.5rem; right: 0.5rem; width: 2rem; height: 2rem; border: 0; background: none; font-size: 1.3rem; cursor: pointer; color: var(--ink); }
+.card .acts { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.card .acts > * { font: 700 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.55rem 0.9rem; border: var(--hair) solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; }
+.card .acts .open { background: var(--ink); color: var(--paper); }
+.card .acts .open.off { background: var(--paper); color: var(--grey); border-style: dashed; cursor: default; }
+.card .pick { list-style: none; margin: 0; padding: 0; border-top: var(--hair) solid var(--rule); }
+.card .pick button { width: 100%; text-align: left; padding: 0.55rem 0; border: 0; border-bottom: var(--hair) solid var(--rule); background: none; color: var(--ink); font: 800 0.95rem 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; cursor: pointer; }
+.card .pick span { font: 0.75rem var(--mono); margin-right: 0.5rem; }
+
 @media (max-width: 700px) {
+  .card { left: 0.75rem; right: 0.75rem; width: auto; bottom: 4.25rem; }
   .stick > .jumps { top: auto; bottom: 4.5rem; right: 0.75rem; }
   .stick > .jumps button { padding: 0.45rem 0.6rem; font-size: 0.7rem; }
   .stick > .hud { left: 0.75rem; }
