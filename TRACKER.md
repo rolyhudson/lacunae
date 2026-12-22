@@ -157,5 +157,5 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | Review round 1 (one reviewer) recorded; findings mapped to proposed actions and task IDs |
 | 2026-12-22 | Claude + Roly | Round 1 findings confirmed (Powers of Ten precedent; tools link out); handoff for sketch round 2 written |
 | 2026-12-22 | Claude + Roly | LinkedIn profile logged as a copy reference; byline and post-2019 scope raised as open questions |
-| 2026-12-22 | Claude | 1.2 round 2b: interactive time strip (hover highlight, click to fly, keyboard path, hairlines) |
 | 2026-12-22 | Claude | 1.2 round 2a: non-linear zoom in the Unreasonable sketch (content-weighted scroll; dead range 22% -> 6% of the runway) |
+| 2026-12-22 | Claude | 1.2 round 2b: interactive time strip (hover highlight, click to fly, keyboard path, hairlines) |
