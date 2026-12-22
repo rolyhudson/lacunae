@@ -3,12 +3,12 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX) with Phase 0 deploy still to confirm
+**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX); Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-1. **Uncommitted work:** Phase 1 (brief, notes, `sketches/plausible`, `scripts/sketch-data.mjs`, tracker/plan edits, ~1.8 MB converted data) is on disk but not committed or pushed. `git status` shows it. Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
-2. **Pages deploy unconfirmed (0.4/0.5):** owner must set Settings -> Pages -> Source = "GitHub Actions"; then check the Actions run is green and `https://rolyhudson.github.io/lacunae/` loads. Nobody has verified the first deploy yet.
+1. **Repo state:** Phase 1 work is committed and pushed (`5377f78`). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
+2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Phase 1 remaining:** Stretch and Unreasonable sketches (same real data), test Plausible with three people, then choose or combine (gate 1.7), then design tokens (1.3).
 4. **Phase 2 can run in parallel:** start with the `.txt` parser (2.1). `scripts/sketch-data.mjs` already has a decoder for the legacy bowl JSON (face layout `[64, a, b, c, colourIndex]`) to reuse in Phase 4.
 5. **Design findings to act on** (details in `docs/design/notes.md`): only 3 of 10 SG50 steps are diffable (keep the "different layer" state); the bowl export lost its colour legend (recover from the original definition or the SIMAUD 2015 paper if possible); the pitch polygon needs labelling or exclusion; font undecided.
@@ -19,9 +19,9 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [x] 0.1 Scaffold Vite + React + TS; React Router 8, R3F 9, drei 10, three 0.188 installed; oxlint for linting (Prettier deliberately not added yet). `npm run build` and `npm run lint` pass. Note: single 1.2 MB JS chunk (three.js); fix with lazy-loaded viewer in Phase 4
 - [x] 0.2 `git init`, `.gitignore`, pre-commit size/secret check (`scripts/check-staged.mjs` via `.githooks`, enabled with `core.hooksPath`)
 - [x] 0.3 Base path `/lacunae/` (overridable via `VITE_BASE`); Router basename wired to `import.meta.env.BASE_URL`
-- [~] 0.4 GitHub repo `rolyhudson/lacunae` public; first push done; `.github/workflows/deploy.yml` added (lint, build, 404.html fallback, 25 MB budget, deploy). **Owner:** Settings -> Pages -> Source = "GitHub Actions" (workflow fails at deploy until set)
+- [x] 0.4 GitHub repo `rolyhudson/lacunae` public; `.github/workflows/deploy.yml` (lint, build, 404.html fallback, 25 MB budget, deploy); Pages source set to GitHub Actions
 - Local folder is still named `lacunae-site`; the repo and package are `lacunae`. Rename the folder later if wanted (update paths in `PLAN.md` and `CLAUDE.md`)
-- [ ] 0.5 Blank site deploys from CI (exit)
+- [x] 0.5 Blank site deploys from CI (exit): run 51036699774 green, live URL returns 200
 
 ## Phase 1: UI/UX definition (timebox ~1 week; see `docs/design/brief.md`)
 - [x] 1.1 Brief written: `docs/design/brief.md` (provocation, rules to break, constraints, three directions, kill criteria). Audience: potential clients, students, curious colleagues; byline "Lacunae" only. Style references: bruno-simon.com, iventions.com, by-kin.com
@@ -130,4 +130,5 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 |---|---|---|
 | 2026-12-21 | Claude | Surveyed legacy site (48 folders, 4.8 GB) and builder; agreed scope; created PLAN.md, TRACKER.md, CLAUDE.md. No code yet |
 | 2026-12-21 | Claude | Phase 0: scaffold, git, guard, Pages workflow; pushed to `rolyhudson/lacunae` |
-| 2026-12-22 | Claude | Phase 1: brief; Plausible sketch (`sketches/plausible`) on real SG50 and bowl data; `scripts/sketch-data.mjs`; notes in `docs/design/notes.md`. Not yet committed |
+| 2026-12-22 | Claude | Phase 1: brief; Plausible sketch (`sketches/plausible`) on real SG50 and bowl data; `scripts/sketch-data.mjs`; notes in `docs/design/notes.md` |
+| 2026-12-22 | Claude + Roly | Pages source set to GitHub Actions; first deploy green and live. Phase 0 closed |
