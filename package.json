@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sketch": "vite sketches/plausible --config vite.config.ts --base /",
+    "sketch:data": "node scripts/sketch-data.mjs",
+    "sketch:build": "vite build sketches/plausible --config vite.config.ts --base ./ --outDir ../../dist-sketch --emptyOutDir",
+    "sketch:check": "tsc -p sketches/plausible/tsconfig.json"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

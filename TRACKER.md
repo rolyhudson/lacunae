@@ -3,7 +3,17 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-21 · **Current phase:** 0 (in progress)
+**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX) with Phase 0 deploy still to confirm
+
+## Next up (handoff for a new session)
+Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
+1. **Uncommitted work:** Phase 1 (brief, notes, `sketches/plausible`, `scripts/sketch-data.mjs`, tracker/plan edits, ~1.8 MB converted data) is on disk but not committed or pushed. `git status` shows it. Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
+2. **Pages deploy unconfirmed (0.4/0.5):** owner must set Settings -> Pages -> Source = "GitHub Actions"; then check the Actions run is green and `https://rolyhudson.github.io/lacunae/` loads. Nobody has verified the first deploy yet.
+3. **Phase 1 remaining:** Stretch and Unreasonable sketches (same real data), test Plausible with three people, then choose or combine (gate 1.7), then design tokens (1.3).
+4. **Phase 2 can run in parallel:** start with the `.txt` parser (2.1). `scripts/sketch-data.mjs` already has a decoder for the legacy bowl JSON (face layout `[64, a, b, c, colourIndex]`) to reuse in Phase 4.
+5. **Design findings to act on** (details in `docs/design/notes.md`): only 3 of 10 SG50 steps are diffable (keep the "different layer" state); the bowl export lost its colour legend (recover from the original definition or the SIMAUD 2015 paper if possible); the pitch polygon needs labelling or exclusion; font undecided.
+6. **Run the sketch:** `LACUNAE_SRC=<archive> npm run sketch:data` once, then `npm run sketch`; checks: `npm run sketch:check`, `npm run lint`, `npm run build`. Headless-browser screenshots need a long virtual-time budget (software GL is slow) and an isolated profile.
+7. **Owner actions outside this repo** are in `CLAUDE.local.md` (security cleanup on the climate repos).
 
 ## Phase 0: Setup and safeguards
 - [x] 0.1 Scaffold Vite + React + TS; React Router 8, R3F 9, drei 10, three 0.188 installed; oxlint for linting (Prettier deliberately not added yet). `npm run build` and `npm run lint` pass. Note: single 1.2 MB JS chunk (three.js); fix with lazy-loaded viewer in Phase 4
@@ -13,9 +23,9 @@ Update this file in the same change as the work it describes. Plan lives in `PLA
 - Local folder is still named `lacunae-site`; the repo and package are `lacunae`. Rename the folder later if wanted (update paths in `PLAN.md` and `CLAUDE.md`)
 - [ ] 0.5 Blank site deploys from CI (exit)
 
-## Phase 1: UI/UX definition (timebox ~3 days)
-- [ ] 1.1 Brief, audience, references
-- [ ] 1.2 Visual direction: 2-3 options, pick one
+## Phase 1: UI/UX definition (timebox ~1 week; see `docs/design/brief.md`)
+- [x] 1.1 Brief written: `docs/design/brief.md` (provocation, rules to break, constraints, three directions, kill criteria). Audience: potential clients, students, curious colleagues; byline "Lacunae" only. Style references: bruno-simon.com, iventions.com, by-kin.com
+- [~] 1.2 Visual direction: three directions in `docs/design/brief.md`. Plausible (scale spine) sketched on real data in `sketches/plausible` (`npm run sketch`); Stretch and Unreasonable not started
 - [ ] 1.3 Design system v0 (tokens, light/dark, core components)
 - [ ] 1.4 Information architecture and URL scheme
 - [ ] 1.5 Wireframes (home, index, project variants, Other work, mobile)
@@ -105,16 +115,19 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-21 | SG50 viewers collapse into one step-through |
 | 2026-12-21 | Stubs go on one "Other work" page: sentence + one image, click opens image |
 | 2026-12-21 | UI to be bold and cutting edge; dedicated UI/UX phase (Phase 1) before the build |
+| 2026-12-22 | Design framed by a provocation brief: "show what a decision does, instead of what it is". Rules broken: navigation by scale (main), visible process (secondary). Phase 1 compressed to ~1 week |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
 - [ ] Prerender approach (3.1): `vite-react-ssg` vs plain SPA + 404 fallback
 - [ ] Which client names/imagery are OK to show on project pages?
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
-- [ ] Site identity: "Lacunae" branding only, or a named author byline?
+- [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
 - [ ] Domain: `lacunae.io` looks lapsed; stay on github.io?
 
 ## Session log
 | Date | Who | What |
 |---|---|---|
 | 2026-12-21 | Claude | Surveyed legacy site (48 folders, 4.8 GB) and builder; agreed scope; created PLAN.md, TRACKER.md, CLAUDE.md. No code yet |
+| 2026-12-21 | Claude | Phase 0: scaffold, git, guard, Pages workflow; pushed to `rolyhudson/lacunae` |
+| 2026-12-22 | Claude | Phase 1: brief; Plausible sketch (`sketches/plausible`) on real SG50 and bowl data; `scripts/sketch-data.mjs`; notes in `docs/design/notes.md`. Not yet committed |

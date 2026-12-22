@@ -36,7 +36,9 @@ Phases 1 and 2 run in parallel. Phase 3 needs Phase 1's design tokens. Phase 5 n
 - GitHub repo `rolyhudson/lacunae`, Pages via Actions.
 - **Exit:** blank site deploys to the Pages URL from CI.
 
-### Phase 1: UI/UX definition (short, timeboxed to ~3 days)
+### Phase 1: UI/UX definition (short, timeboxed to ~1 week)
+The design is driven by `docs/design/brief.md`: a provocation ("show what a decision does, instead of what it is"), the rules we break (navigation by scale; visible process), and three directions (Plausible, Stretch, Unreasonable). Sketches live in `sketches/`; process notes in `docs/design/notes.md`. The task list below still applies, read through that brief.
+
 Purpose: decide the look before building 22 pages. Output is decisions and one proven prototype, not a finished design.
 - **1.1 Brief and audience.** Who visits (clients, collaborators, academics, recruiters); what they should do/feel; 3 competitor or inspiration references; tone ("bold, technical, confident").
 - **1.2 Visual direction.** 2-3 divergent directions as moodboards or quick HTML sketches; pick one. Must be genuinely bold: strong typography, large imagery, motion with restraint, the 3D as the hero.

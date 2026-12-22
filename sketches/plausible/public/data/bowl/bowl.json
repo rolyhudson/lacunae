@@ -1,0 +1,11 @@
+{
+  "vertices": 33871,
+  "faces": 60015,
+  "distinctColours": 219,
+  "radius": 120.16,
+  "bboxRawUnits": [
+    193635,
+    35408,
+    228853
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "radius": 33.89,
+  "steps": [
+    {
+      "id": "step-01",
+      "date": "2015-05-04",
+      "caption": "New proposal by SUTD",
+      "segments": 3168,
+      "lengthM": 3622,
+      "comparable": false,
+      "carried": null,
+      "added": null,
+      "removed": null
+    },
+    {
+      "id": "step-02",
+      "date": "2015-05-06",
+      "caption": "Extract and fit planar, arc-based arches",
+      "segments": 760,
+      "lengthM": 1048,
+      "comparable": false,
+      "carried": 6,
+      "added": null,
+      "removed": null
+    },
+    {
+      "id": "step-03",
+      "date": "2015-05-06",
+      "caption": "Lace primary purlins between arches",
+      "segments": 1427,
+      "lengthM": 2690,
+      "comparable": true,
+      "carried": 760,
+      "added": 667,
+      "removed": 0
+    },
+    {
+      "id": "step-04",
+      "date": "2015-05-06",
+      "caption": "Lace secondary purlins between primaries",
+      "segments": 3290,
+      "lengthM": 5066,
+      "comparable": true,
+      "carried": 1427,
+      "added": 1863,
+      "removed": 0
+    },
+    {
+      "id": "step-05",
+      "date": "2015-05-08",
+      "caption": "Offset to define inner and outer surface panel outlines",
+      "segments": 5824,
+      "lengthM": 9046,
+      "comparable": true,
+      "carried": 2536,
+      "added": 3288,
+      "removed": 754
+    },
+    {
+      "id": "step-06",
+      "date": "2015-05-22",
+      "caption": "Set some arches on rotated planes",
+      "segments": 1255,
+      "lengthM": 2364,
+      "comparable": false,
+      "carried": 6,
+      "added": null,
+      "removed": null
+    },
+    {
+      "id": "step-07",
+      "date": "2015-05-23",
+      "caption": "Apply algorithm to provide cleaner nodes in the centre triangle",
+      "segments": 3639,
+      "lengthM": 5393,
+      "comparable": false,
+      "carried": 6,
+      "added": null,
+      "removed": null
+    },
+    {
+      "id": "step-08",
+      "date": "2015-05-24",
+      "caption": "Nodes manually shifted by SUTD; process adapted to read nodes from file",
+      "segments": 5693,
+      "lengthM": 6771,
+      "comparable": false,
+      "carried": 6,
+      "added": null,
+      "removed": null
+    },
+    {
+      "id": "step-09",
+      "date": "2015-06-16",
+      "caption": "Orientation vectors for primary purlins",
+      "segments": 2254,
+      "lengthM": 2814,
+      "comparable": false,
+      "carried": 6,
+      "added": null,
+      "removed": null
+    },
+    {
+      "id": "step-10",
+      "date": "2015-06-18",
+      "caption": "Orientation vectors for secondary purlins",
+      "segments": 6643,
+      "lengthM": 5323,
+      "comparable": false,
+      "carried": 6,
+      "added": null,
+      "removed": null
+    }
+  ]
+}
