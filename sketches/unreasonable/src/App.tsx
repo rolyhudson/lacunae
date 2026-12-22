@@ -299,9 +299,16 @@ export default function App() {
   return (
     <div className="zoom">
       <div className="stick">
-        <header className="mast">
-          <span className="wordmark">LACUNAE</span>
-          <span className="tag">Unreasonable sketch: one continuous zoom</span>
+        <header className="top">
+          <div className="mast">
+            <span className="wordmark">LACUNAE</span>
+            <span className="tag">Unreasonable sketch: one continuous zoom</span>
+          </div>
+          {/* Home statement (review D1). Past body of work: the dates frame it; LinkedIn wording on the second line. */}
+          <div className="statement">
+            <h1>Software that shows architects and engineers what a design decision does, from a fa&ccedil;ade panel to a country&rsquo;s climate.</h1>
+            <p>Lacunae, 2006&ndash;2019 &middot; software architecture, systems engineering and computational design for architecture, engineering and construction</p>
+          </div>
         </header>
 
         {/* Pointer path to the cards; the keyboard path is the time strip (Enter opens the same card). */}
@@ -313,6 +320,7 @@ export default function App() {
           onMouseMove={(e) => { e.currentTarget.style.cursor = at(e) ? 'pointer' : '' }}
         />
 
+        <div className="mid">
         <div className="hud" aria-live="polite">
           <p className="eyebrow">Frame</p>
           <p className="frame">{fmtSize(frameM)}</p>
@@ -328,6 +336,7 @@ export default function App() {
             </button>
           ))}
         </nav>
+        </div>
 
         <div className="time" role="group" aria-label="Projects by year, 2006 to 2019. Arrow keys move, Enter zooms to the project." onKeyDown={onStripKey} onMouseLeave={() => setHi(null)}>
           {STRIP.map(({ it, x }, i) => (
@@ -368,7 +377,7 @@ export default function App() {
 
       {/* Text equivalent of the canvas, and the no-canvas fallback. */}
       <section className="sr">
-        <h1>Lacunae work, from smallest to largest</h1>
+        <h2>Lacunae work, from smallest to largest</h2>
         <p>Now showing a frame {fmtSize(frameM)} across. In view: {visible.map((v) => v.title).join(', ') || 'nothing at this size'}.</p>
         <ol>
           {ITEMS.map((i) => (
