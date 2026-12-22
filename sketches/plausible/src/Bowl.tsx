@@ -60,7 +60,7 @@ export default function Bowl() {
         <a className="back" href="#/band/building">&larr; Building</a>
         <div className="head-text">
           <p className="eyebrow">Seating Bowl Generator &middot; 2012</p>
-          <h1 className="display says"><Nums>60015 faces, each scored for its view</Nums></h1>
+          <h1 className="display says"><Nums>About 15000 seats, each scored for its view</Nums></h1>
           <p className="lede">
             A generated stadium bowl. The colour on each face is the view quality the analysis gave it.
           </p>
@@ -69,7 +69,7 @@ export default function Bowl() {
 
       <section className="panel" aria-label="Section control">
         <div className="conseq">
-          <div className="stat"><span className="stat-n"><Nums>{fmt(meta.faces)}</Nums></span><span className="stat-l">analysed faces</span></div>
+          <div className="stat"><span className="stat-n"><Nums>{fmt(meta.faces)}</Nums></span><span className="stat-l">analysed faces (about 4 per seat)</span></div>
           <div className="stat"><span className="stat-n">{meta.distinctColours}</span><span className="stat-l">distinct result colours</span></div>
           <div className="stat"><span className="stat-n">{w} <small>&times;</small> {d}<small> m</small></span><span className="stat-l">footprint, units assumed mm</span></div>
         </div>

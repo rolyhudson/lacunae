@@ -10,7 +10,7 @@ Portfolios show the object: the render, the model, the drawing. Computational de
 Honesty limit: only some projects carry consequence data (SG50 rationalisation, seating-bowl view analysis, the Halifax daylight explorer, the climate work). The rest are objects, and the site treats them as objects. No invented numbers.
 
 ## 2. Why this, why now
-- The archive is 2005-2019 work across scales from a sheet-metal panel to a country's climate. That range is the story, and category menus hide it.
+- The archive is 2006-2019 work across scales from a sheet-metal panel to a country's climate. That range is the story, and category menus hide it.
 - Generated portfolio sites all look alike. A site built from its own geometry and data is not mistakable for a template.
 
 ## 3. The rules we break (on purpose)
@@ -40,7 +40,7 @@ Visual identity hypothesis: the archive's own look. Black linework on white, str
 |---|---|---|---|
 | **Plausible** | Scale spine | Five-band scale navigation; project pages with the shared 3D viewer; SG50 step-through with computed diffs; bowl analysis viewer | **Sketched** (`sketches/plausible`) |
 | **Stretch** | Live consequence | Drag a parameter, watch the consequence update. Bowl generator logic already runs in JS; daylight explorer would be scrubbable playback of precomputed results | **Sketched** (`sketches/stretch`) |
-| **Unreasonable** | One continuous zoom | Panel to Colombia in one scroll, with a 2005-2019 time axis and dead ends visible; probably breaks on uneven data | **Sketched** (`sketches/unreasonable`) |
+| **Unreasonable** | One continuous zoom | Panel to Colombia in one scroll, with a 2006-2019 time axis and dead ends visible; probably breaks on uneven data | **Sketched** (`sketches/unreasonable`) |
 
 The three turned out to work at different levels of the site, not as rivals; see "Layered reading" in `notes.md`.
 

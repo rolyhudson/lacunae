@@ -1,6 +1,6 @@
 # Lacunae Site: Plan
 
-Rebuild of the old Lacunae applied-research site (computational design in AEC, 2005-2019) as a modern static site.
+Rebuild of the old Lacunae applied-research site (computational design in AEC, 2006-2019) as a modern static site.
 
 - **Host:** GitHub Pages, `https://rolyhudson.github.io/lacunae/`
 - **Stack:** Vite + React + React Router + React Three Fiber (drei). TypeScript.
