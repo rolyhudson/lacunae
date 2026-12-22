@@ -3,17 +3,18 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX): sketch round 2 in progress (a to d done; a to c pushed; next is e); Phase 0 complete
+**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX): sketch round 2 in progress (a to d done and pushed; next is e); Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-1. **Repo state:** everything through round 2c committed and pushed (`53f9753`, deploy green); push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
+1. **Repo state:** everything through round 2d committed and pushed (deploy green); push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
    a. ~~**Non-linear zoom**~~ **done (local, not yet felt on a real scroll):** content-weighted warp in `App.tsx` (`WARP`). The empty 16 to 630 km stretch went from 22% to 6% of the runway; 3 m to 1 km went from 35% to 48%. Tuning knobs: `FLOOR`, `SIGMA`. `#w=` links and jump buttons go through the same table. Roly scrolled it: tempo good.
    b. ~~**Interactive time strip**~~ **done (local; not yet tried with a pointer, headless Edge failing on this machine today):** ticks are buttons with hairline marks, spread within each year so same-year projects don't overlap; hover/focus shows a label and highlights the square; click/Enter flies to a frame where the project is about a third of the width. One tab stop, arrows/Home/End move (roving tabindex).
    c. ~~**Handoff**~~ **done:** `Card.tsx`. Click a label, a square edge or inside the smallest square; shared squares list their projects first. Keyboard path is the time strip (Enter flies and opens); Esc returns focus. Plan drawn from the model for SG50 and the bowl. Sketches now on fixed ports (Plausible 5181, Stretch 5182, Unreasonable 5183) so "Open" reaches the stand-ins. Consequence lines for SG50 and the bowl are drafts for Roly to check; the rest show "not written yet".
    d. ~~**Consequence headings and type**~~ **done:** display heading states the consequence, project name moves to the eyebrow (SG50 "Ten steps to a pavilion that can be built"; bowl "60 015 faces, each scored for its view"; Stretch "Ask for a better view, and the stand climbs"). Ledes, captions and data in monospace. `--hair` and `--wash` now shared in `sketches/plausible/src/styles.css`; 18 rules went 2 px -> 1 px. Open: does one bowl face equal one seat? If so, say "seats". Font still undecided.
+   Also done: the zoom lands on the Building preset (260 m) instead of 20 cm; hint says the zoom goes both ways; `#w=` still overrides; reload always lands on Building.
    e. **Warning state (Stretch):** larger, labelled, marked, not black; must not rely on colour alone. Decide whether the one hot accent covers warnings, and record that in the decisions log.
    f. **One-line home statement** of what Lacunae does (D1 failed even for an insider). Draft 2-3 options for Roly to choose from, starting from the Lacunae entry on Roly's LinkedIn ("a consultancy for software architecture, systems engineering, and computational design in architecture, engineering and construction") so the two agree.
    Then: design tokens (1.3) from what survives, IA (1.4) with type-of-work filters on the index, gate 1.7.
@@ -134,6 +135,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Roly's LinkedIn profile is a reference: it will link to the site, so site copy agrees with its facts and Lacunae positioning |
 | 2026-12-22 | One line weight (1 px hairline) for every rule, border and drawn square; measured vs proposal carried by solid vs dashed, not weight. Focus rings stay >= 2 px. Highlight = light grey wash (`#ececec`) under the geometry, no heavier edge. Both are token candidates for 1.3 |
 | 2026-12-22 | Number style: SI grouping. Five or more digits grouped in threes by a thin gap (CSS margin, no character, so screen readers and copy-paste see plain digits); four digits and years ungrouped; no commas; decimal point. One formatter: `sketches/plausible/src/numbers.ts` + `Nums.tsx`; carries into the 1.3 tokens |
+| 2026-12-22 | The zoom opens on the Building preset (densest scale, real geometry), not the 20 cm start; gives up the *Powers of Ten* build-up in favour of the geometry round 1 found most interesting |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -165,3 +167,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | 1.2 round 2b tweaks: grey-wash highlight, all lines 1 px |
 | 2026-12-22 | Claude + Roly | 1.2 round 2c: preview card handoff from the zoom; pushed |
 | 2026-12-22 | Claude + Roly | 1.2 round 2d: consequence headings, mono ledes, shared hairline; SI number grouping across all three sketches |
+| 2026-12-22 | Claude + Roly | Zoom lands on Building; a to d pushed |

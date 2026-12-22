@@ -67,6 +67,7 @@ function bandFor(widthM: number): BandId {
 }
 // Representative frame width per band, for the jump links.
 const BAND_FRAME: Record<BandId, number> = { component: 1.2, room: 9, building: 260, site: 3500, territory: 2_200_000 }
+const LANDING = BAND_FRAME.building
 
 // Frame that shows an item well: the item about a third of the frame width.
 const frameFor = (it: Item) => Math.min(10 ** LOG_MAX, Math.max(10 ** LOG_MIN, it.size / 0.35))
@@ -201,8 +202,10 @@ const groupItems = (g: number) => ITEMS.filter((i) => i.group === g).sort((a, b)
 export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geo>({ bowl: null, sg50: null })
-  const [frameM, setFrameM] = useState(() => (STILL > 0 ? STILL : 10 ** LOG_MIN))
+  const [frameM, setFrameM] = useState(() => (STILL > 0 ? STILL : LANDING))
   const [missing, setMissing] = useState(false)
+  const [landed] = useState(() => frameM)
+  const moved = Math.abs(Math.log10(frameM / landed)) > 0.25
   const [hi, setHi] = useState<number | null>(null) // index into STRIP: hovered or focused tick
   const [cursor, setCursor] = useState(0) // roving tab stop within the strip
   const ticks = useRef<(HTMLButtonElement | null)[]>([])
@@ -219,11 +222,12 @@ export default function App() {
     }
     // Deep link to a frame width for review: #w=260 (metres). Add &still to freeze it (screenshots).
     if (STILL > 0) return
-    const w = Number(new URLSearchParams(window.location.hash.slice(1)).get('w'))
-    if (w > 0) {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      window.scrollTo(0, logToProgress(Math.log10(w)) * max)
-    }
+    // Land on the Building preset (densest scale, real geometry) unless #w= asks for another frame.
+    // Manual restoration, so a reload lands on the same frame instead of wherever the browser left it.
+    window.history.scrollRestoration = 'manual'
+    const w = Number(new URLSearchParams(window.location.hash.slice(1)).get('w')) || LANDING
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    window.scrollTo(0, logToProgress(Math.log10(w)) * max)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
@@ -313,7 +317,7 @@ export default function App() {
           <p className="eyebrow">Frame</p>
           <p className="frame">{fmtSize(frameM)}</p>
           <p className="eyebrow">across &middot; {BANDS.find((b) => b.id === band)!.name}</p>
-          {frameM < 0.5 && <p className="hint">Scroll to zoom out. Every square is a project at its real size.</p>}
+          {!moved && <p className="hint">Scroll down to zoom out, up to zoom in. Every square is a project at its real size.</p>}
           {missing && <p className="hint">Model data not found: run <code>npm run sketch:data</code>.</p>}
         </div>
 
