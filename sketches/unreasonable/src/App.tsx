@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { BANDS, PROJECTS, type BandId } from '../../plausible/src/projects'
 import { SIZES, fmtSize } from './sizes'
 
-// One continuous zoom. Scroll position maps to log10 of the frame width, 20 cm to 3,000 km.
+// One continuous zoom, 20 cm to 3,000 km. Scroll maps to log10 of the frame width through a
+// content-weighted warp (built below ITEMS): scales with projects in view get more scroll, empty ones less.
 const LOG_MIN = -0.7
 const LOG_MAX = 6.5
 const YEARS = [2006, 2019]
@@ -25,6 +26,35 @@ const ITEMS: Item[] = (() => {
   rows.forEach((r, i) => { if (i > 0 && Math.log10(r.size / rows[i - 1].size) > 0.08) g++; r.group = g })
   return rows
 })()
+
+// Non-linear zoom (review A3/A4). Scroll distance per unit of log-width is a floor plus a bump
+// around each size group's best-viewed frame (project about a third of the frame). sqrt keeps
+// the crowded stadium range from swallowing the whole runway. CDF[i] is scroll progress at GRID[i].
+const WARP = (() => {
+  const n = 721
+  const GRID = Array.from({ length: n }, (_, i) => LOG_MIN + (i / (n - 1)) * (LOG_MAX - LOG_MIN))
+  const centres = [...new Set(ITEMS.map((i) => i.group))].map((g) => Math.log10(Math.max(...ITEMS.filter((i) => i.group === g).map((i) => i.size))) + 0.45)
+  const FLOOR = 0.08 // empty scales still move, just fast
+  const SIGMA = 0.32 // in decades
+  const dens = GRID.map((L) => FLOOR + Math.sqrt(centres.reduce((a, c) => a + Math.exp(-0.5 * ((L - c) / SIGMA) ** 2), 0)))
+  const CDF = [0]
+  for (let i = 1; i < n; i++) CDF.push(CDF[i - 1] + (dens[i - 1] + dens[i]) / 2)
+  const total = CDF[n - 1]
+  for (let i = 0; i < n; i++) CDF[i] /= total
+  return { GRID, CDF }
+})()
+// Piecewise-linear lookup in either direction; the two are exact inverses, so #w= links land exactly.
+function lerpTable(xs: number[], ys: number[], x: number) {
+  if (x <= xs[0]) return ys[0]
+  if (x >= xs[xs.length - 1]) return ys[ys.length - 1]
+  let lo = 0
+  let hi = xs.length - 1
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m }
+  const t = (x - xs[lo]) / (xs[hi] - xs[lo] || 1)
+  return ys[lo] + t * (ys[hi] - ys[lo])
+}
+const logToProgress = (L: number) => lerpTable(WARP.GRID, WARP.CDF, L)
+const progressToLog = (p: number) => lerpTable(WARP.CDF, WARP.GRID, p)
 
 function bandFor(widthM: number): BandId {
   if (widthM < 2) return 'component'
@@ -132,14 +162,14 @@ export default function App() {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
-      setFrameM(10 ** (LOG_MIN + p * (LOG_MAX - LOG_MIN)))
+      setFrameM(10 ** progressToLog(p))
     }
     // Deep link to a frame width for review: #w=260 (metres). Add &still to freeze it (screenshots).
     if (STILL > 0) return
     const w = Number(new URLSearchParams(window.location.hash.slice(1)).get('w'))
     if (w > 0) {
       const max = document.documentElement.scrollHeight - window.innerHeight
-      window.scrollTo(0, ((Math.log10(w) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * max)
+      window.scrollTo(0, logToProgress(Math.log10(w)) * max)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -175,7 +205,7 @@ export default function App() {
   const visible = ITEMS.filter((i) => presence(i.size, frameM) > 0.6)
 
   const jump = (b: BandId) => {
-    const p = (Math.log10(BAND_FRAME[b]) - LOG_MIN) / (LOG_MAX - LOG_MIN)
+    const p = logToProgress(Math.log10(BAND_FRAME[b]))
     const max = document.documentElement.scrollHeight - window.innerHeight
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: p * max, behavior: reduce ? 'auto' : 'smooth' })

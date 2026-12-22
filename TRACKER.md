@@ -10,7 +10,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 1. **Repo state:** Phase 1 work committed locally; push only with Roly's go-ahead (a push deploys). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
-   a. **Non-linear zoom:** scroll speed depends on content, so empty ranges (about 3 km to 1,800 km) compress and dense ones slow down; keep `#w=` deep links exact.
+   a. ~~**Non-linear zoom**~~ **done (local, not yet felt on a real scroll):** content-weighted warp in `App.tsx` (`WARP`). The empty 16 to 630 km stretch went from 22% to 6% of the runway; 3 m to 1 km went from 35% to 48%. Tuning knobs: `FLOOR`, `SIGMA`. `#w=` links and jump buttons go through the same table. Roly to scroll it and say if the tempo feels right.
    b. **Interactive time strip:** hover highlights the project in frame, click flies to it; finer lines.
    c. **Handoff:** click a square to open a preview card in place (title, size, year, one line that states the consequence, real geometry where we have it), then "Open" goes to the page. Wire SG50 to Plausible's `#/sg50` and the bowl to Stretch as stand-ins. Keyboard and reduced-motion paths required.
    d. **Consequence headings and type:** headings say what the work *shows*, not what it *is* (e.g. not "A generated stadium bowl"). Try bold display type plus a monospace for captions and data; a hairline/fine line-weight scale.
@@ -157,3 +157,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | Review round 1 (one reviewer) recorded; findings mapped to proposed actions and task IDs |
 | 2026-12-22 | Claude + Roly | Round 1 findings confirmed (Powers of Ten precedent; tools link out); handoff for sketch round 2 written |
 | 2026-12-22 | Claude + Roly | LinkedIn profile logged as a copy reference; byline and post-2019 scope raised as open questions |
+| 2026-12-22 | Claude | 1.2 round 2a: non-linear zoom in the Unreasonable sketch (content-weighted scroll; dead range 22% -> 6% of the runway) |
