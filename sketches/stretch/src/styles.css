@@ -24,7 +24,7 @@
 .section .ghost { fill: none; stroke: var(--hot); stroke-width: var(--hair); stroke-dasharray: 4 3; }
 .section .sight { stroke: #b5b5b5; stroke-width: var(--hair); }
 .section .eye { fill: var(--ink); }
-.section .lab { font: 1.3px var(--mono); fill: var(--grey); text-transform: uppercase; }
+.section .lab { font: 0.65px var(--mono); fill: var(--grey); text-transform: uppercase; }
 .section .lab.strong { fill: var(--ink); font-weight: 700; }
 .legend { font: 0.75rem var(--mono); color: var(--grey); margin: 0.5rem 0 0; }
 .legend .k { font-weight: 700; }
@@ -49,7 +49,7 @@
 .readout .over .limit { color: var(--ink); font-size: 0.85rem; font-weight: 700; }
 .section .over-band { fill: none; stroke: var(--hot); stroke-width: 7; stroke-linecap: butt; stroke-linejoin: round; }
 .section .over-mark .tri { fill: var(--hot); stroke: var(--ink); stroke-width: 1; }
-.section .lab.warn { fill: var(--ink); font-weight: 700; font-size: 1.5px; }
+.section .lab.warn { fill: var(--ink); font-weight: 700; font-size: 0.75px; }
 @media (forced-colors: active) {
   .readout .warn { border: 2px solid CanvasText; }
   .readout .over::before { background: CanvasText; }

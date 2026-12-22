@@ -63,13 +63,13 @@ function Section({ now, ghost }: { now: Tier[]; ghost: Tier[] | null }) {
       aria-label={`Stand section. Back row eye ${backNow.z.toFixed(1)} metres above the touchline, ${backNow.x.toFixed(1)} metres back.`}>
       {/* pitch */}
       <line x1={minX} y1={0} x2={0} y2={0} className="pitch" />
-      <text x={minX + 0.5} y={1.8} className="lab">PITCH</text>
+      <text x={minX + 0.5} y={1} className="lab">PITCH</text>
       <circle cx={0} cy={0} r={0.5} className="focal" />
-      <text x={0.8} y={1.8} className="lab">focal point (touchline)</text>
+      <text x={0.8} y={1} className="lab">focal point (touchline)</text>
       {/* 10 m scale bar */}
       <g transform={`translate(${minX + 1}, ${-maxZ + 3})`}>
         <line x1={0} y1={0} x2={10} y2={0} className="scale" />
-        <text x={0} y={-1} className="lab">10 m</text>
+        <text x={0} y={-0.5} className="lab">10 m</text>
       </g>
       {ghost?.map((t, i) => <polyline key={`g${i}`} points={polyline(t)} className="ghost" />)}
       {/* sightlines: every fifth row and the back row of each tier */}
@@ -82,13 +82,13 @@ function Section({ now, ghost }: { now: Tier[]; ghost: Tier[] | null }) {
       {steep.map((run, i) => <polyline key={`w${i}`} points={run.map((e) => `${e.x.toFixed(2)},${(-e.z).toFixed(2)}`).join(' ')} className="over-band" />)}
       {steep.length > 0 && (
         <g className="over-mark" transform={`translate(${steep[0][0].x}, ${-steep[0][0].z})`}>
-          <path d="M0,-0.6 L-1.4,-3.1 L1.4,-3.1 Z" className="tri" />
-          <text x={-1.8} y={-1.4} textAnchor="end" className="lab warn">over {LIMITS.rake}&deg; rake from here</text>
+          <path d="M0,-0.3 L-0.7,-1.55 L0.7,-1.55 Z" className="tri" />
+          <text x={-0.9} y={-0.7} textAnchor="end" className="lab warn">over {LIMITS.rake}&deg; rake from here</text>
         </g>
       )}
       {now.map((t, i) => <polyline key={`n${i}`} points={polyline(t)} className="now" />)}
       {now.flatMap((t, ti) => t.eyes.map((e, i) => <circle key={`e${ti}-${i}`} cx={e.x} cy={-e.z} r={0.18} className="eye" />))}
-      <text x={backNow.x + 1} y={-backNow.z} className="lab strong">back row</text>
+      <text x={backNow.x + 0.6} y={-backNow.z} className="lab strong">back row</text>
     </svg>
   )
 }
