@@ -15,14 +15,15 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
    c. **Handoff:** click a square to open a preview card in place (title, size, year, one line that states the consequence, real geometry where we have it), then "Open" goes to the page. Wire SG50 to Plausible's `#/sg50` and the bowl to Stretch as stand-ins. Keyboard and reduced-motion paths required.
    d. **Consequence headings and type:** headings say what the work *shows*, not what it *is* (e.g. not "A generated stadium bowl"). Try bold display type plus a monospace for captions and data; a hairline/fine line-weight scale.
    e. **Warning state (Stretch):** larger, labelled, marked, not black; must not rely on colour alone. Decide whether the one hot accent covers warnings, and record that in the decisions log.
-   f. **One-line home statement** of what Lacunae does (D1 failed even for an insider). Draft 2-3 options for Roly to choose from.
+   f. **One-line home statement** of what Lacunae does (D1 failed even for an insider). Draft 2-3 options for Roly to choose from, starting from the Lacunae entry on Roly's LinkedIn ("a consultancy for software architecture, systems engineering, and computational design in architecture, engineering and construction") so the two agree.
    Then: design tokens (1.3) from what survives, IA (1.4) with type-of-work filters on the index, gate 1.7.
    **Second reviewer** (someone new to the work) runs the same sheet on round 2; that's the 10-minute learnability test. Roly to find one.
    Roly also needs to review the proposed project sizes in `sketches/unreasonable/src/sizes.ts`.
 4. **Phase 2 can run in parallel:** start with the `.txt` parser (2.1). `scripts/sketch-data.mjs` already has a decoder for the legacy bowl JSON (face layout `[64, a, b, c, colourIndex]`) to reuse in Phase 4.
 5. **Design findings to act on** (details in `docs/design/notes.md`): the bowl is sideways (Z-up; review C3 confirmed), so normalise in 4.1 and the Plausible section slider cuts across the plan, not by tier; only 3 of 10 SG50 steps are diffable (keep the "different layer" state); the bowl export lost its colour legend (recover from the original definition or the SIMAUD 2015 paper if possible); the pitch polygon needs labelling or exclusion; font undecided.
 6. **Run the sketches:** `LACUNAE_SRC=<archive> npm run sketch:data` once, then `npm run sketch` / `sketch:stretch` / `sketch:unreasonable`; checks: `npm run sketch:check`, `npm run lint`, `npm run build`. Headless-browser screenshots need a long virtual-time budget (software GL is slow) and an isolated profile; in Git Bash prefix Vite commands with `MSYS_NO_PATHCONV=1`; for the zoom use `#w=<m>&still`. Not yet verified: phone widths, real GPU, screen reader.
-7. **Owner actions outside this repo** are in `CLAUDE.local.md` (security cleanup on the climate repos).
+7. **Reference: Roly's LinkedIn** (https://www.linkedin.com/in/roly-hudson-5847826/) links to this site, so site copy must agree with it: the Lacunae positioning, project facts and figures (e.g. AVIVA Stadium = Lansdowne Road), dates, and the climate MSc description for Phase 6. Match facts and positioning, not CV prose: the site shows the work. The mapping of LinkedIn entries to projects is in `CLAUDE.local.md`.
+8. **Owner actions outside this repo** are in `CLAUDE.local.md` (security cleanup on the climate repos).
 
 ## Phase 0: Setup and safeguards
 - [x] 0.1 Scaffold Vite + React + TS; React Router 8, R3F 9, drei 10, three 0.188 installed; oxlint for linting (Prettier deliberately not added yet). `npm run build` and `npm run lint` pass. Note: single 1.2 MB JS chunk (three.js); fix with lazy-loaded viewer in Phase 4
@@ -129,6 +130,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Review proceeds with one reviewer for now. Threshold: act on findings that confirm earlier ones, are cheap, or go to the heart of the provocation; taste-only findings stay hypotheses |
 | 2026-12-22 | Review round 1 findings confirmed (10 actions in `docs/design/review-questions.md`). Scale stays the single navigation spine, with time as a second axis; type of work becomes index filters. Headings state the consequence, not the object |
 | 2026-12-22 | No tool downloads hosted on the site: link out to the TORO plugin and the live climate sites |
+| 2026-12-22 | Roly's LinkedIn profile is a reference: it will link to the site, so site copy agrees with its facts and Lacunae positioning |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -139,6 +141,8 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [ ] Domain: `lacunae.io` looks lapsed; stay on github.io?
 - [ ] Zoom-to-page handoff: cut to a page, or the page grows out of the zoom? (review A7: T1 expected a pop-up or a new page)
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
+- [ ] Named byline: with LinkedIn linking in, does the site stay "Lacunae" only or carry Roly's name? (revisits the 2026-12-21 decision)
+- [ ] Scope beyond 2019: include later public work (e.g. open-source BHoM toolkits) or keep the 2005-2019 archive?
 - [ ] Second reviewer: someone new to the work, for the 10-minute learnability test
 
 ## Session log
@@ -152,3 +156,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | Layered reading of the three sketches recorded; brief status table fixed; review questions and record sheet in `docs/design/review-questions.md` |
 | 2026-12-22 | Claude + Roly | Review round 1 (one reviewer) recorded; findings mapped to proposed actions and task IDs |
 | 2026-12-22 | Claude + Roly | Round 1 findings confirmed (Powers of Ten precedent; tools link out); handoff for sketch round 2 written |
+| 2026-12-22 | Claude + Roly | LinkedIn profile logged as a copy reference; byline and post-2019 scope raised as open questions |
