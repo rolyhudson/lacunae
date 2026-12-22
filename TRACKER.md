@@ -3,16 +3,16 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX); Phase 0 complete
+**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX): all three directions sketched, testing next; Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-1. **Repo state:** Phase 1 work is committed and pushed (`5377f78`). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
+1. **Repo state:** all Phase 1 sketches committed and pushed (`94fea92` and later). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
-3. **Phase 1 remaining:** test all three sketches with three people (questions in `docs/design/notes.md`), then choose or combine (gate 1.7), then design tokens (1.3).
+3. **Phase 1 remaining:** test all three sketches with three people (questions in `docs/design/notes.md`; Stretch opens on a rake warning, note whether that lands or alarms), then choose or combine (gate 1.7), then design tokens (1.3). Roly to review the proposed project sizes in `sketches/unreasonable/src/sizes.ts`.
 4. **Phase 2 can run in parallel:** start with the `.txt` parser (2.1). `scripts/sketch-data.mjs` already has a decoder for the legacy bowl JSON (face layout `[64, a, b, c, colourIndex]`) to reuse in Phase 4.
 5. **Design findings to act on** (details in `docs/design/notes.md`): the Plausible bowl section slider likely cuts across the plan, not by tier (bowl data is Z-up); only 3 of 10 SG50 steps are diffable (keep the "different layer" state); the bowl export lost its colour legend (recover from the original definition or the SIMAUD 2015 paper if possible); the pitch polygon needs labelling or exclusion; font undecided.
-6. **Run the sketch:** `LACUNAE_SRC=<archive> npm run sketch:data` once, then `npm run sketch`; checks: `npm run sketch:check`, `npm run lint`, `npm run build`. Headless-browser screenshots need a long virtual-time budget (software GL is slow) and an isolated profile.
+6. **Run the sketches:** `LACUNAE_SRC=<archive> npm run sketch:data` once, then `npm run sketch` / `sketch:stretch` / `sketch:unreasonable`; checks: `npm run sketch:check`, `npm run lint`, `npm run build`. Headless-browser screenshots need a long virtual-time budget (software GL is slow) and an isolated profile; in Git Bash prefix Vite commands with `MSYS_NO_PATHCONV=1`; for the zoom use `#w=<m>&still`. Not yet verified: phone widths, real GPU, screen reader.
 7. **Owner actions outside this repo** are in `CLAUDE.local.md` (security cleanup on the climate repos).
 
 ## Phase 0: Setup and safeguards
