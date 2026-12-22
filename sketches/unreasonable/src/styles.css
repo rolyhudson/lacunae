@@ -6,7 +6,7 @@
 .stick .mast { border-bottom: 0; }
 /* Home statement: read first, before the frame number. Sans for the claim, mono for the frame line. */
 .statement { padding: 0 1.5rem 0.9rem; }
-.statement h1 { margin: 0; max-width: 44ch; font-weight: 800; font-size: clamp(1.15rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.015em; }
+.statement h1 { margin: 0; max-width: 44ch; font-weight: 800; font-stretch: 88%; font-size: clamp(1.15rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.015em; }
 .statement p { margin: 0.4rem 0 0; max-width: 90ch; font: 0.75rem/1.4 var(--mono); color: var(--grey); }
 .stick .tag { color: var(--grey); }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
@@ -16,7 +16,8 @@
 .stick > .mid { flex: 1; min-height: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.5rem; pointer-events: none; }
 .mid > .hud { pointer-events: none; }
 .hud .eyebrow { margin: 0; }
-.hud .frame { font-weight: 900; font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; margin: 0.25rem 0; text-transform: uppercase; }
+/* Scale-driven type: the readout narrows and thickens as the frame grows (--zw, --zg set from App.tsx). */
+.hud .frame { font-weight: var(--zg, 900); font-stretch: var(--zw, 72%); font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; margin: 0.25rem 0; text-transform: uppercase; }
 .hud .hint { font: 0.85rem/1.3 var(--mono); max-width: 30ch; margin-top: 1rem; }
 
 .mid > .jumps { pointer-events: auto; display: flex; flex-direction: column; border: var(--hair) solid var(--rule); background: var(--paper); }

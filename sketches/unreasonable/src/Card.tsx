@@ -15,7 +15,7 @@ const PAGES: Record<string, string> = {
   'Seating Bowl Generator': sketch(5182), // Stretch consequence page
 }
 
-// One line that states what the work shows. DRAFTS for Roly; the rest are not written yet (5.4).
+// One line that states what the work shows. SG50 and bowl checked by Roly 2026-12-22; the rest are not written yet (5.4).
 const CONSEQUENCE: Record<string, string> = {
   SG50: 'Ten dated steps, 4 May to 18 June 2015: the structure refined until it could be built.',
   'Seating Bowl Generator': 'Change the bowl and the view from about 15000 seats is scored again.',

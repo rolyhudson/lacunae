@@ -35,7 +35,7 @@
 .readout > div { border-bottom: var(--hair) solid var(--rule); padding: 0.9rem 1.25rem; }
 .readout dt { font: 0.72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
 .readout dd { margin: 0.3rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
-.readout .big { font-weight: 900; font-size: 2.4rem; letter-spacing: -0.03em; line-height: 1; }
+.readout .big { font-weight: 900; font-stretch: var(--condensed); font-size: 2.4rem; letter-spacing: -0.03em; line-height: 1; }
 .readout .big small { font-size: 1rem; font-weight: 700; margin-left: 0.15rem; }
 /* "What changed": ink text on a hot bar, so the change never relies on colour or on low-contrast text. */
 .readout .delta { align-self: flex-start; font: 700 0.85rem var(--mono); padding: 0.1rem 0.35rem; border-left: 6px solid var(--hot); }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { BANDS, PROJECTS, type BandId } from '../../plausible/src/projects'
 import { SIZES, fmtSize } from './sizes'
 import { Card } from './Card'
@@ -57,6 +57,13 @@ function lerpTable(xs: number[], ys: number[], x: number) {
 }
 const logToProgress = (L: number) => lerpTable(WARP.GRID, WARP.CDF, L)
 const progressToLog = (p: number) => lerpTable(WARP.CDF, WARP.GRID, p)
+
+/** Scale-driven type: frame readout wide and light at 20 cm, narrow and heavy at 3000 km.
+ *  Follows the scroll, so it never animates by itself (no reduced-motion case needed). */
+function scaleType(widthM: number) {
+  const t = Math.min(1, Math.max(0, (Math.log10(widthM) + 0.7) / 7.2))
+  return { '--zw': `${Math.round(110 - t * 48)}%`, '--zg': Math.round(600 + t * 300) } as CSSProperties
+}
 
 function bandFor(widthM: number): BandId {
   if (widthM < 2) return 'component'
@@ -182,10 +189,11 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: numbe
     const x = Math.max(8, cx - half + 6)
     let y = below ? Math.min(h - 24 - items.length * 18, cy + half + 6) : Math.max(8, cy - half + 6)
     ctx.fillStyle = ink
-    ctx.font = '700 13px ui-monospace, Consolas, monospace'
+    ctx.font = '700 13px "IBM Plex Mono", ui-monospace, Consolas, monospace'
     label(lo === s ? `${fmtSize(s)}` : `${fmtSize(lo)} to ${fmtSize(s)}`, x, y)
     y += 18
-    ctx.font = '800 15px "Arial Narrow", Arial, sans-serif'
+    ctx.font = '800 15px "Archivo Variable", "Arial Narrow", Arial, sans-serif'
+    if ('fontStretch' in ctx) ctx.fontStretch = 'condensed'
     for (const it of items.sort((p, q) => p.year - q.year)) {
       const t = `${it.year}  ${it.title.toUpperCase()}  ${it.model ? '(measured)' : '\u2248 ' + fmtSize(it.size)}`
       label(canvasNums(t), x, y)
@@ -204,6 +212,12 @@ export default function App() {
   const [geo, setGeo] = useState<Geo>({ bowl: null, sg50: null })
   const [frameM, setFrameM] = useState(() => (STILL > 0 ? STILL : LANDING))
   const [missing, setMissing] = useState(false)
+  const [fontsReady, setFontsReady] = useState(false)
+  useEffect(() => {
+    // Canvas text doesn't trigger a web-font load: ask for both faces, then redraw.
+    Promise.all([document.fonts.load('800 15px "Archivo Variable"'), document.fonts.load('700 13px "IBM Plex Mono"')])
+      .then(() => setFontsReady(true), () => setFontsReady(true))
+  }, [])
   const [landed] = useState(() => frameM)
   const moved = Math.abs(Math.log10(frameM / landed)) > 0.25
   const [hi, setHi] = useState<number | null>(null) // index into STRIP: hovered or focused tick
@@ -257,7 +271,7 @@ export default function App() {
     const css = getComputedStyle(document.documentElement)
     const lit = card ? card.group : hi === null ? null : STRIP[hi].it.group // open card wins over hover
     hits.current = draw(ctx, w, h, frameM, geo, css.getPropertyValue('--ink').trim(), css.getPropertyValue('--wash').trim(), lit)
-  }, [frameM, geo, hi, card])
+  }, [frameM, geo, hi, card, fontsReady])
 
   const openCard = (group: number, item: Item | null, from: HTMLElement | null) => {
     if (!card) opener.current = from
@@ -323,7 +337,7 @@ export default function App() {
         <div className="mid">
         <div className="hud" aria-live="polite">
           <p className="eyebrow">Frame</p>
-          <p className="frame">{fmtSize(frameM)}</p>
+          <p className="frame" style={scaleType(frameM)}>{fmtSize(frameM)}</p>
           <p className="eyebrow">across &middot; {BANDS.find((b) => b.id === band)!.name}</p>
           {!moved && <p className="hint">Scroll down to zoom out, up to zoom in. Every square is a project at its real size.</p>}
           {missing && <p className="hint">Model data not found: run <code>npm run sketch:data</code>.</p>}
