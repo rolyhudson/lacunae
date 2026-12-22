@@ -17,10 +17,15 @@
 .jumps button:first-child { border-top: 0; }
 .jumps button[aria-current='true'] { background: var(--ink); color: var(--paper); }
 
-.time { position: relative; height: 3.25rem; margin: 0 1.5rem 0.75rem; border-top: 2px solid var(--rule); }
-.time .tick { position: absolute; top: 0; width: 2px; height: 0.6rem; background: #b5b5b5; transform: translateX(-1px); }
-.time .tick.on { height: 1.6rem; width: 4px; background: var(--ink); }
-.time .yr { position: absolute; bottom: 0; font: 0.75rem var(--mono); }
+.time { position: relative; height: 3.25rem; margin: 0 1.5rem 0.75rem; border-top: 1px solid var(--rule); }
+/* Ticks are buttons: a hairline mark inside a wider hit area. */
+.time .tick { position: absolute; top: 0; width: 12px; height: 1.9rem; transform: translateX(-6px); padding: 0; border: 0; background: none; cursor: pointer; }
+.time .tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 0.55rem; background: var(--grey); }
+.time .tick.on::before { height: 1.3rem; background: var(--ink); }
+.time .tick.hi::before { width: 2px; height: 1.9rem; background: var(--ink); transform: translateX(-0.5px); }
+.time .tick:focus-visible { outline: 1px solid var(--ink); outline-offset: 1px; }
+.time .tip { position: absolute; bottom: 100%; margin-bottom: 0.35rem; font: 0.75rem var(--mono); white-space: nowrap; background: var(--paper); border: 1px solid var(--rule); padding: 0.2rem 0.45rem; pointer-events: none; }
+.time .yr { position: absolute; bottom: 0; font: 0.7rem var(--mono); color: var(--grey); border-left: 1px solid var(--grey); padding-left: 0.25rem; }
 
 @media (max-width: 700px) {
   .stick > .jumps { top: auto; bottom: 4.5rem; right: 0.75rem; }

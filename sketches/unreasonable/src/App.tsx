@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { BANDS, PROJECTS, type BandId } from '../../plausible/src/projects'
 import { SIZES, fmtSize } from './sizes'
 
@@ -6,7 +6,7 @@ import { SIZES, fmtSize } from './sizes'
 // content-weighted warp (built below ITEMS): scales with projects in view get more scroll, empty ones less.
 const LOG_MIN = -0.7
 const LOG_MAX = 6.5
-const YEARS = [2006, 2019]
+const YEARS = [2006, 2020] // strip runs to the end of 2019; each year is one slot
 // Review mode: #w=260&still fixes the frame and ignores scroll (headless screenshots can't scroll).
 const STILL = (() => {
   const q = new URLSearchParams(window.location.hash.slice(1))
@@ -66,6 +66,18 @@ function bandFor(widthM: number): BandId {
 // Representative frame width per band, for the jump links.
 const BAND_FRAME: Record<BandId, number> = { component: 1.2, room: 9, building: 260, site: 3500, territory: 2_200_000 }
 
+// Frame that shows an item well: the item about a third of the frame width.
+const frameFor = (it: Item) => Math.min(10 ** LOG_MAX, Math.max(10 ** LOG_MIN, it.size / 0.35))
+
+// Time strip: chronological order; items sharing a year spread across that year's slot.
+const STRIP = (() => {
+  const byYear = new Map<number, Item[]>()
+  for (const it of [...ITEMS].sort((a, b) => a.year - b.year || a.size - b.size)) byYear.set(it.year, [...(byYear.get(it.year) ?? []), it])
+  const span = YEARS[1] - YEARS[0]
+  return [...byYear.values()].flatMap((list) => list.map((it, k) => ({ it, x: ((it.year - YEARS[0] + (k + 0.5) / list.length) / span) * 100 })))
+})()
+const stripLabel = (it: Item) => `${it.year} ${it.title}, ${it.model ? '' : 'about '}${fmtSize(it.size)}`
+
 // How strongly to draw something of size s in a frame of width w: fades in when small, out when larger than the frame.
 function presence(s: number, w: number) {
   const r = s / w
@@ -77,7 +89,7 @@ function presence(s: number, w: number) {
 
 interface Geo { bowl: Float32Array | null; sg50: Float32Array | null }
 
-function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string) {
+function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string, hi: number | null) {
   ctx.clearRect(0, 0, w, h)
   const px = (Math.min(w, h) * 0.78) / frameM // pixels per metre
   const cx = w / 2
@@ -120,14 +132,20 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: numbe
   for (const [g, items] of groups) {
     const s = Math.max(...items.map((i) => i.size))
     const lo = Math.min(...items.map((i) => i.size))
+    const lit = g === hi
     const a = presence(s, frameM)
     if (a <= 0) continue
     const half = (s * px) / 2
-    ctx.globalAlpha = a
+    if (lit) { // highlighted from the time strip: tinted fill, heavier edge, full strength
+      ctx.globalAlpha = 0.07
+      ctx.fillStyle = ink
+      ctx.fillRect(cx - half, cy - half, half * 2, half * 2)
+    }
+    ctx.globalAlpha = lit ? 1 : a
     ctx.strokeStyle = ink
     // Solid only when every size in the square is measured; dashed means at least one is a proposal.
     const measured = items.every((i) => i.model)
-    ctx.lineWidth = measured ? 2 : 1
+    ctx.lineWidth = lit ? 3 : measured ? 2 : 1
     ctx.setLineDash(measured ? [] : [5, 4])
     ctx.strokeRect(cx - half, cy - half, half * 2, half * 2)
     ctx.setLineDash([])
@@ -156,6 +174,9 @@ export default function App() {
   const [frameM, setFrameM] = useState(() => (STILL > 0 ? STILL : 10 ** LOG_MIN))
   const [missing, setMissing] = useState(false)
   const [loaded, setLoaded] = useState(0)
+  const [hi, setHi] = useState<number | null>(null) // index into STRIP: hovered or focused tick
+  const [cursor, setCursor] = useState(0) // roving tab stop within the strip
+  const ticks = useRef<(HTMLButtonElement | null)[]>([])
 
   // Scroll drives the zoom.
   useEffect(() => {
@@ -198,17 +219,30 @@ export default function App() {
     const ctx = c.getContext('2d')!
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     const css = getComputedStyle(document.documentElement)
-    draw(ctx, w, h, frameM, geo.current, css.getPropertyValue('--ink').trim())
-  }, [frameM, loaded])
+    draw(ctx, w, h, frameM, geo.current, css.getPropertyValue('--ink').trim(), hi === null ? null : STRIP[hi].it.group)
+  }, [frameM, loaded, hi])
 
   const band = bandFor(frameM)
   const visible = ITEMS.filter((i) => presence(i.size, frameM) > 0.6)
 
-  const jump = (b: BandId) => {
-    const p = logToProgress(Math.log10(BAND_FRAME[b]))
+  const jump = (b: BandId) => flyTo(BAND_FRAME[b])
+  const flyTo = (frame: number) => {
+    const p = logToProgress(Math.log10(frame))
     const max = document.documentElement.scrollHeight - window.innerHeight
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: p * max, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  // One tab stop; arrows move between projects, Home/End jump to the ends, Enter/Space flies (native button).
+  const onStripKey = (e: KeyboardEvent) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+    let next = step === undefined ? -1 : Math.min(STRIP.length - 1, Math.max(0, cursor + step))
+    if (e.key === 'Home') next = 0
+    if (e.key === 'End') next = STRIP.length - 1
+    if (next < 0) return
+    e.preventDefault()
+    setCursor(next)
+    ticks.current[next]?.focus()
   }
 
   return (
@@ -237,15 +271,30 @@ export default function App() {
           ))}
         </nav>
 
-        <div className="time" aria-label="Years, 2006 to 2019. Marked: projects in the current frame.">
-          {ITEMS.map((it) => {
-            const on = visible.includes(it)
-            return (
-              <span key={it.title} className={on ? 'tick on' : 'tick'} style={{ left: `${((it.year - YEARS[0]) / (YEARS[1] - YEARS[0])) * 100}%` }} title={`${it.year} ${it.title}`} />
-            )
-          })}
-          <span className="yr" style={{ left: 0 }}>{YEARS[0]}</span>
-          <span className="yr" style={{ right: 0 }}>{YEARS[1]}</span>
+        <div className="time" role="group" aria-label="Projects by year, 2006 to 2019. Arrow keys move, Enter zooms to the project." onKeyDown={onStripKey} onMouseLeave={() => setHi(null)}>
+          {STRIP.map(({ it, x }, i) => (
+            <button
+              key={it.title}
+              ref={(el) => { ticks.current[i] = el }}
+              type="button"
+              tabIndex={i === cursor ? 0 : -1}
+              className={['tick', visible.includes(it) && 'on', hi === i && 'hi'].filter(Boolean).join(' ')}
+              style={{ left: `${x}%` }}
+              aria-label={stripLabel(it)}
+              onMouseEnter={() => setHi(i)}
+              onFocus={() => { setHi(i); setCursor(i) }}
+              onBlur={() => setHi(null)}
+              onClick={() => flyTo(frameFor(it))}
+            />
+          ))}
+          {hi !== null && (
+            <span className="tip" aria-hidden="true" style={{ left: `${Math.min(80, Math.max(0, STRIP[hi].x - 10))}%` }}>
+              {stripLabel(STRIP[hi].it)}
+            </span>
+          )}
+          {[2006, 2010, 2014, 2018].map((y) => (
+            <span key={y} className="yr" style={{ left: `${((y - YEARS[0]) / (YEARS[1] - YEARS[0])) * 100}%` }}>{y}</span>
+          ))}
         </div>
       </div>
 
