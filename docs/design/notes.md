@@ -71,3 +71,19 @@ Run it: `npm run sketch:unreasonable`. Source: `sketches/unreasonable/`. Deep li
 
 ### Verified how (Sketches 2 and 3)
 Headless Edge, 1440 x 900: Stretch at defaults; zoom at 20 cm, 8 m, 300 m and 2,500 km. Typecheck and lint pass. Two harness quirks, not bugs: Git Bash rewrites `--base /` into a Windows path (use the npm scripts, or `MSYS_NO_PATHCONV=1`), and headless screenshots after a programmatic scroll come out blank (hence `&still`). **Not verified:** phone widths (headless Edge on Windows will not go below ~480 px), real GPU, screen reader, the ghost/delta behaviour after dragging (needs a real pointer; logic only).
+
+## Layered reading of the three sketches, 2026-12-22
+The sketches work at different levels of the site, so they combine instead of competing:
+
+| Sketch | Navigation | Project page | What it proves |
+|---|---|---|---|
+| Plausible | Yes: five scale bands on a ruler | Yes: SG50 step-through, bowl viewer | The whole site, done conventionally |
+| Stretch | No | Yes: one project (bowl generator) | What a page can *do* |
+| Unreasonable | Yes: one continuous zoom | No: squares lead nowhere yet | What arriving can *feel like* |
+
+**Direction (confirmed in principle by Roly):** Unreasonable is the front door and sets the direction. Its per-band jump buttons carry Plausible's ruler as the accessible, keyboard path. Project pages come in two kinds: consequence pages in the Stretch manner where real data supports it (2 today, up to 9 more), and honest object pages in the Plausible manner for the rest (14).
+
+**Consequences for the work:**
+- The zoom-to-page handoff (click a square, then what?) is unsketched and decides whether this reads as one site or two. Review question A7 collects expectations before it is designed.
+- Unreasonable now carries the main risks: empty scroll between 3 km and 1,800 km, only two measured sizes, untested on phones.
+- The review asks for observations, not preferences: no "which do you like better". Script: `docs/design/review-questions.md`.

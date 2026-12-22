@@ -39,8 +39,10 @@ Visual identity hypothesis: the archive's own look. Black linework on white, str
 | | Direction | What it is | Status |
 |---|---|---|---|
 | **Plausible** | Scale spine | Five-band scale navigation; project pages with the shared 3D viewer; SG50 step-through with computed diffs; bowl analysis viewer | **Sketched** (`sketches/plausible`) |
-| **Stretch** | Live consequence | Drag a parameter, watch the consequence update. Bowl generator logic already runs in JS; daylight explorer would be scrubbable playback of precomputed results | Not started |
-| **Unreasonable** | One continuous zoom | Panel to Colombia in one scroll, with a 2005-2019 time axis and dead ends visible; probably breaks on uneven data | Not started |
+| **Stretch** | Live consequence | Drag a parameter, watch the consequence update. Bowl generator logic already runs in JS; daylight explorer would be scrubbable playback of precomputed results | **Sketched** (`sketches/stretch`) |
+| **Unreasonable** | One continuous zoom | Panel to Colombia in one scroll, with a 2005-2019 time axis and dead ends visible; probably breaks on uneven data | **Sketched** (`sketches/unreasonable`) |
+
+The three turned out to work at different levels of the site, not as rivals; see "Layered reading" in `notes.md`.
 
 Process, not polish: sketches, failed paths and lessons go in `docs/design/notes.md`. One moment done deeply beats ten screens done thinly.
 

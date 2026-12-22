@@ -3,15 +3,24 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX): all three directions sketched, testing next; Phase 0 complete
+**Last updated:** 2026-12-22 · **Current phase:** 1 (UI/UX): layered direction confirmed; review round 1 done and findings confirmed; next is sketch round 2; Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-1. **Repo state:** all Phase 1 sketches committed and pushed (`94fea92` and later). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
+1. **Repo state:** Phase 1 work committed locally; push only with Roly's go-ahead (a push deploys). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
-3. **Phase 1 remaining:** test all three sketches with three people (questions in `docs/design/notes.md`; Stretch opens on a rake warning, note whether that lands or alarms), then choose or combine (gate 1.7), then design tokens (1.3). Roly to review the proposed project sizes in `sketches/unreasonable/src/sizes.ts`.
+3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
+   a. **Non-linear zoom:** scroll speed depends on content, so empty ranges (about 3 km to 1,800 km) compress and dense ones slow down; keep `#w=` deep links exact.
+   b. **Interactive time strip:** hover highlights the project in frame, click flies to it; finer lines.
+   c. **Handoff:** click a square to open a preview card in place (title, size, year, one line that states the consequence, real geometry where we have it), then "Open" goes to the page. Wire SG50 to Plausible's `#/sg50` and the bowl to Stretch as stand-ins. Keyboard and reduced-motion paths required.
+   d. **Consequence headings and type:** headings say what the work *shows*, not what it *is* (e.g. not "A generated stadium bowl"). Try bold display type plus a monospace for captions and data; a hairline/fine line-weight scale.
+   e. **Warning state (Stretch):** larger, labelled, marked, not black; must not rely on colour alone. Decide whether the one hot accent covers warnings, and record that in the decisions log.
+   f. **One-line home statement** of what Lacunae does (D1 failed even for an insider). Draft 2-3 options for Roly to choose from.
+   Then: design tokens (1.3) from what survives, IA (1.4) with type-of-work filters on the index, gate 1.7.
+   **Second reviewer** (someone new to the work) runs the same sheet on round 2; that's the 10-minute learnability test. Roly to find one.
+   Roly also needs to review the proposed project sizes in `sketches/unreasonable/src/sizes.ts`.
 4. **Phase 2 can run in parallel:** start with the `.txt` parser (2.1). `scripts/sketch-data.mjs` already has a decoder for the legacy bowl JSON (face layout `[64, a, b, c, colourIndex]`) to reuse in Phase 4.
-5. **Design findings to act on** (details in `docs/design/notes.md`): the Plausible bowl section slider likely cuts across the plan, not by tier (bowl data is Z-up); only 3 of 10 SG50 steps are diffable (keep the "different layer" state); the bowl export lost its colour legend (recover from the original definition or the SIMAUD 2015 paper if possible); the pitch polygon needs labelling or exclusion; font undecided.
+5. **Design findings to act on** (details in `docs/design/notes.md`): the bowl is sideways (Z-up; review C3 confirmed), so normalise in 4.1 and the Plausible section slider cuts across the plan, not by tier; only 3 of 10 SG50 steps are diffable (keep the "different layer" state); the bowl export lost its colour legend (recover from the original definition or the SIMAUD 2015 paper if possible); the pitch polygon needs labelling or exclusion; font undecided.
 6. **Run the sketches:** `LACUNAE_SRC=<archive> npm run sketch:data` once, then `npm run sketch` / `sketch:stretch` / `sketch:unreasonable`; checks: `npm run sketch:check`, `npm run lint`, `npm run build`. Headless-browser screenshots need a long virtual-time budget (software GL is slow) and an isolated profile; in Git Bash prefix Vite commands with `MSYS_NO_PATHCONV=1`; for the zoom use `#w=<m>&still`. Not yet verified: phone widths, real GPU, screen reader.
 7. **Owner actions outside this repo** are in `CLAUDE.local.md` (security cleanup on the climate repos).
 
@@ -25,7 +34,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 
 ## Phase 1: UI/UX definition (timebox ~1 week; see `docs/design/brief.md`)
 - [x] 1.1 Brief written: `docs/design/brief.md` (provocation, rules to break, constraints, three directions, kill criteria). Audience: potential clients, students, curious colleagues; byline "Lacunae" only. Style references: bruno-simon.com, iventions.com, by-kin.com
-- [~] 1.2 Visual direction: three directions in `docs/design/brief.md`, all sketched on real data: Plausible `sketches/plausible` (`npm run sketch`), Stretch `sketches/stretch` (`npm run sketch:stretch`), Unreasonable `sketches/unreasonable` (`npm run sketch:unreasonable`). Next: test with three people
+- [~] 1.2 Visual direction: three directions in `docs/design/brief.md`, all sketched on real data: Plausible `sketches/plausible` (`npm run sketch`), Stretch `sketches/stretch` (`npm run sketch:stretch`), Unreasonable `sketches/unreasonable` (`npm run sketch:unreasonable`). Layered reading: Unreasonable = navigation, Stretch = consequence pages, Plausible = object pages + accessible ruler. Review round 1 done (one reviewer); findings in `docs/design/review-questions.md`
 - [ ] 1.3 Design system v0 (tokens, light/dark, core components)
 - [ ] 1.4 Information architecture and URL scheme
 - [ ] 1.5 Wireframes (home, index, project variants, Other work, mobile)
@@ -116,6 +125,10 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-21 | Stubs go on one "Other work" page: sentence + one image, click opens image |
 | 2026-12-21 | UI to be bold and cutting edge; dedicated UI/UX phase (Phase 1) before the build |
 | 2026-12-22 | Design framed by a provocation brief: "show what a decision does, instead of what it is". Rules broken: navigation by scale (main), visible process (secondary). Phase 1 compressed to ~1 week |
+| 2026-12-22 | Direction confirmed in principle as a layered combination: Unreasonable zoom as the front door (direction-setting), Stretch-style consequence pages where data supports it, Plausible-style object pages otherwise. The review gathers findings and does not compare sketches |
+| 2026-12-22 | Review proceeds with one reviewer for now. Threshold: act on findings that confirm earlier ones, are cheap, or go to the heart of the provocation; taste-only findings stay hypotheses |
+| 2026-12-22 | Review round 1 findings confirmed (10 actions in `docs/design/review-questions.md`). Scale stays the single navigation spine, with time as a second axis; type of work becomes index filters. Headings state the consequence, not the object |
+| 2026-12-22 | No tool downloads hosted on the site: link out to the TORO plugin and the live climate sites |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -124,6 +137,9 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
 - [ ] Domain: `lacunae.io` looks lapsed; stay on github.io?
+- [ ] Zoom-to-page handoff: cut to a page, or the page grows out of the zoom? (review A7: T1 expected a pop-up or a new page)
+- [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
+- [ ] Second reviewer: someone new to the work, for the 10-minute learnability test
 
 ## Session log
 | Date | Who | What |
@@ -133,3 +149,6 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude | Phase 1: brief; Plausible sketch (`sketches/plausible`) on real SG50 and bowl data; `scripts/sketch-data.mjs`; notes in `docs/design/notes.md` |
 | 2026-12-22 | Claude + Roly | Pages source set to GitHub Actions; first deploy green and live. Phase 0 closed |
 | 2026-12-22 | Claude | Stretch sketch (port of legacy section maths, live consequences) and Unreasonable sketch (one zoom, 20 cm to 3,000 km); findings in `docs/design/notes.md` |
+| 2026-12-22 | Claude + Roly | Layered reading of the three sketches recorded; brief status table fixed; review questions and record sheet in `docs/design/review-questions.md` |
+| 2026-12-22 | Claude + Roly | Review round 1 (one reviewer) recorded; findings mapped to proposed actions and task IDs |
+| 2026-12-22 | Claude + Roly | Round 1 findings confirmed (Powers of Ten precedent; tools link out); handoff for sketch round 2 written |
