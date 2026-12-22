@@ -4,10 +4,12 @@ import { useEffect, useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { loadBowl } from './data'
 import ShiftView from './ShiftView'
+import Nums from './Nums'
+import { fmtNum } from './numbers'
 
 type Loaded = Awaited<ReturnType<typeof loadBowl>>
 
-const fmt = (n: number) => n.toLocaleString('en-GB')
+const fmt = (n: number) => fmtNum(n, 3)
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Scene({ data, height }: { data: Loaded; height: number }) {
@@ -39,7 +41,7 @@ export default function Bowl() {
   }, [])
 
   if (err) return <p className="status">Could not load the bowl data. Run <code>npm run sketch:data</code>.</p>
-  if (!data) return <p className="status">Loading 60,015 analysed faces&hellip;</p>
+  if (!data) return <p className="status"><Nums>{'Loading 60015 analysed faces\u2026'}</Nums></p>
 
   const { meta, minY, maxY } = data
   const height = minY + ((maxY - minY) * pct) / 100
@@ -57,16 +59,17 @@ export default function Bowl() {
       <header className="stage-head">
         <a className="back" href="#/band/building">&larr; Building</a>
         <div className="head-text">
-          <h1 className="display">Seating Bowl</h1>
+          <p className="eyebrow">Seating Bowl Generator &middot; 2012</p>
+          <h1 className="display says"><Nums>60015 faces, each scored for its view</Nums></h1>
           <p className="lede">
-            A generated stadium bowl, analysed for view quality. Every face carries the colour the analysis gave it.
+            A generated stadium bowl. The colour on each face is the view quality the analysis gave it.
           </p>
         </div>
       </header>
 
       <section className="panel" aria-label="Section control">
         <div className="conseq">
-          <div className="stat"><span className="stat-n">{fmt(meta.faces)}</span><span className="stat-l">analysed faces</span></div>
+          <div className="stat"><span className="stat-n"><Nums>{fmt(meta.faces)}</Nums></span><span className="stat-l">analysed faces</span></div>
           <div className="stat"><span className="stat-n">{meta.distinctColours}</span><span className="stat-l">distinct result colours</span></div>
           <div className="stat"><span className="stat-n">{w} <small>&times;</small> {d}<small> m</small></span><span className="stat-l">footprint, units assumed mm</span></div>
         </div>

@@ -1,17 +1,17 @@
 /* Stretch sketch. Tokens come from the Plausible sketch (--ink, --paper, --hot, --grey). */
 .stretch { min-height: 100%; display: flex; flex-direction: column; }
 .stretch .tag { color: var(--grey); }
-.intro { padding: 1.5rem 1.5rem 1rem; border-bottom: 2px solid var(--rule); }
+.intro { padding: 1.5rem 1.5rem 1rem; border-bottom: var(--hair) solid var(--rule); }
 .intro .display { font-size: clamp(2.25rem, 6vw, 4.5rem); }
 
 .work { flex: 1; display: grid; grid-template-columns: minmax(230px, 18rem) 1fr minmax(230px, 17rem); }
-.controls { border-right: 2px solid var(--rule); padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.controls { border-right: var(--hair) solid var(--rule); padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
 .controls label { display: flex; flex-direction: column; gap: 0.35rem; }
 .controls .cl { font: 0.78rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; display: flex; justify-content: space-between; gap: 0.5rem; }
 .controls .cl b { font-weight: 700; }
 .controls input[type='range'] { width: 100%; accent-color: var(--ink); height: 1.75rem; }
 .controls .help { font-size: 0.82rem; color: var(--grey); line-height: 1.3; }
-.controls button { margin-top: auto; font: 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.7rem; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.controls button { margin-top: auto; font: 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.7rem; background: var(--paper); color: var(--ink); border: var(--hair) solid var(--ink); cursor: pointer; }
 .controls button:hover { background: var(--ink); color: var(--paper); }
 
 .figure { padding: 1rem; display: flex; flex-direction: column; min-width: 0; }
@@ -31,8 +31,8 @@
 .legend .k.now { color: var(--ink); }
 .legend .k.ghost { color: var(--hot); }
 
-.readout { margin: 0; border-left: 2px solid var(--rule); padding: 0; display: flex; flex-direction: column; }
-.readout > div { border-bottom: 2px solid var(--rule); padding: 0.9rem 1.25rem; }
+.readout { margin: 0; border-left: var(--hair) solid var(--rule); padding: 0; display: flex; flex-direction: column; }
+.readout > div { border-bottom: var(--hair) solid var(--rule); padding: 0.9rem 1.25rem; }
 .readout dt { font: 0.72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
 .readout dd { margin: 0.3rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
 .readout .big { font-weight: 900; font-size: 2.4rem; letter-spacing: -0.03em; line-height: 1; }
@@ -44,12 +44,12 @@
 .readout .over .limit { color: var(--paper); font-weight: 700; }
 .readout .over .limit::before { content: '\26A0  '; }
 
-.stretch > .fine { padding: 1rem 1.5rem; margin: 0; border-top: 2px solid var(--rule); max-width: none; }
+.stretch > .fine { padding: 1rem 1.5rem; margin: 0; border-top: var(--hair) solid var(--rule); max-width: none; }
 
 @media (max-width: 1000px) {
   .work { grid-template-columns: 1fr; }
-  .controls, .readout { border: 0; border-bottom: 2px solid var(--rule); }
+  .controls, .readout { border: 0; border-bottom: var(--hair) solid var(--rule); }
   .readout { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-  .readout > div { border-right: 2px solid var(--rule); }
+  .readout > div { border-right: var(--hair) solid var(--rule); }
   .section { min-height: 240px; }
 }

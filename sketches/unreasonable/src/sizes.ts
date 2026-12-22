@@ -2,6 +2,8 @@
 // the rest are PROPOSALS for review (order of magnitude is what matters for the zoom).
 // Titles must match sketches/plausible/src/projects.ts.
 
+import { fmtNum } from '../../plausible/src/numbers'
+
 export type SizeBasis = 'model' | 'proposal'
 
 export const SIZES: Record<string, { m: number; basis: SizeBasis }> = {
@@ -33,4 +35,4 @@ export const SIZES: Record<string, { m: number; basis: SizeBasis }> = {
 }
 
 export const fmtSize = (m: number) =>
-  m >= 1000 ? `${(m / 1000).toLocaleString('en-GB', { maximumFractionDigits: m >= 10000 ? 0 : 1 })} km` : m >= 1 ? `${Math.round(m)} m` : `${Math.round(m * 100)} cm`
+  m >= 1000 ? `${fmtNum(m / 1000, m >= 10000 ? 0 : 1)} km` : m >= 1 ? `${Math.round(m)} m` : `${Math.round(m * 100)} cm`

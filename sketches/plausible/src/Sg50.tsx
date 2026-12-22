@@ -1,3 +1,5 @@
+import Nums from './Nums'
+import { fmtNum } from './numbers'
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
@@ -6,7 +8,7 @@ import ShiftView from './ShiftView'
 
 type Loaded = Awaited<ReturnType<typeof loadSg50>>
 
-const fmt = (n: number) => n.toLocaleString('en-GB')
+const fmt = (n: number) => fmtNum(n, 3)
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function dayGap(a: string, b: string) {
@@ -40,27 +42,27 @@ function Consequence({ step, prev }: { step: Step; prev?: Step }) {
   return (
     <div className="conseq" aria-live="polite">
       <div className="stat">
-        <span className="stat-n">{fmt(step.segments)}</span>
+        <span className="stat-n"><Nums>{fmt(step.segments)}</Nums></span>
         <span className="stat-l">line segments</span>
       </div>
       <div className="stat">
-        <span className="stat-n">{fmt(step.lengthM)}<small> m</small></span>
+        <span className="stat-n"><Nums>{fmt(step.lengthM)}</Nums><small> m</small></span>
         <span className="stat-l">of linework</span>
       </div>
       {step.comparable ? (
         <div className="stat">
-          <span className="stat-n hot">+{fmt(step.added ?? 0)}</span>
+          <span className="stat-n hot">+<Nums>{fmt(step.added ?? 0)}</Nums></span>
           <span className="stat-l">
             added this step
-            {step.removed ? `, ${fmt(step.removed)} dropped` : ', none dropped'}
+            <Nums>{step.removed ? `, ${fmt(step.removed)} dropped` : ', none dropped'}</Nums>
           </span>
         </div>
       ) : (
         <div className="stat wide">
           <span className="stat-l">
-            {prev
+            <Nums>{prev
               ? `A different layer of the model, so it is not compared with the previous step. Only ${fmt(step.carried ?? 0)} of its ${fmt(prev.segments)} segments carry over.`
-              : 'The starting point: the proposal received from the architect\u2019s team.'}
+              : 'The starting point: the proposal received from the architect\u2019s team.'}</Nums>
           </span>
         </div>
       )}
@@ -110,9 +112,10 @@ export default function Sg50() {
       <header className="stage-head">
         <a className="back" href="#/band/building">&larr; Building</a>
         <div className="head-text">
-          <h1 className="display">SG50</h1>
+          <p className="eyebrow">SG50 &middot; Singapore &middot; 2015</p>
+          <h1 className="display says">Ten steps to a pavilion that can be built</h1>
           <p className="lede">
-            Rationalising the geometry of Singapore&rsquo;s 50th anniversary pavilion, step by step. Each step is a dated export from the working model.
+            Rationalising the geometry of Singapore&rsquo;s 50th anniversary pavilion. Each step is a dated export from the working model, 4 May to 18 June 2015.
           </p>
         </div>
       </header>

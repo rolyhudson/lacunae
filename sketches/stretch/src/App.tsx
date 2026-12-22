@@ -1,3 +1,5 @@
+import Nums from '../../plausible/src/Nums'
+import { fmtNum } from '../../plausible/src/numbers'
 import { useMemo, useRef, useState } from 'react'
 import { DEFAULTS, LIMITS, PITCH, SEAT_WIDTH, outcome, section, type Outcome, type Params, type Tier } from './section'
 
@@ -71,7 +73,7 @@ function Section({ now, ghost }: { now: Tier[]; ghost: Tier[] | null }) {
 interface Row { label: string; value: (o: Outcome) => number; fmt: (v: number) => string; unit: string; more: string; less: string; limit?: number; limitNote?: string }
 
 const ROWS: Row[] = [
-  { label: 'Seats per 100 m of stand', value: (o) => o.seats, fmt: (v) => Math.round(v).toLocaleString('en-GB'), unit: '', more: 'more', less: 'fewer' },
+  { label: 'Seats per 100 m of stand', value: (o) => o.seats, fmt: (v) => fmtNum(Math.round(v)), unit: '', more: 'more', less: 'fewer' },
   { label: 'Back-row eye height', value: (o) => o.backEyeZ, fmt: (v) => v.toFixed(1), unit: 'm', more: 'higher', less: 'lower' },
   { label: 'Steepest rake', value: (o) => o.maxRake, fmt: (v) => v.toFixed(1), unit: '\u00b0', more: 'steeper', less: 'shallower', limit: LIMITS.rake, limitNote: 'safety limit for seated areas' },
   { label: 'Back row to far corner', value: (o) => o.farCorner, fmt: (v) => v.toFixed(0), unit: 'm', more: 'further', less: 'closer', limit: LIMITS.farCorner, limitNote: 'commonly cited maximum' },
@@ -91,10 +93,10 @@ function Readout({ now, ghost }: { now: Outcome; ghost: Outcome | null }) {
           <div key={r.label} className={over ? 'over' : ''}>
             <dt>{r.label}</dt>
             <dd>
-              <span className="big">{r.fmt(v)}<small>{r.unit}</small></span>
+              <span className="big"><Nums>{r.fmt(v)}</Nums><small>{r.unit}</small></span>
               {shown && (
                 <span className="delta">
-                  {delta > 0 ? '+' : '\u2212'}{r.fmt(Math.abs(delta))}{r.unit} {delta > 0 ? r.more : r.less}
+                  {delta > 0 ? '+' : '\u2212'}<Nums>{r.fmt(Math.abs(delta))}</Nums>{r.unit} {delta > 0 ? r.more : r.less}
                 </span>
               )}
               {r.limit !== undefined && (
@@ -138,7 +140,7 @@ export default function App() {
 
       <section className="intro">
         <p className="eyebrow">Seating Bowl Generator &middot; 2012 &middot; the same logic, running here</p>
-        <h1 className="display">One rule, a whole stand</h1>
+        <h1 className="display">Ask for a better view, and the stand climbs</h1>
         <p className="lede">Every row must see over the head in front. Change how much, and watch what it costs in height, steepness and distance.</p>
       </section>
 
@@ -146,7 +148,7 @@ export default function App() {
         <form className="controls" onSubmit={(e) => e.preventDefault()} aria-label="Decisions">
           {CONTROLS.map((c) => (
             <label key={c.key}>
-              <span className="cl">{c.label} <b>{c.fmt(p[c.key])}</b></span>
+              <span className="cl">{c.label} <b><Nums>{c.fmt(p[c.key])}</Nums></b></span>
               <input type="range" min={c.min} max={c.max} step={c.step} value={p[c.key]} onChange={(e) => set(c.key, Number(e.target.value))} />
               {c.help && <span className="help">{c.help}</span>}
             </label>

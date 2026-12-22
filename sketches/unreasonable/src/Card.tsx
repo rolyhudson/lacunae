@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { PROJECTS } from '../../plausible/src/projects'
 import { fmtSize } from './sizes'
+import Nums from '../../plausible/src/Nums'
 
 // Preview card: the zoom-to-page handoff (review A7). Opens in place; "Open" goes on to the page.
 
@@ -17,7 +18,7 @@ const PAGES: Record<string, string> = {
 // One line that states what the work shows. DRAFTS for Roly; the rest are not written yet (5.4).
 const CONSEQUENCE: Record<string, string> = {
   SG50: 'Ten dated steps, 4 May to 18 June 2015: the structure refined until it could be built.',
-  'Seating Bowl Generator': 'Change the bowl and the view from all 60,015 seat faces is scored again.',
+  'Seating Bowl Generator': 'Change the bowl and the view from all 60015 faces is scored again.',
 }
 
 function drawPlan(c: HTMLCanvasElement, title: string, geo: PlanGeo, ink: string) {
@@ -97,7 +98,7 @@ export function Card({ items, pick, geo, onPick, onClose }: {
           </p>
           <h2 tabIndex={-1}>{pick.title}</h2>
           {CONSEQUENCE[pick.title]
-            ? <p className="says">{CONSEQUENCE[pick.title]}</p>
+            ? <p className="says"><Nums>{CONSEQUENCE[pick.title]}</Nums></p>
             : <p className="says todo">Consequence line not written yet.</p>}
           {hasPlan && <canvas ref={plan} className="plan" role="img" aria-label={`Plan of ${pick.title}, from the project model`} />}
           <div className="acts">

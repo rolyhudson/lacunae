@@ -1,5 +1,4 @@
 /* Unreasonable sketch. Tokens come from the Plausible sketch. */
-:root { --wash: #ececec; --hair: 1px; } /* highlight fill and the one line weight; candidate tokens for 1.3 */
 .zoom { position: relative; }
 .runway { height: 1400vh; }
 .stick { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }

@@ -1,3 +1,4 @@
+import Nums from './Nums'
 import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react'
 import { BANDS, PROJECTS, type BandId, type Consequence } from './projects'
 
@@ -79,7 +80,7 @@ function Home({ band }: { band: BandId }) {
                 <span className="cq" title={m.label}>
                   <span aria-hidden="true">{m.glyph}</span>
                   <span className="sr">{m.label}</span>
-                  {p.note && <em>{p.note}</em>}
+                  {p.note && <em><Nums>{p.note}</Nums></em>}
                 </span>
               </>
             )

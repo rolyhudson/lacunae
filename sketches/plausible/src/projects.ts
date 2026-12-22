@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
   { title: 'SG50', year: 2015, place: 'Singapore', band: 'building', consequence: 'shown', route: '#/sg50', note: 'ten dated steps, 4 May to 18 June 2015' },
   { title: 'Daegu Library', year: 2014, place: 'Daegu', band: 'building', consequence: 'object' },
   { title: 'SeatView', year: 2014, place: 'Rhino plugin', band: 'building', consequence: 'data', note: 'view quality' },
-  { title: 'Seating Bowl Generator', year: 2012, place: 'Online + plugins', band: 'building', consequence: 'shown', route: '#/bowl', note: '60,015 analysed faces' },
+  { title: 'Seating Bowl Generator', year: 2012, place: 'Online + plugins', band: 'building', consequence: 'shown', route: '#/bowl', note: '60015 analysed faces' },
   { title: 'Singapore Domes', year: 2008, place: 'Singapore', band: 'building', consequence: 'object' },
   { title: 'Stadium seating design tool', year: 2007, place: 'London', band: 'building', consequence: 'object' },
   { title: 'Towers: Blackfriars, Gazprom, Moscow', year: 2007, place: 'London, St Petersburg, Moscow', band: 'building', consequence: 'object' },

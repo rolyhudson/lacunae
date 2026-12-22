@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { BANDS, PROJECTS, type BandId } from '../../plausible/src/projects'
 import { SIZES, fmtSize } from './sizes'
 import { Card } from './Card'
+import { canvasNums } from '../../plausible/src/numbers'
 
-// One continuous zoom, 20 cm to 3,000 km. Scroll maps to log10 of the frame width through a
+// One continuous zoom, 20 cm to 3000 km. Scroll maps to log10 of the frame width through a
 // content-weighted warp (built below ITEMS): scales with projects in view get more scroll, empty ones less.
 const LOG_MIN = -0.7
 const LOG_MAX = 6.5
@@ -186,8 +187,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: numbe
     ctx.font = '800 15px "Arial Narrow", Arial, sans-serif'
     for (const it of items.sort((p, q) => p.year - q.year)) {
       const t = `${it.year}  ${it.title.toUpperCase()}  ${it.model ? '(measured)' : '\u2248 ' + fmtSize(it.size)}`
-      label(t, x, y)
-      hits.push({ kind: 'label', item: it, x, y, w: ctx.measureText(t).width, h: 17 })
+      label(canvasNums(t), x, y)
+      hits.push({ kind: 'label', item: it, x, y, w: ctx.measureText(canvasNums(t)).width, h: 17 })
       y += 18
     }
   }
@@ -251,7 +252,7 @@ export default function App() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     const css = getComputedStyle(document.documentElement)
     const lit = card ? card.group : hi === null ? null : STRIP[hi].it.group // open card wins over hover
-    hits.current = draw(ctx, w, h, frameM, geo, css.getPropertyValue('--ink').trim(), css.getPropertyValue('--wash').trim() || '#ececec', lit)
+    hits.current = draw(ctx, w, h, frameM, geo, css.getPropertyValue('--ink').trim(), css.getPropertyValue('--wash').trim(), lit)
   }, [frameM, geo, hi, card])
 
   const openCard = (group: number, item: Item | null, from: HTMLElement | null) => {
