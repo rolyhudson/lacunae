@@ -1,7 +1,7 @@
 :root {
   --ink: #0a0a0a;
   --paper: #ffffff;
-  --hot: #ff3d00; /* used only for "what changed"; never the only carrier of meaning */
+  --hot: #ff3d00; /* "look here": what changed (thin bar) and warnings (hatch + label + symbol); form tells them apart; never the only carrier of meaning; ink on hot, never paper on hot */
   --grey: #6b6b6b;
   --rule: #0a0a0a;
   --sans: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;

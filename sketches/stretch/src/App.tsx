@@ -1,7 +1,7 @@
 import Nums from '../../plausible/src/Nums'
 import { fmtNum } from '../../plausible/src/numbers'
 import { useMemo, useRef, useState } from 'react'
-import { DEFAULTS, LIMITS, PITCH, SEAT_WIDTH, outcome, section, type Outcome, type Params, type Tier } from './section'
+import { DEFAULTS, LIMITS, PITCH, SEAT_WIDTH, outcome, section, type Outcome, type Params, type Pt, type Tier } from './section'
 
 // A pause this long between edits starts a new comparison: the state before the edit becomes the ghost.
 const SETTLE_MS = 1200
@@ -34,6 +34,22 @@ function polyline(t: Tier) {
   return t.surf.map((s) => `${s.x.toFixed(2)},${(-s.z).toFixed(2)}`).join(' ')
 }
 
+// Runs of consecutive eye points whose row-to-row gradient is over the rake limit.
+function steepRuns(tiers: Tier[]): Pt[][] {
+  const runs: Pt[][] = []
+  for (const t of tiers) {
+    let run: Pt[] = []
+    for (let i = 1; i < t.eyes.length; i++) {
+      const a = t.eyes[i - 1]
+      const b = t.eyes[i]
+      if ((Math.atan2(b.z - a.z, b.x - a.x) * 180) / Math.PI > LIMITS.rake) run = run.length ? [...run, b] : [a, b]
+      else if (run.length) { runs.push(run); run = [] }
+    }
+    if (run.length) runs.push(run)
+  }
+  return runs
+}
+
 function Section({ now, ghost }: { now: Tier[]; ghost: Tier[] | null }) {
   const all = [...now, ...(ghost ?? [])].flatMap((t) => [...t.surf, ...t.eyes])
   const maxX = Math.max(60, ...all.map((p) => p.x)) + 4
@@ -41,6 +57,7 @@ function Section({ now, ghost }: { now: Tier[]; ghost: Tier[] | null }) {
   const minX = -14
   const minZ = -3
   const backNow = now.at(-1)!.eyes.at(-1)!
+  const steep = steepRuns(now)
   return (
     <svg className="section" viewBox={`${minX} ${-maxZ} ${maxX - minX} ${maxZ - minZ}`} preserveAspectRatio="xMinYMax meet" role="img"
       aria-label={`Stand section. Back row eye ${backNow.z.toFixed(1)} metres above the touchline, ${backNow.x.toFixed(1)} metres back.`}>
@@ -60,6 +77,14 @@ function Section({ now, ghost }: { now: Tier[]; ghost: Tier[] | null }) {
         t.eyes
           .filter((_, i) => i % 5 === 0 || i === t.eyes.length - 1)
           .map((e, i) => <line key={`s${ti}-${i}`} x1={e.x} y1={-e.z} x2={0} y2={0} className="sight" />),
+      )}
+      {/* warning: rows steeper than the rake limit get a hot band under the eye line, plus a labelled marker (never colour alone) */}
+      {steep.map((run, i) => <polyline key={`w${i}`} points={run.map((e) => `${e.x.toFixed(2)},${(-e.z).toFixed(2)}`).join(' ')} className="over-band" />)}
+      {steep.length > 0 && (
+        <g className="over-mark" transform={`translate(${steep[0][0].x}, ${-steep[0][0].z})`}>
+          <path d="M0,-0.6 L-1.4,-3.1 L1.4,-3.1 Z" className="tri" />
+          <text x={-1.8} y={-1.4} textAnchor="end" className="lab warn">over {LIMITS.rake}&deg; rake from here</text>
+        </g>
       )}
       {now.map((t, i) => <polyline key={`n${i}`} points={polyline(t)} className="now" />)}
       {now.flatMap((t, ti) => t.eyes.map((e, i) => <circle key={`e${ti}-${i}`} cx={e.x} cy={-e.z} r={0.18} className="eye" />))}
@@ -99,9 +124,12 @@ function Readout({ now, ghost }: { now: Outcome; ghost: Outcome | null }) {
                   {delta > 0 ? '+' : '\u2212'}<Nums>{r.fmt(Math.abs(delta))}</Nums>{r.unit} {delta > 0 ? r.more : r.less}
                 </span>
               )}
+              {over && <span className="warn"><span aria-hidden="true">&#9650;</span> Over limit</span>}
               {r.limit !== undefined && (
                 <span className="limit">
-                  {over ? `Over the ${r.limit}${r.unit} ${r.limitNote}` : `Limit ${r.limit}${r.unit}: ${r.limitNote}`}
+                  {over
+                    ? <>{r.fmt(v - r.limit)}{r.unit} over the {r.limit}{r.unit} {r.limitNote}</>
+                    : `Limit ${r.limit}${r.unit}: ${r.limitNote}`}
                 </span>
               )}
             </dd>

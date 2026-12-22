@@ -40,9 +40,20 @@
 /* "What changed": ink text on a hot bar, so the change never relies on colour or on low-contrast text. */
 .readout .delta { align-self: flex-start; font: 700 0.85rem var(--mono); padding: 0.1rem 0.35rem; border-left: 6px solid var(--hot); }
 .readout .limit { font: 0.72rem var(--mono); color: var(--grey); }
-.readout .over { background: var(--ink); color: var(--paper); }
-.readout .over .limit { color: var(--paper); font-weight: 700; }
-.readout .over .limit::before { content: '\26A0  '; }
+/* Warning: the same hot as "what changed", told apart by form. A change is a thin bar beside one line;
+   a warning is a hazard-hatched edge, a filled hot label with a symbol, and the excess spelled out.
+   Ink on hot only (5.6:1); never paper on hot. */
+.readout .over { position: relative; padding-left: calc(1.25rem + 10px); }
+.readout .over::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(-45deg, var(--ink) 0 4px, var(--hot) 4px 8px); }
+.readout .warn { align-self: flex-start; order: -1; margin-bottom: 0.3rem; background: var(--hot); color: var(--ink); font: 700 0.95rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.5rem; }
+.readout .over .limit { color: var(--ink); font-size: 0.85rem; font-weight: 700; }
+.section .over-band { fill: none; stroke: var(--hot); stroke-width: 7; stroke-linecap: butt; stroke-linejoin: round; }
+.section .over-mark .tri { fill: var(--hot); stroke: var(--ink); stroke-width: 1; }
+.section .lab.warn { fill: var(--ink); font-weight: 700; font-size: 1.5px; }
+@media (forced-colors: active) {
+  .readout .warn { border: 2px solid CanvasText; }
+  .readout .over::before { background: CanvasText; }
+}
 
 .stretch > .fine { padding: 1rem 1.5rem; margin: 0; border-top: var(--hair) solid var(--rule); max-width: none; }
 
