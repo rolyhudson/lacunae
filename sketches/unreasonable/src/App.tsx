@@ -89,11 +89,22 @@ function presence(s: number, w: number) {
 
 interface Geo { bowl: Float32Array | null; sg50: Float32Array | null }
 
-function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string, hi: number | null) {
+function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string, wash: string, hi: number | null) {
   ctx.clearRect(0, 0, w, h)
   const px = (Math.min(w, h) * 0.78) / frameM // pixels per metre
   const cx = w / 2
   const cy = h / 2
+
+  // Highlight from the time strip: a light grey fill under everything, so geometry and nested squares stay on top.
+  if (hi !== null) {
+    const s = Math.max(...ITEMS.filter((i) => i.group === hi).map((i) => i.size))
+    if (presence(s, frameM) > 0) {
+      const half = (s * px) / 2
+      ctx.globalAlpha = 1
+      ctx.fillStyle = wash
+      ctx.fillRect(cx - half, cy - half, half * 2, half * 2)
+    }
+  }
 
   // Real geometry at true scale (plan views).
   const bowlA = presence(229, frameM)
@@ -132,20 +143,14 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: numbe
   for (const [g, items] of groups) {
     const s = Math.max(...items.map((i) => i.size))
     const lo = Math.min(...items.map((i) => i.size))
-    const lit = g === hi
     const a = presence(s, frameM)
     if (a <= 0) continue
     const half = (s * px) / 2
-    if (lit) { // highlighted from the time strip: tinted fill, heavier edge, full strength
-      ctx.globalAlpha = 0.07
-      ctx.fillStyle = ink
-      ctx.fillRect(cx - half, cy - half, half * 2, half * 2)
-    }
-    ctx.globalAlpha = lit ? 1 : a
+    ctx.globalAlpha = a
     ctx.strokeStyle = ink
-    // Solid only when every size in the square is measured; dashed means at least one is a proposal.
+    // One line weight everywhere. Solid only when every size in the square is measured; dashed means at least one is a proposal.
     const measured = items.every((i) => i.model)
-    ctx.lineWidth = lit ? 3 : measured ? 2 : 1
+    ctx.lineWidth = 1
     ctx.setLineDash(measured ? [] : [5, 4])
     ctx.strokeRect(cx - half, cy - half, half * 2, half * 2)
     ctx.setLineDash([])
@@ -219,7 +224,7 @@ export default function App() {
     const ctx = c.getContext('2d')!
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     const css = getComputedStyle(document.documentElement)
-    draw(ctx, w, h, frameM, geo.current, css.getPropertyValue('--ink').trim(), hi === null ? null : STRIP[hi].it.group)
+    draw(ctx, w, h, frameM, geo.current, css.getPropertyValue('--ink').trim(), css.getPropertyValue('--wash').trim() || '#ececec', hi === null ? null : STRIP[hi].it.group)
   }, [frameM, loaded, hi])
 
   const band = bandFor(frameM)

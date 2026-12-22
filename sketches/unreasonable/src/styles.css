@@ -1,8 +1,9 @@
 /* Unreasonable sketch. Tokens come from the Plausible sketch. */
+:root { --wash: #ececec; --hair: 1px; } /* highlight fill and the one line weight; candidate tokens for 1.3 */
 .zoom { position: relative; }
 .runway { height: 1400vh; }
 .stick { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
-.stick .mast { background: var(--paper); }
+.stick .mast { background: var(--paper); border-bottom-width: var(--hair); }
 .stick .tag { color: var(--grey); }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
 .stick > *:not(.world) { position: relative; z-index: 1; }
@@ -12,18 +13,18 @@
 .hud .frame { font-weight: 900; font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; margin: 0.25rem 0; text-transform: uppercase; }
 .hud .hint { font: 0.85rem/1.3 var(--mono); max-width: 30ch; margin-top: 1rem; }
 
-.stick > .jumps { position: absolute; right: 1.5rem; top: 4.5rem; display: flex; flex-direction: column; border: 2px solid var(--rule); background: var(--paper); }
-.jumps button { font: 700 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: left; padding: 0.55rem 0.8rem; background: var(--paper); color: var(--ink); border: 0; border-top: 2px solid var(--rule); cursor: pointer; }
+.stick > .jumps { position: absolute; right: 1.5rem; top: 4.5rem; display: flex; flex-direction: column; border: var(--hair) solid var(--rule); background: var(--paper); }
+.jumps button { font: 700 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: left; padding: 0.55rem 0.8rem; background: var(--paper); color: var(--ink); border: 0; border-top: var(--hair) solid var(--rule); cursor: pointer; }
 .jumps button:first-child { border-top: 0; }
 .jumps button[aria-current='true'] { background: var(--ink); color: var(--paper); }
 
-.time { position: relative; height: 3.25rem; margin: 0 1.5rem 0.75rem; border-top: 1px solid var(--rule); }
+.time { position: relative; height: 3.25rem; margin: 0 1.5rem 0.75rem; border-top: var(--hair) solid var(--rule); }
 /* Ticks are buttons: a hairline mark inside a wider hit area. */
 .time .tick { position: absolute; top: 0; width: 12px; height: 1.9rem; transform: translateX(-6px); padding: 0; border: 0; background: none; cursor: pointer; }
 .time .tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 0.55rem; background: var(--grey); }
 .time .tick.on::before { height: 1.3rem; background: var(--ink); }
-.time .tick.hi::before { width: 2px; height: 1.9rem; background: var(--ink); transform: translateX(-0.5px); }
-.time .tick:focus-visible { outline: 1px solid var(--ink); outline-offset: 1px; }
+.time .tick.hi::before { height: 1.9rem; background: var(--ink); }
+.time .tick:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; } /* focus rings stay heavier than lines, for visibility */
 .time .tip { position: absolute; bottom: 100%; margin-bottom: 0.35rem; font: 0.75rem var(--mono); white-space: nowrap; background: var(--paper); border: 1px solid var(--rule); padding: 0.2rem 0.45rem; pointer-events: none; }
 .time .yr { position: absolute; bottom: 0; font: 0.7rem var(--mono); color: var(--grey); border-left: 1px solid var(--grey); padding-left: 0.25rem; }
 

@@ -131,6 +131,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Review round 1 findings confirmed (10 actions in `docs/design/review-questions.md`). Scale stays the single navigation spine, with time as a second axis; type of work becomes index filters. Headings state the consequence, not the object |
 | 2026-12-22 | No tool downloads hosted on the site: link out to the TORO plugin and the live climate sites |
 | 2026-12-22 | Roly's LinkedIn profile is a reference: it will link to the site, so site copy agrees with its facts and Lacunae positioning |
+| 2026-12-22 | One line weight (1 px hairline) for every rule, border and drawn square; measured vs proposal carried by solid vs dashed, not weight. Focus rings stay >= 2 px. Highlight = light grey wash (`#ececec`) under the geometry, no heavier edge. Both are token candidates for 1.3 |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -159,3 +160,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | LinkedIn profile logged as a copy reference; byline and post-2019 scope raised as open questions |
 | 2026-12-22 | Claude | 1.2 round 2a: non-linear zoom in the Unreasonable sketch (content-weighted scroll; dead range 22% -> 6% of the runway) |
 | 2026-12-22 | Claude | 1.2 round 2b: interactive time strip (hover highlight, click to fly, keyboard path, hairlines) |
+| 2026-12-22 | Claude + Roly | 1.2 round 2b tweaks: grey-wash highlight, all lines 1 px |
