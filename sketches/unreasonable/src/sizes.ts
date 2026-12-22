@@ -1,4 +1,4 @@
-// Largest plan dimension per project, in metres (order of magnitude is what matters for the zoom).
+// Largest dimension per project (plan, or height for towers), in metres (order of magnitude is what matters for the zoom).
 // Basis: 'model' = measured from the converted model (shown as "measured");
 // 'estimate' = Roly's figure from memory, reviewed 2026-12-22; 'proposal' = unreviewed guess. Both show as "≈".
 // Titles must match sketches/plausible/src/projects.ts.
@@ -26,7 +26,7 @@ export const SIZES: Record<string, { m: number; basis: SizeBasis }> = {
   'Seating Bowl Generator': { m: 229, basis: 'model' },
   'Singapore Domes': { m: 2000, basis: 'estimate' },
   'Stadium seating design tool': { m: 650, basis: 'estimate' },
-  'Towers: Blackfriars, Gazprom, Moscow': { m: 1300, basis: 'estimate' },
+  'Towers: Blackfriars, Gazprom, Moscow': { m: 200, basis: 'estimate' }, // height: ~50 floors at 4 m,
   'Lansdowne Road Stadium': { m: 430, basis: 'estimate' },
   'Lost City': { m: 2000, basis: 'estimate' },
   'Distributed BIM dashboard': { m: 800, basis: 'estimate' },

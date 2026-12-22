@@ -144,7 +144,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | No second reviewer for round 2 |
 | 2026-12-22 | Type: Archivo variable (display + text, width driven by scale on the zoom) + IBM Plex Mono (data); Osifont planned for drawing labels only, pending licence check. Easy to change later: one variable per family |
 | 2026-12-22 | Free labs: one page (tools, then the structure built with them), two entries on the zoom: Free labs 1 and 2 (~1 m, Component) and Free lab 3 (~5 m, Room), both 2010. Size basis `estimate` = Roly's figure from memory; `proposal` = unreviewed |
-| 2026-12-22 | Band thresholds: Component < 4 m, Room 4 to 30 m, Building 30 to 500 m, Site 500 m to 10 km, Territory > 10 km (`BAND_FROM` in `projects.ts`, one source). Sizes are the extent the work acts on: Miami Shade is a system applied to a site (600 m). Re-banded to Site: Miami Shade, TORO, Singapore Domes, Stadium seating tool, Towers (1 300 m) |
+| 2026-12-22 | Band thresholds: Component < 4 m, Room 4 to 30 m, Building 30 to 500 m, Site 500 m to 10 km, Territory > 10 km (`BAND_FROM` in `projects.ts`, one source). Sizes are the extent the work acts on: Miami Shade is a system applied to a site (600 m). Re-banded to Site: Miami Shade, TORO, Singapore Domes, Stadium seating tool. Towers sized by height (~50 floors at 4 m = 200 m), so Building; size = largest dimension, plan or height |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -187,3 +187,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | 375 px checked; consequence lines approved; type set: Archivo + IBM Plex Mono, scale-driven width on the zoom readout |
 | 2026-12-22 | Claude + Roly | Size review done (all rows `estimate`); Free labs split on the zoom; 8 projects now sit outside their listed band (open question) |
 | 2026-12-22 | Claude + Roly | Band thresholds reset (4 m / 30 m / 500 m / 10 km); five projects re-banded to Site |
+| 2026-12-22 | Claude + Roly | Towers sized by height (200 m, Building); dark mode and focus proposal drafted for 1.3 |

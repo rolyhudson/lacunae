@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
   { title: 'Seating Bowl Generator', year: 2012, place: 'Online + plugins', band: 'building', consequence: 'shown', route: '#/bowl', note: '60015 analysed faces' },
   { title: 'Singapore Domes', year: 2008, place: 'Singapore', band: 'site', consequence: 'object' },
   { title: 'Stadium seating design tool', year: 2007, place: 'London', band: 'site', consequence: 'object' },
-  { title: 'Towers: Blackfriars, Gazprom, Moscow', year: 2007, place: 'London, St Petersburg, Moscow', band: 'site', consequence: 'object' },
+  { title: 'Towers: Blackfriars, Gazprom, Moscow', year: 2007, place: 'London, St Petersburg, Moscow', band: 'building', consequence: 'object' },
   { title: 'Lansdowne Road Stadium', year: 2006, place: 'Dublin', band: 'building', consequence: 'object' },
   // Site
   { title: 'Lost City', year: 2018, place: 'Sierra Nevada, Colombia', band: 'site', consequence: 'data', note: 'viewshed analysis' },
