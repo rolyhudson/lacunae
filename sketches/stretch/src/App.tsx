@@ -64,8 +64,8 @@ function Section({ now, ghost }: { now: Tier[]; ghost: Tier[] | null }) {
       {/* pitch */}
       <line x1={minX} y1={0} x2={0} y2={0} className="pitch" />
       <text x={minX + 0.5} y={1} className="lab">PITCH</text>
-      <circle cx={0} cy={0} r={0.5} className="focal" />
-      <text x={0.8} y={1} className="lab">focal point (touchline)</text>
+      <circle cx={0} cy={0} r={0.25} className="focal" />
+      <text x={0.5} y={1} className="lab">focal point (touchline)</text>
       {/* 10 m scale bar */}
       <g transform={`translate(${minX + 1}, ${-maxZ + 3})`}>
         <line x1={0} y1={0} x2={10} y2={0} className="scale" />
