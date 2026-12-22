@@ -19,7 +19,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
    f. ~~**One-line home statement**~~ **done, approved by Roly 2026-12-22**: Roly picked option B of three, framed as a past body of work. In a band under the mast on the zoom home, as the page's `h1`: "Software that shows architects and engineers what a design decision does, from a façade panel to a country's climate." Second line (mono, hidden under 700 px): "Lacunae, 2006–2019 · software architecture, systems engineering and computational design for architecture, engineering and construction" (agrees with LinkedIn). Frame readout and scale jumps now flow under the header instead of sitting at a fixed 4.5 rem. Dates follow the earliest project year in the data (2006); `PLAN.md` and the brief corrected from 2005. "Façade panel" kept. Checked at 375 px by Roly: works.
    Then: design tokens (1.3) from what survives, IA (1.4) with type-of-work filters on the index, gate 1.7.
    ~~Second reviewer~~ dropped 2026-12-22: no second reviewer; the 10-minute learnability test waits for 7.2 or later.
-   Roly is reviewing (started 2026-12-22) the proposed project sizes in `sketches/unreasonable/src/sizes.ts`. Edits there flow live into the squares, the scroll warp, the strip and the cards. Two gotchas: the five scale buttons are fixed frames (`BAND_FRAME`) and don't follow sizes; a title that doesn't match `sketches/plausible/src/projects.ts` exactly silently falls back to 1 m (a name check in `sketch:check` was offered, not built).
+   Roly reviewed (2026-12-22; all now `estimate` except the two `model` sizes; titles checked against `projects.ts`) the project sizes in `sketches/unreasonable/src/sizes.ts`. Edits there flow live into the squares, the scroll warp, the strip and the cards. Two gotchas: the five scale buttons are fixed frames (`BAND_FRAME`) and don't follow sizes; a title that doesn't match `sketches/plausible/src/projects.ts` exactly silently falls back to 1 m (a name check in `sketch:check` was offered, not built).
    Round 2 loose ends: hovering a strip tick whose project is out of frame only shows its label (option: a "smaller"/"larger" pointer); at 375 px, canvas labels run past their squares and the scale buttons sit over the drawing (fix in 1.5 mobile wireframe). SG50 and bowl consequence lines checked by Roly.
    **Type (decided):** Archivo variable (width 62–125%, weight 100–900) for display and text, IBM Plex Mono 400/700 for data; both OFL via Fontsource, self-hosted. `--condensed` (72%) is the display width; on the zoom the frame readout's width and weight follow scale (`scaleType` in `App.tsx`: 110%/600 at 20 cm to 62%/900 at 3000 km). Osifont (ISO 3098 lettering) for drawing labels only is still to do: not on npm, so source it and confirm its licence first.
 4. **Phase 2 can run in parallel:** start with the `.txt` parser (2.1). `scripts/sketch-data.mjs` already has a decoder for the legacy bowl JSON (face layout `[64, a, b, c, colourIndex]`) to reuse in Phase 4.
@@ -93,7 +93,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 15 | Chicago Kiosk | ChicagoKiosk | 3 | todo | |
 | 16 | Lost City | Lost City | 3 | todo | |
 | 17 | SmartGeometry Troy | SmartGeometryTroy | 3 | todo | |
-| 18 | Free labs | Free lab 1, Free lab 2, Free lab 3 | 3 | todo | merged |
+| 18 | Free labs | Free lab 1, Free lab 2, Free lab 3 | 3 | todo | merged into one page; two zoom entries (1 and 2 machines, Component; 3 shade, Room, 5 m) |
 | 19 | OG optimisation | OGBazinet, OGVernacularMOO, OGHalifaxHomeOffice | 3 | todo | explorer port 4.5c |
 | 20 | Distributed BIM dashboard | Distributed BIM dashboard | 3 | todo | server upload bits dropped |
 | 21 | REschool2018 | REschool2018 | 3 | todo | |
@@ -143,6 +143,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Bowl copy talks in seats, estimated as analysed faces ÷ 4 (about 15 000), and says it is an estimate; the face count stays as the measured stat |
 | 2026-12-22 | No second reviewer for round 2 |
 | 2026-12-22 | Type: Archivo variable (display + text, width driven by scale on the zoom) + IBM Plex Mono (data); Osifont planned for drawing labels only, pending licence check. Easy to change later: one variable per family |
+| 2026-12-22 | Free labs: one page (tools, then the structure built with them), two entries on the zoom: Free labs 1 and 2 (~1 m, Component) and Free lab 3 (~5 m, Room), both 2010. Size basis `estimate` = Roly's figure from memory; `proposal` = unreviewed |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -156,6 +157,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [ ] Named byline: with LinkedIn linking in, does the site stay "Lacunae" only or carry Roly's name? (revisits the 2026-12-21 decision)
 - [ ] Scope beyond 2019: include later public work (e.g. open-source BHoM toolkits) or keep the 2006-2019 archive?
 - [-] Second reviewer: dropped 2026-12-22
+- [ ] Bands vs reviewed sizes: 8 projects now sit outside their listed band (SQ_85 2.2 m -> Room; Miami Shade 600 m, TORO 500, Forest Green 450, SeatView 450, Singapore Domes 2000, Stadium seating tool 650, Lansdowne 430 -> Site). Re-band, or are these site extents rather than the object? Miami Shade 600 m (was 6 m) may be a typo
 
 ## Session log
 | Date | Who | What |
@@ -182,3 +184,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | Session end: round 2f pushed; home statement review carried to next session |
 | 2026-12-22 | Claude + Roly | 1.2 round 2f approved; 2005 -> 2006 in plan and brief; bowl in seats (faces ÷ 4); second reviewer dropped; size review started |
 | 2026-12-22 | Claude + Roly | 375 px checked; consequence lines approved; type set: Archivo + IBM Plex Mono, scale-driven width on the zoom readout |
+| 2026-12-22 | Claude + Roly | Size review done (all rows `estimate`); Free labs split on the zoom; 8 projects now sit outside their listed band (open question) |

@@ -1,37 +1,39 @@
-// Largest plan dimension per project, in metres. Two are measured from the converted models;
-// the rest are PROPOSALS for review (order of magnitude is what matters for the zoom).
+// Largest plan dimension per project, in metres (order of magnitude is what matters for the zoom).
+// Basis: 'model' = measured from the converted model (shown as "measured");
+// 'estimate' = Roly's figure from memory, reviewed 2026-12-22; 'proposal' = unreviewed guess. Both show as "≈".
 // Titles must match sketches/plausible/src/projects.ts.
 
 import { fmtNum } from '../../plausible/src/numbers'
 
-export type SizeBasis = 'model' | 'proposal'
+export type SizeBasis = 'model' | 'estimate' | 'proposal'
 
 export const SIZES: Record<string, { m: number; basis: SizeBasis }> = {
-  'Folded sheet-metal facades (SQ_85)': { m: 1.2, basis: 'proposal' },
-  'SmartGeometry ceramics': { m: 0.3, basis: 'proposal' },
-  'Free labs 1 to 3': { m: 1, basis: 'proposal' },
-  'Samson photographs': { m: 0.5, basis: 'proposal' },
-  'Home office optimisation': { m: 4, basis: 'proposal' },
-  'Miami Shade': { m: 6, basis: 'proposal' },
-  'Chicago Kiosk': { m: 4.5, basis: 'proposal' },
-  'Hotel Columns': { m: 12, basis: 'proposal' },
-  REschool: { m: 80, basis: 'proposal' },
-  TORO: { m: 250, basis: 'proposal' },
-  'Forest Green Rovers Stadium': { m: 200, basis: 'proposal' },
+  'Folded sheet-metal facades (SQ_85)': { m: 2.2, basis: 'estimate' },
+  'SmartGeometry ceramics': { m: 0.3, basis: 'estimate' },
+  'Free labs 1 and 2': { m: 1, basis: 'estimate' },
+  'Free lab 3': { m: 5, basis: 'estimate' },
+  'Samson photographs': { m: 0.5, basis: 'estimate' },
+  'Home office optimisation': { m: 4, basis: 'estimate' },
+  'Miami Shade': { m: 600, basis: 'estimate' },
+  'Chicago Kiosk': { m: 4.5, basis: 'estimate' },
+  'Hotel Columns': { m: 12, basis: 'estimate' },
+  REschool: { m: 80, basis: 'estimate' },
+  TORO: { m: 500, basis: 'estimate' },
+  'Forest Green Rovers Stadium': { m: 450, basis: 'estimate' },
   SG50: { m: 61, basis: 'model' },
-  'Daegu Library': { m: 90, basis: 'proposal' },
-  SeatView: { m: 250, basis: 'proposal' },
+  'Daegu Library': { m: 190, basis: 'estimate' },
+  SeatView: { m: 450, basis: 'estimate' },
   'Seating Bowl Generator': { m: 229, basis: 'model' },
-  'Singapore Domes': { m: 200, basis: 'proposal' },
-  'Stadium seating design tool': { m: 250, basis: 'proposal' },
-  'Towers: Blackfriars, Gazprom, Moscow': { m: 300, basis: 'proposal' },
-  'Lansdowne Road Stadium': { m: 230, basis: 'proposal' },
-  'Lost City': { m: 2000, basis: 'proposal' },
-  'Distributed BIM dashboard': { m: 800, basis: 'proposal' },
-  'Racetrack design tool': { m: 3000, basis: 'proposal' },
-  'Clima-Colombia': { m: 1_800_000, basis: 'proposal' },
-  'Climate classification': { m: 1_800_000, basis: 'proposal' },
-  'Colombia climate data processing': { m: 1_800_000, basis: 'proposal' },
+  'Singapore Domes': { m: 2000, basis: 'estimate' },
+  'Stadium seating design tool': { m: 650, basis: 'estimate' },
+  'Towers: Blackfriars, Gazprom, Moscow': { m: 1300, basis: 'estimate' },
+  'Lansdowne Road Stadium': { m: 430, basis: 'estimate' },
+  'Lost City': { m: 2000, basis: 'estimate' },
+  'Distributed BIM dashboard': { m: 800, basis: 'estimate' },
+  'Racetrack design tool': { m: 3000, basis: 'estimate' },
+  'Clima-Colombia': { m: 1_800_000, basis: 'estimate' },
+  'Climate classification': { m: 1_800_000, basis: 'estimate' },
+  'Colombia climate data processing': { m: 1_800_000, basis: 'estimate' },
 }
 
 export const fmtSize = (m: number) =>

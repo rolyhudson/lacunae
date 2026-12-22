@@ -36,7 +36,8 @@ export const PROJECTS: Project[] = [
   // Component
   { title: 'Folded sheet-metal facades (SQ_85)', year: 2017, place: 'Bogot\u00e1', band: 'component', consequence: 'object' },
   { title: 'SmartGeometry ceramics', year: 2012, place: 'Troy, USA', band: 'component', consequence: 'object' },
-  { title: 'Free labs 1 to 3', year: 2010, place: 'Halifax', band: 'component', consequence: 'object' },
+  { title: 'Free labs 1 and 2', year: 2010, place: 'Halifax', band: 'component', consequence: 'object' },
+  { title: 'Free lab 3', year: 2010, place: 'Halifax', band: 'room', consequence: 'object' },
   { title: 'Samson photographs', year: 2016, place: 'Canada', band: 'component', consequence: 'object' },
   // Room
   { title: 'Home office optimisation', year: 2019, place: 'Nova Scotia', band: 'room', consequence: 'data', note: 'daylight at four times of day' },
