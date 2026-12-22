@@ -1,0 +1,235 @@
+import { useEffect, useRef, useState } from 'react'
+import { BANDS, PROJECTS, type BandId } from '../../plausible/src/projects'
+import { SIZES, fmtSize } from './sizes'
+
+// One continuous zoom. Scroll position maps to log10 of the frame width, 20 cm to 3,000 km.
+const LOG_MIN = -0.7
+const LOG_MAX = 6.5
+const YEARS = [2006, 2019]
+// Review mode: #w=260&still fixes the frame and ignores scroll (headless screenshots can't scroll).
+const STILL = (() => {
+  const q = new URLSearchParams(window.location.hash.slice(1))
+  return q.has('still') ? Number(q.get('w')) || 0 : 0
+})()
+
+const dataUrl = (p: string) => `${import.meta.env.BASE_URL}data/${p}`
+const f32 = (p: string) => fetch(dataUrl(p)).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((b) => new Float32Array(b))
+
+interface Item { title: string; year: number; band: BandId; size: number; model: boolean; group: number }
+
+// Projects of nearly the same size share a square; their labels stack.
+const ITEMS: Item[] = (() => {
+  const rows = PROJECTS.map((p) => ({ title: p.title, year: p.year, band: p.band, size: SIZES[p.title]?.m ?? 1, model: SIZES[p.title]?.basis === 'model', group: 0 }))
+  rows.sort((a, b) => a.size - b.size)
+  let g = 0
+  rows.forEach((r, i) => { if (i > 0 && Math.log10(r.size / rows[i - 1].size) > 0.08) g++; r.group = g })
+  return rows
+})()
+
+function bandFor(widthM: number): BandId {
+  if (widthM < 2) return 'component'
+  if (widthM < 30) return 'room'
+  if (widthM < 300) return 'building'
+  if (widthM < 10_000) return 'site'
+  return 'territory'
+}
+// Representative frame width per band, for the jump links.
+const BAND_FRAME: Record<BandId, number> = { component: 1.2, room: 9, building: 260, site: 3500, territory: 2_200_000 }
+
+// How strongly to draw something of size s in a frame of width w: fades in when small, out when larger than the frame.
+function presence(s: number, w: number) {
+  const r = s / w
+  if (r < 0.006 || r > 1.8) return 0
+  if (r < 0.06) return (r - 0.006) / 0.054
+  if (r > 1) return (1.8 - r) / 0.8
+  return 1
+}
+
+interface Geo { bowl: Float32Array | null; sg50: Float32Array | null }
+
+function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string) {
+  ctx.clearRect(0, 0, w, h)
+  const px = (Math.min(w, h) * 0.78) / frameM // pixels per metre
+  const cx = w / 2
+  const cy = h / 2
+
+  // Real geometry at true scale (plan views).
+  const bowlA = presence(229, frameM)
+  if (geo.bowl && bowlA > 0) {
+    ctx.fillStyle = ink
+    ctx.globalAlpha = bowlA * 0.55
+    const step = px * 229 > 900 ? 3 : 6 // fewer points when small
+    for (let i = 0; i < geo.bowl.length; i += 3 * step) ctx.fillRect(cx + geo.bowl[i] * px, cy - geo.bowl[i + 1] * px, 1.2, 1.2)
+  }
+  const sgA = presence(61, frameM)
+  if (geo.sg50 && sgA > 0) {
+    ctx.strokeStyle = ink
+    ctx.lineWidth = 1
+    ctx.globalAlpha = sgA * 0.85
+    ctx.beginPath()
+    const a = geo.sg50
+    for (let i = 0; i < a.length; i += 6) {
+      ctx.moveTo(cx + a[i] * px, cy + a[i + 2] * px)
+      ctx.lineTo(cx + a[i + 3] * px, cy + a[i + 5] * px)
+    }
+    ctx.stroke()
+  }
+
+  // Every project as a square of its size; labels stack per size group.
+  const groups = new Map<number, Item[]>()
+  for (const it of ITEMS) groups.set(it.group, [...(groups.get(it.group) ?? []), it])
+  ctx.textBaseline = 'top'
+  ctx.lineJoin = 'round'
+  // Labels get a paper-coloured halo so they stay legible over geometry.
+  const label = (t: string, x: number, y: number) => {
+    ctx.strokeStyle = '#ffffff'
+    ctx.lineWidth = 4
+    ctx.strokeText(t, x, y)
+    ctx.fillText(t, x, y)
+  }
+  for (const [g, items] of groups) {
+    const s = Math.max(...items.map((i) => i.size))
+    const lo = Math.min(...items.map((i) => i.size))
+    const a = presence(s, frameM)
+    if (a <= 0) continue
+    const half = (s * px) / 2
+    ctx.globalAlpha = a
+    ctx.strokeStyle = ink
+    // Solid only when every size in the square is measured; dashed means at least one is a proposal.
+    const measured = items.every((i) => i.model)
+    ctx.lineWidth = measured ? 2 : 1
+    ctx.setLineDash(measured ? [] : [5, 4])
+    ctx.strokeRect(cx - half, cy - half, half * 2, half * 2)
+    ctx.setLineDash([])
+    const r = s / frameM
+    if (r < 0.1 || r > 1.25) continue
+    // Alternate groups label inside the top edge or outside the bottom edge, so nested squares don't collide.
+    const below = g % 2 === 1
+    const x = Math.max(8, cx - half + 6)
+    let y = below ? Math.min(h - 24 - items.length * 18, cy + half + 6) : Math.max(8, cy - half + 6)
+    ctx.fillStyle = ink
+    ctx.font = '700 13px ui-monospace, Consolas, monospace'
+    label(lo === s ? `${fmtSize(s)}` : `${fmtSize(lo)} to ${fmtSize(s)}`, x, y)
+    y += 18
+    ctx.font = '800 15px "Arial Narrow", Arial, sans-serif'
+    for (const it of items.sort((p, q) => p.year - q.year)) {
+      label(`${it.year}  ${it.title.toUpperCase()}  ${it.model ? '(measured)' : '\u2248 ' + fmtSize(it.size)}`, x, y)
+      y += 18
+    }
+  }
+  ctx.globalAlpha = 1
+}
+
+export default function App() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const geo = useRef<Geo>({ bowl: null, sg50: null })
+  const [frameM, setFrameM] = useState(() => (STILL > 0 ? STILL : 10 ** LOG_MIN))
+  const [missing, setMissing] = useState(false)
+  const [loaded, setLoaded] = useState(0)
+
+  // Scroll drives the zoom.
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      setFrameM(10 ** (LOG_MIN + p * (LOG_MAX - LOG_MIN)))
+    }
+    // Deep link to a frame width for review: #w=260 (metres). Add &still to freeze it (screenshots).
+    if (STILL > 0) return
+    const w = Number(new URLSearchParams(window.location.hash.slice(1)).get('w'))
+    if (w > 0) {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      window.scrollTo(0, ((Math.log10(w) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * max)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  // Real geometry: bowl mesh vertices (plan = x, y) and SG50 step 4 linework (plan = x, z).
+  useEffect(() => {
+    Promise.all([f32('bowl/bowl.pos.bin'), f32('sg50/step-04.pos.bin')]).then(
+      ([bowl, sg50]) => { geo.current = { bowl, sg50 }; setLoaded(1) },
+      () => setMissing(true),
+    )
+  }, [])
+
+  useEffect(() => {
+    const c = canvas.current
+    if (!c) return
+    const dpr = window.devicePixelRatio || 1
+    const w = c.clientWidth
+    const h = c.clientHeight
+    if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr }
+    const ctx = c.getContext('2d')!
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const css = getComputedStyle(document.documentElement)
+    draw(ctx, w, h, frameM, geo.current, css.getPropertyValue('--ink').trim())
+  }, [frameM, loaded])
+
+  const band = bandFor(frameM)
+  const visible = ITEMS.filter((i) => presence(i.size, frameM) > 0.6)
+
+  const jump = (b: BandId) => {
+    const p = (Math.log10(BAND_FRAME[b]) - LOG_MIN) / (LOG_MAX - LOG_MIN)
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: p * max, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <div className="zoom">
+      <div className="stick">
+        <header className="mast">
+          <span className="wordmark">LACUNAE</span>
+          <span className="tag">Unreasonable sketch: one continuous zoom</span>
+        </header>
+
+        <canvas ref={canvas} className="world" aria-hidden="true" />
+
+        <div className="hud" aria-live="polite">
+          <p className="eyebrow">Frame</p>
+          <p className="frame">{fmtSize(frameM)}</p>
+          <p className="eyebrow">across &middot; {BANDS.find((b) => b.id === band)!.name}</p>
+          {frameM < 0.5 && <p className="hint">Scroll to zoom out. Every square is a project at its real size.</p>}
+          {missing && <p className="hint">Model data not found: run <code>npm run sketch:data</code>.</p>}
+        </div>
+
+        <nav className="jumps" aria-label="Jump to scale">
+          {BANDS.map((b) => (
+            <button key={b.id} type="button" onClick={() => jump(b.id)} aria-current={b.id === band ? 'true' : undefined}>
+              {b.name}
+            </button>
+          ))}
+        </nav>
+
+        <div className="time" aria-label="Years, 2006 to 2019. Marked: projects in the current frame.">
+          {ITEMS.map((it) => {
+            const on = visible.includes(it)
+            return (
+              <span key={it.title} className={on ? 'tick on' : 'tick'} style={{ left: `${((it.year - YEARS[0]) / (YEARS[1] - YEARS[0])) * 100}%` }} title={`${it.year} ${it.title}`} />
+            )
+          })}
+          <span className="yr" style={{ left: 0 }}>{YEARS[0]}</span>
+          <span className="yr" style={{ right: 0 }}>{YEARS[1]}</span>
+        </div>
+      </div>
+
+      {/* Text equivalent of the canvas, and the no-canvas fallback. */}
+      <section className="sr">
+        <h1>Lacunae work, from smallest to largest</h1>
+        <p>Now showing a frame {fmtSize(frameM)} across. In view: {visible.map((v) => v.title).join(', ') || 'nothing at this size'}.</p>
+        <ol>
+          {ITEMS.map((i) => (
+            <li key={i.title}>{i.title}, {i.year}, about {fmtSize(i.size)}{i.model ? ' (measured from the model)' : ''}</li>
+          ))}
+        </ol>
+      </section>
+      <div className="runway" aria-hidden="true" />
+    </div>
+  )
+}

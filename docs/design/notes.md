@@ -37,3 +37,37 @@ Rendered in headless Edge with software GL: home (building band), SG50 steps 1, 
 - Scale assignments and "approx. size" ranges are my proposals, not verified dimensions.
 - Rendered and checked in headless Edge with software GL only; not tested on a phone or a real GPU.
 - Not part of the production build (kept outside `src/`, ignored by Pages).
+
+## Sketch 2: Stretch (live consequence), 2026-12-22
+Run it: `npm run sketch:stretch`. Source: `sketches/stretch/`. Deep link to a state, e.g. `#C=0.12&rowWidth=0.8&rows=25&tiers=2&boundDist=5`.
+
+### What it tests
+- Output during, not after: drag a decision (C-value, row depth, rows, tiers, setback) and the stand section and five consequences update live.
+- "What changed" without colour alone: after a pause, the previous state stays as a dashed ghost, and each readout gives a signed delta in words ("+3.7 m higher").
+- Real logic, not a mock: `section.ts` is a line-for-line port of the legacy generator's `setEyePoints` and `sectionSurfPoints` (bowlFns.js, 2012), with its defaults (C 0.09, row 0.8 m, eye 1.2 m, eye offset 0.15 m). Super-riser branch left out.
+
+### Findings
+1. **The generator's own defaults break the rake limit.** One tier at C 90 mm peaks at 26.5 degrees; adding the second tier (3 m overhang, 4 m concourse) takes the upper tier to 36.7 degrees, over the 34 degree seated-area limit. The sketch opens on that state. This is the kind of consequence the provocation is about; it is also a judgement call whether a first-time visitor should land on a warning.
+2. **C is a steep lever.** 60 to 120 mm moves the back row 22.5 to 29.8 m high and the rake 31.8 to 41.1 degrees at constant capacity. Capacity only moves with rows and tiers, which is the trade the tool makes visible.
+3. The legacy recursion puts the focal point at the near touchline at pitch level and ignores `boardHeight` except in the super-riser branch. Ported as found; worth checking against the SIMAUD paper before a real page claims precision.
+4. Limits (34 degrees, 190 m to the far corner) are reference marks, not a compliance check, and the page says so.
+
+## Sketch 3: Unreasonable (one continuous zoom), 2026-12-22
+Run it: `npm run sketch:unreasonable`. Source: `sketches/unreasonable/`. Deep link to a frame width in metres: `#w=260` (scrolls there); `#w=260&still` freezes the frame for screenshots.
+
+### What it tests
+- Navigation by scale taken literally: one scroll from 20 cm to 3,000 km. Every project is a square at its real size; same-size projects share a square and stack their labels.
+- Real geometry at true scale: the bowl mesh (points, plan) and SG50 step 4 (linework, plan) drawn concentric, so the 61 m SG50 structure sits visibly inside the 229 m bowl.
+- A 2006 to 2019 time strip: projects in the current frame stand up.
+- Accessible equivalent: a screen-reader list of all projects by size plus a live "in view" sentence; jump buttons per scale band for keyboard users.
+
+### Findings (expected to break, per the brief)
+1. **The data is lumpy, as predicted.** Eleven projects sit between 60 and 300 m; the zoom spends most of its length on empty space between 3 km and 1,800 km. That emptiness is honest tempo or dead scroll; a testing question.
+2. **Only two sizes are measured.** Everything else is a proposal in `sizes.ts`; a real version needs a size field in the content model (Phase 2).
+3. **Dead ends are not visible yet.** The archive does not record abandoned paths outside SG50's steps; the brief's "dead ends visible" needs a source before it can be built honestly.
+4. **Bowl orientation (affects Plausible).** The converted bowl is plan in x/y with height in z (35 m), unlike SG50 (Y-up). The Plausible bowl viewer clips along Y, so its "section" slider likely sweeps across the plan, not tier by tier. Check before reusing that viewer.
+5. **The archived bowl is a partial bowl** (a C-shape, open on one side), not a full ring. Visible only at true scale; worth knowing before it fronts a project page.
+6. Labels state their basis: "(measured)" or "≈ size"; a square is drawn solid only when every size in it is measured.
+
+### Verified how (Sketches 2 and 3)
+Headless Edge, 1440 x 900: Stretch at defaults; zoom at 20 cm, 8 m, 300 m and 2,500 km. Typecheck and lint pass. Two harness quirks, not bugs: Git Bash rewrites `--base /` into a Windows path (use the npm scripts, or `MSYS_NO_PATHCONV=1`), and headless screenshots after a programmatic scroll come out blank (hence `&still`). **Not verified:** phone widths (headless Edge on Windows will not go below ~480 px), real GPU, screen reader, the ghost/delta behaviour after dragging (needs a real pointer; logic only).

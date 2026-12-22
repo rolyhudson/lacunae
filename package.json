@@ -11,7 +11,9 @@
     "sketch": "vite sketches/plausible --config vite.config.ts --base /",
     "sketch:data": "node scripts/sketch-data.mjs",
     "sketch:build": "vite build sketches/plausible --config vite.config.ts --base ./ --outDir ../../dist-sketch --emptyOutDir",
-    "sketch:check": "tsc -p sketches/plausible/tsconfig.json"
+    "sketch:check": "tsc -p sketches/plausible/tsconfig.json && tsc -p sketches/stretch/tsconfig.json && tsc -p sketches/unreasonable/tsconfig.json",
+    "sketch:stretch": "vite sketches/stretch --config sketches/stretch/vite.config.ts --base /",
+    "sketch:unreasonable": "vite sketches/unreasonable --config sketches/unreasonable/vite.config.ts --base /"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

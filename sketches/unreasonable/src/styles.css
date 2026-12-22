@@ -1,0 +1,30 @@
+/* Unreasonable sketch. Tokens come from the Plausible sketch. */
+.zoom { position: relative; }
+.runway { height: 1400vh; }
+.stick { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.stick .mast { background: var(--paper); }
+.stick .tag { color: var(--grey); }
+.world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.stick > *:not(.world) { position: relative; z-index: 1; }
+
+.stick > .hud { position: absolute; top: 4.5rem; left: 1.5rem; pointer-events: none; }
+.hud .eyebrow { margin: 0; }
+.hud .frame { font-weight: 900; font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; margin: 0.25rem 0; text-transform: uppercase; }
+.hud .hint { font: 0.85rem/1.3 var(--mono); max-width: 30ch; margin-top: 1rem; }
+
+.stick > .jumps { position: absolute; right: 1.5rem; top: 4.5rem; display: flex; flex-direction: column; border: 2px solid var(--rule); background: var(--paper); }
+.jumps button { font: 700 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: left; padding: 0.55rem 0.8rem; background: var(--paper); color: var(--ink); border: 0; border-top: 2px solid var(--rule); cursor: pointer; }
+.jumps button:first-child { border-top: 0; }
+.jumps button[aria-current='true'] { background: var(--ink); color: var(--paper); }
+
+.time { position: relative; height: 3.25rem; margin: 0 1.5rem 0.75rem; border-top: 2px solid var(--rule); }
+.time .tick { position: absolute; top: 0; width: 2px; height: 0.6rem; background: #b5b5b5; transform: translateX(-1px); }
+.time .tick.on { height: 1.6rem; width: 4px; background: var(--ink); }
+.time .yr { position: absolute; bottom: 0; font: 0.75rem var(--mono); }
+
+@media (max-width: 700px) {
+  .stick > .jumps { top: auto; bottom: 4.5rem; right: 0.75rem; }
+  .stick > .jumps button { padding: 0.45rem 0.6rem; font-size: 0.7rem; }
+  .stick > .hud { left: 0.75rem; }
+  .stick .tag { display: none; }
+}
