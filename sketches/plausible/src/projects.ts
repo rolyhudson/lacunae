@@ -10,11 +10,14 @@ export interface Band {
   line: string
 }
 
+/** Lower bound of each band in metres (decided 2026-12-22). The one source for band thresholds. */
+export const BAND_FROM = { component: 0, room: 4, building: 30, site: 500, territory: 10_000 } as const
+
 export const BANDS: Band[] = [
-  { id: 'component', name: 'Component', range: 'under 2 m', line: 'A panel, a tile, a joint.' },
-  { id: 'room', name: 'Room', range: '2 to 30 m', line: 'A column, a shade, a house.' },
-  { id: 'building', name: 'Building', range: '30 to 300 m', line: 'Stadiums, domes, towers, pavilions.' },
-  { id: 'site', name: 'Site', range: '300 m to 10 km', line: 'A circuit, a hillside, a masterplan.' },
+  { id: 'component', name: 'Component', range: 'under 4 m', line: 'A panel, a tile, a joint.' },
+  { id: 'room', name: 'Room', range: '4 to 30 m', line: 'A column, a shade, a house.' },
+  { id: 'building', name: 'Building', range: '30 to 500 m', line: 'Stadiums, domes, towers, pavilions.' },
+  { id: 'site', name: 'Site', range: '500 m to 10 km', line: 'A circuit, a hillside, a masterplan.' },
   { id: 'territory', name: 'Territory', range: 'over 10 km', line: 'A country\u2019s climate.' },
 ]
 
@@ -41,20 +44,20 @@ export const PROJECTS: Project[] = [
   { title: 'Samson photographs', year: 2016, place: 'Canada', band: 'component', consequence: 'object' },
   // Room
   { title: 'Home office optimisation', year: 2019, place: 'Nova Scotia', band: 'room', consequence: 'data', note: 'daylight at four times of day' },
-  { title: 'Miami Shade', year: 2016, place: 'Bogot\u00e1 + Maine', band: 'room', consequence: 'object' },
+  { title: 'Miami Shade', year: 2016, place: 'Bogot\u00e1 + Maine', band: 'site', consequence: 'object' },
   { title: 'Chicago Kiosk', year: 2015, place: 'Chicago', band: 'room', consequence: 'object' },
   { title: 'Hotel Columns', year: 2014, place: 'Singapore', band: 'room', consequence: 'object' },
   // Building
   { title: 'REschool', year: 2019, place: 'Botswana', band: 'building', consequence: 'object' },
-  { title: 'TORO', year: 2017, place: 'Plugin', band: 'building', consequence: 'data', note: 'view quality' },
+  { title: 'TORO', year: 2017, place: 'Plugin', band: 'site', consequence: 'data', note: 'view quality' },
   { title: 'Forest Green Rovers Stadium', year: 2016, place: 'Stroud', band: 'building', consequence: 'object' },
   { title: 'SG50', year: 2015, place: 'Singapore', band: 'building', consequence: 'shown', route: '#/sg50', note: 'ten dated steps, 4 May to 18 June 2015' },
   { title: 'Daegu Library', year: 2014, place: 'Daegu', band: 'building', consequence: 'object' },
   { title: 'SeatView', year: 2014, place: 'Rhino plugin', band: 'building', consequence: 'data', note: 'view quality' },
   { title: 'Seating Bowl Generator', year: 2012, place: 'Online + plugins', band: 'building', consequence: 'shown', route: '#/bowl', note: '60015 analysed faces' },
-  { title: 'Singapore Domes', year: 2008, place: 'Singapore', band: 'building', consequence: 'object' },
-  { title: 'Stadium seating design tool', year: 2007, place: 'London', band: 'building', consequence: 'object' },
-  { title: 'Towers: Blackfriars, Gazprom, Moscow', year: 2007, place: 'London, St Petersburg, Moscow', band: 'building', consequence: 'object' },
+  { title: 'Singapore Domes', year: 2008, place: 'Singapore', band: 'site', consequence: 'object' },
+  { title: 'Stadium seating design tool', year: 2007, place: 'London', band: 'site', consequence: 'object' },
+  { title: 'Towers: Blackfriars, Gazprom, Moscow', year: 2007, place: 'London, St Petersburg, Moscow', band: 'site', consequence: 'object' },
   { title: 'Lansdowne Road Stadium', year: 2006, place: 'Dublin', band: 'building', consequence: 'object' },
   // Site
   { title: 'Lost City', year: 2018, place: 'Sierra Nevada, Colombia', band: 'site', consequence: 'data', note: 'viewshed analysis' },

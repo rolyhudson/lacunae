@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { BANDS, PROJECTS, type BandId } from '../../plausible/src/projects'
+import { BANDS, BAND_FROM, PROJECTS, type BandId } from '../../plausible/src/projects'
 import { SIZES, fmtSize } from './sizes'
 import { Card } from './Card'
 import { canvasNums } from '../../plausible/src/numbers'
@@ -66,10 +66,10 @@ function scaleType(widthM: number) {
 }
 
 function bandFor(widthM: number): BandId {
-  if (widthM < 2) return 'component'
-  if (widthM < 30) return 'room'
-  if (widthM < 300) return 'building'
-  if (widthM < 10_000) return 'site'
+  if (widthM < BAND_FROM.room) return 'component'
+  if (widthM < BAND_FROM.building) return 'room'
+  if (widthM < BAND_FROM.site) return 'building'
+  if (widthM < BAND_FROM.territory) return 'site'
   return 'territory'
 }
 // Representative frame width per band, for the jump links.
