@@ -43,7 +43,7 @@ Purpose: decide the look before building 22 pages. Output is decisions and one p
 - **1.1 Brief and audience.** Who visits (clients, collaborators, academics, recruiters); what they should do/feel; 3 competitor or inspiration references; tone ("bold, technical, confident").
 - **1.2 Visual direction.** 2-3 divergent directions as moodboards or quick HTML sketches; pick one. Must be genuinely bold: strong typography, large imagery, motion with restraint, the 3D as the hero.
 - **1.3 Design system v0.** Tokens (colour, type scale, spacing, motion), light/dark, core components (project card, tag chip, filter bar, lightbox, viewer chrome).
-- **1.4 Information architecture.** Home / project index (filter by tag, place, date), project page template, Climate section, Publications, Other work, About. URL scheme (`/projects/:slug`).
+- **1.4 Information architecture.** Home (the zoom) / project index (filter by scale, year and tags), project page template, Publications, Other work, About. Flat URLs (`/projects/:slug`). Climate summaries are Territory-band project pages, not a section. Decided in `docs/design/ia.md`.
 - **1.5 Wireframes.** Home, index, project page (image-led, 3D-led, link-out variants), Other work, mobile.
 - **1.6 Prototype and gate.** Build one real project page (Lansdowne Road) with a real 3D model in the chosen direction. Review: performance, readability, mobile, accessibility, WebGL fallback.
 - **Exit gate:** direction approved by Roland; tokens committed to `src/design/`; wireframes in `docs/design/`.
