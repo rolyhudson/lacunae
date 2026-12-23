@@ -7,6 +7,7 @@ Update this file in the same change as the work it describes. Plan lives in `PLA
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
+0. **Next session: 1.5 wireframes** (home, index, project page variants: consequence / object / link-out, Other work, mobile). Build on `docs/design/ia.md` (routes, nav, filters, slugs) and the tokens in `src/design/`. Fold in the round 2 loose ends at 375 px (canvas labels overrun squares; scale buttons cover the drawing). 1.3 core components land with the shell (3.2).
 1. **Repo state:** everything through round 2f committed and pushed; push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
@@ -204,3 +205,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.4 started: flat URLs decided; IA draft (routes, nav, facets, slug table) for review |
 | 2026-12-23 | Claude + Roly | 1.4: tags from legacy keywords (tag map, three filter groups) replace the single type; Samson project renamed Photo sculptures |
 | 2026-12-23 | Claude + Roly | 1.4 done: IA approved, slugs fixed (#19 named by Roly) |
+| 2026-12-23 | Claude + Roly | Session end: 1.3 tokens and 1.4 IA pushed; next session starts 1.5 wireframes |
