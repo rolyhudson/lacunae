@@ -215,3 +215,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.5 round 1: home back to Unreasonable (no menu or list), secondary pages to the footer, index one scale at a time with Filter as a sixth option, Free labs split restored, bowl page back to the Stretch layout |
 | 2026-12-23 | Claude + Roly | 1.5 round 2: landing back to the sketch's sizes, hint and centred frames; site menu drops from the sketch label; no footer on the landing |
 | 2026-12-23 | Claude + Roly | 1.5 round 3: sketch-label menu on every page; footer nav removed; screenshots refreshed. Commits local, not pushed |
+| 2026-12-23 | Claude + Roly | Session end: 1.5 rounds 1–3 pushed; next session closes 1.5 from the open proposals in `docs/design/wireframes.md`, then 1.6 |
