@@ -59,12 +59,16 @@ export function decodeLines(header: LinesHeader, buf: ArrayBuffer): DecodedLines
   return { geometry, toMetres }
 }
 
-/** Camera for a view, looking at view.target. Same maths for poster and viewer. */
+/** Camera for a view, looking at view.target. Same maths for poster and viewer.
+ *  `aspect` is the box the view is shown in. The drawing keeps the scale the poster has when CSS
+ *  fits it into that box (mask-size: contain): distance comes from the poster's framing, and in a box
+ *  narrower than the poster the field of view widens, so the viewer opens exactly on the poster. */
 export function cameraFor(header: LinesHeader, view: View, aspect = view.aspect): THREE.PerspectiveCamera {
-  const cam = new THREE.PerspectiveCamera(view.fov, aspect, header.radius / 100, header.radius * 20)
   const v = THREE.MathUtils.degToRad(view.fov) / 2
-  const h = Math.atan(Math.tan(v) * aspect)
+  const h = Math.atan(Math.tan(v) * view.aspect)
   const dist = (header.radius * view.fit) / Math.sin(Math.min(v, h))
+  const fov = aspect >= view.aspect ? view.fov : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(v) * (view.aspect / aspect)))
+  const cam = new THREE.PerspectiveCamera(fov, aspect, header.radius / 100, header.radius * 20)
   const az = THREE.MathUtils.degToRad(view.azimuth)
   const el = THREE.MathUtils.degToRad(view.elevation)
   const [tx, ty, tz] = view.target

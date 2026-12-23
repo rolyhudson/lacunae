@@ -18,3 +18,15 @@
 
 .papers li > span:first-child { font-weight: 700; }
 
+
+/* Stage screen: the first screen under the header (height set from the measured header). */
+.stage-screen { height: calc(100dvh - 3.2rem); min-height: 22rem; display: flex; flex-direction: column; }
+.stage-screen > .model-hero { flex: 1 1 auto; min-height: 0; }
+.stage-head-narrow { padding: var(--s-4) var(--s-4) var(--s-3); }
+.stage-head-narrow .consequence { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+.stage-head-narrow .lede { font-size: var(--t-s); margin-top: var(--s-2); }
+@media (max-width: 700px) {
+  .stage-screen { min-height: 34rem; }
+  .model-hero--stage .model-stage { min-height: 14rem; }
+  .model-hero--stage .model-bar { padding: var(--s-2) var(--s-4); }
+}

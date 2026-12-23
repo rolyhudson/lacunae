@@ -9,6 +9,14 @@ npm run sketch:prototype                                   # port 5185, /project
 
 `/?open=lansdowne-road` opens the zoom card; its Open link carries the square into the page hero.
 
+## Layout: the Plausible stage (option B, Roly 2026-12-23)
+
+The first version put the model in a 16:9 box under the heading, so it started about 450 px down and ran past the fold. Roly chose option B over a split stage: **3D-led pages open on the Plausible stage**. The model fills the first screen under the header (height measured, since the header wraps on phones). Eyebrow, heading and lede sit over its top left on the sketch's translucent paper backing. The load button and, once loaded, the controls sit on the stage; the caption is in a thin bar along the bottom. Under 700 px the heading stacks above the model, so it never covers the drawing. Facts, body, images and the rest scroll below. All other project pages keep the confirmed stacked template.
+
+- The loaded view opens exactly on the poster at any box shape: distance comes from the poster's framing, and in a box narrower than the poster the field of view widens, as `mask-size: contain` does (`cameraFor` in `lines.ts`). Controls live on the stage, not in the bar, because a bar that grows on load resizes the stage and re-frames the camera (caught in review: a 6% jump).
+- Arrow, zoom and reset controls are SVG icons: IBM Plex Mono has no arrow glyphs, so they showed as underscores. Under 700 px all seven fit in one row.
+- Checked at 1440 × 900, 1280 × 680 and 375 × 740: the hero ends exactly at the fold, one `h1`, no overflow.
+
 ## What was built
 
 | Piece | Where | Notes |
@@ -35,8 +43,10 @@ Production build (`vite build` + `vite preview`), Lighthouse 12, headless Chromi
 
 | | Performance | Accessibility | Best practices | LCP | CLS |
 |---|---|---|---|---|---|
-| Desktop | 100 | 100 | 100 | 0.7 s | 0.002 |
-| Mobile (simulated slow 4G) | **86** | 100 | 100 | 3.6 s | 0.001 |
+| Desktop | 100 | 100 | 100 | 0.6 s | 0.011 |
+| Mobile (simulated slow 4G) | **89** | 100 | 100 | 3.5 s | 0.001 |
+
+(Stage layout. The first, inline layout scored mobile 86.)
 
 - **Mobile LCP is all render delay**: the heading can't paint until the JS bundle loads and React renders (client-side SPA). Prerendering each page to HTML at build is what closes it. That is the open question for 3.1, and this is the evidence for answering it with prerendering.
 - **Bundle:** page JS 97 KB gzipped. three.js + R3F (~250 KB gzipped) load only on click. Before the fix three.js had leaked into the page bundle through an eager decoder import; the decoder is now loaded with the viewer.

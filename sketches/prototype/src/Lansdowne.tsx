@@ -1,6 +1,7 @@
 // 1.6 prototype: the Lansdowne Road project page, built to the confirmed 1.5 template (proposal 10):
 // eyebrow, heading, lede, hero (object variant, 3D-led), facts, body, images, models and video, papers,
 // Smaller / Larger. Copy is a draft for Roly; no client names until the 5.4 review.
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router'
 import { BANDS, bySlug, kebab, neighbours, sizeLabel } from '../../wireframes/src/data'
 import { SketchMenu } from '../../wireframes/src/ui'
@@ -14,6 +15,13 @@ import posterUrl from '../../../public/models/lansdowne-road/panels.poster.webp?
 import Gallery, { type Img } from './Lightbox'
 
 const header = headerJson as LinesHeader
+
+// Under 700 px the heading goes above the model (rendered once: one h1 either way).
+const NARROW = '(max-width: 700px)'
+const useNarrow = () => useSyncExternalStore(
+  (cb) => { const m = matchMedia(NARROW); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb) },
+  () => matchMedia(NARROW).matches,
+)
 const SLUG = 'lansdowne-road'
 
 // Tags from the two legacy folders' KEYWORDS through content/tag-map.json (union, as the merge rule says).
@@ -48,24 +56,41 @@ export default function Lansdowne() {
   const p = bySlug(SLUG)!
   const band = BANDS.find((b) => b.id === p.band)!
   const { smaller, larger } = neighbours(SLUG)
+  const narrow = useNarrow()
   const [w, , d] = header.max.map((v, a) => v - header.min[a])
+  // Stage = the first screen under the header. The header wraps on phones, so measure it.
+  const mast = useRef<HTMLElement>(null)
+  const [mastH, setMastH] = useState<number | null>(null)
+  useLayoutEffect(() => {
+    const el = mast.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setMastH(el.getBoundingClientRect().height))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const head = (
+    <>
+      <p className="eyebrow">Lansdowne Road &middot; 2006&ndash;2008 &middot; Dublin</p>
+      <h1 className="consequence">One model, from first sketch to factory floor</h1>
+      <p className="lede">A shared parametric model of the stadium&rsquo;s skin: the datum that structure and cladding were designed to, and the source of the data the contractors built from.</p>
+    </>
+  )
 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="mast mast-inner">
+      <header className="mast mast-inner" ref={mast}>
         <Link to="/" className="wordmark" viewTransition>Lacunae</Link>
         <SketchMenu />
       </header>
       <main id="main" tabIndex={-1}>
-        <article className="page project v-object proto">
-          <header className="p-head">
-            <p className="eyebrow">Lansdowne Road &middot; 2006&ndash;2008 &middot; Dublin</p>
-            <h1 className="consequence">One model, from first sketch to factory floor</h1>
-            <p className="lede">A shared parametric model of the stadium&rsquo;s skin: the datum that structure and cladding were designed to, and the source of the data the contractors built from.</p>
-          </header>
-
+        {/* Option B (Roly, 2026-12-23): the Plausible stage. The model fills the first screen, heading over it;
+            under 700 px the heading stacks above the model so it never covers the drawing. */}
+        <div className="stage-screen" style={{ height: mastH === null ? undefined : `calc(100dvh - ${mastH}px)` }}>
+          {narrow && <div className="stage-head-narrow">{head}</div>}
           <ModelHero
+            layout="stage"
+            overlay={narrow ? undefined : <div className="head-text">{head}</div>}
             header={header}
             bin={binUrl}
             poster={posterUrl}
@@ -73,7 +98,8 @@ export default function Lansdowne() {
             label="Line drawing of the stadium's façade panels from the shared model: a continuous band that curves in plan and rises at one end."
             caption={<Nums>{`The façade panels from the shared model: ${header.segments} lines, about ${Math.round(w)} × ${Math.round(d)} m in plan. Converted from the original model data.`}</Nums>}
           />
-
+        </div>
+        <article className="page project v-object proto">
           <section aria-label="Facts">
             <dl className="facts">
               <div><dt className="eyebrow">Size</dt><dd className="mono">{sizeLabel(p)} &middot; <Link to={`/#w=${Math.round(p.size * 3)}`}>see it at scale</Link></dd></div>

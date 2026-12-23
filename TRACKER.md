@@ -7,7 +7,7 @@ Update this file in the same change as the work it describes. Plan lives in `PLA
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-0. **Next: Roly checks the 1.6 prototype, then gate 1.7.** `LACUNAE_SRC=<archive> node scripts/prototype-images.mjs` once, then `npm run sketch:prototype` (port 5185) -> `/projects/lansdowne-road`, or `/?open=lansdowne-road` for the zoom handoff. Five questions for Roly at the end of `docs/design/prototype.md` (heading draft, size 430 vs 211 m, years, copy, prerendering). Lighthouse: desktop 100/100, mobile Perf 86 / A11y 100 (LCP is SPA render delay: prerender in 3.1). Phase 3 shell must use a data router (`createBrowserRouter`), or view transitions never run. Screenshots: Playwright's `chrome-headless-shell`; Lighthouse with Playwright's `chromium-1200` as `CHROME_PATH`; in Git Bash prefix Vite with `MSYS_NO_PATHCONV=1` or `--base /` gets mangled.
+0. **Next: Roly checks the 1.6 prototype, then gate 1.7.** `LACUNAE_SRC=<archive> node scripts/prototype-images.mjs` once, then `npm run sketch:prototype` (port 5185) -> `/projects/lansdowne-road`, or `/?open=lansdowne-road` for the zoom handoff. Five questions for Roly at the end of `docs/design/prototype.md` (heading draft, size 430 vs 211 m, years, copy, prerendering). Lighthouse: desktop 100/100, mobile Perf 89 / A11y 100; 3D-led pages now use the Plausible stage (option B) (LCP is SPA render delay: prerender in 3.1). Phase 3 shell must use a data router (`createBrowserRouter`), or view transitions never run. Screenshots: Playwright's `chrome-headless-shell`; Lighthouse with Playwright's `chromium-1200` as `CHROME_PATH`; in Git Bash prefix Vite with `MSYS_NO_PATHCONV=1` or `--base /` gets mangled.
 1. **Repo state:** everything through round 2f committed and pushed; push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
@@ -47,7 +47,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [~] 1.3 Design system v0: tokens + light/dark + focus done (`src/design/`); core components move to 3.2 with the shell
 - [x] 1.4 Information architecture and URL scheme: `docs/design/ia.md` approved (routes, nav, filters, slugs); `content/tag-map.json` covers all 70 legacy keywords
 - [x] 1.5 Wireframes: live greyscale pages (`sketches/wireframes`, `docs/design/wireframes.md`); approved 2026-12-23 after rounds 1–3 and a close-out pass (landing = Unreasonable, one site menu from the sketch label, index one scale at a time + Filter, bowl page = Stretch, project template + Smaller/Larger by size)
-- [~] 1.6 Prototype: Lansdowne Road page with a real 3D model, built (`sketches/prototype`, `docs/design/prototype.md`): converter, poster, lazy viewer, click-to-load embed, lightbox; Lighthouse desktop 100/100, mobile 86/100; awaiting Roly's real-browser check
+- [~] 1.6 Prototype: Lansdowne Road page with a real 3D model, built (`sketches/prototype`, `docs/design/prototype.md`): converter, poster, lazy viewer, click-to-load embed, lightbox; Lighthouse desktop 100/100, mobile 89/100; stage layout (option B) after Roly's first look; awaiting Roly's real-browser check
 - [ ] 1.7 **GATE:** Roland approves direction
 
 ## Phase 2: Content pipeline
@@ -166,6 +166,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Width-matched font fallbacks (fixes CLS 0.37 -> 0.001 on mobile): `--mono` falls back to Courier New, `--sans` to Arial, new `--sans-condensed` to Arial Narrow; every condensed rule uses it |
 | 2026-12-23 | Prototype images stay gitignored until the 5.4 imagery review; `sharp` added as a dev dependency (2.4 needs it) |
 | 2026-12-23 | Routing must use a data router (`createBrowserRouter`): React Router runs `viewTransition` only in data mode, so the 1.5 wireframes' handoff was a plain cut |
+| 2026-12-23 | 3D-led project pages open on the Plausible stage (option B, Roly): the model fills the first screen under the header, heading over its top left on a paper wash, controls on the stage, caption in a bottom bar; under 700 px the heading stacks above. Every other project page keeps the stacked template. Viewer opens exactly on the poster at any box shape |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -224,3 +225,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | Session end: 1.5 rounds 1–3 pushed; next session closes 1.5 from the open proposals in `docs/design/wireframes.md`, then 1.6 |
 | 2026-12-23 | Claude + Roly | 1.5 closed: remaining proposals confirmed; Free labs walks by its smaller entry (made explicit in the wireframe data); next 1.6 |
 | 2026-12-23 | Claude + Roly | 1.6 Lansdowne Road prototype built: converter, poster, lazy viewer, embed, lightbox; CLS fixed with width-matched fallbacks; view-transition router bug found and fixed in the prototype; Lighthouse desktop 100/100, mobile 86/100. Awaiting Roly's browser check |
+| 2026-12-23 | Claude + Roly | 1.6 layout: model was cut off below the fold; Roly chose option B, the Plausible stage, for 3D-led pages. Viewer framing matches the poster at any aspect; arrow controls as icons |

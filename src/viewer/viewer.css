@@ -19,3 +19,26 @@
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .embed .embed-title { font-weight: 700; font-size: var(--t-l); line-height: 1.1; margin-bottom: var(--s-2); }
 .embed .embed-note { font: var(--t-xs) / 1.4 var(--mono); color: var(--ink-soft); margin-top: var(--s-3); max-width: 36ch; }
+
+/* Icons (arrows: the mono face has no arrow glyphs) */
+.icon { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.model-controls .pad { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+/* ---- Stage layout (Plausible stage, option B, 2026-12-23): fills its parent, heading over the drawing,
+   status/controls/caption in a bar along the bottom (the sketch's panel). ---- */
+.model-hero--stage { display: flex; flex-direction: column; height: 100%; }
+.model-hero--stage .model-stage { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; border: 0; border-bottom: var(--hair) solid var(--rule); }
+.model-hero--stage .model-bar { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-5); padding: var(--s-2) var(--s-5); }
+.model-hero--stage .model-bar > * { margin: 0; }
+.model-hero--stage .caption { margin: 0; }
+.stage-head { position: absolute; top: 0; left: 0; padding: var(--s-5); max-width: min(38rem, 100%); pointer-events: none; }
+.stage-head > * { pointer-events: auto; }
+.stage-head .head-text { width: fit-content; max-width: 100%; background: color-mix(in srgb, var(--paper) 88%, transparent); padding: var(--s-1) var(--s-4) var(--s-3) 0; }
+/* Controls sit on the stage (bottom), so loading never resizes it. */
+.model-stage .model-controls { position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-3); margin: 0; justify-content: flex-end; pointer-events: none; }
+.model-stage .model-controls > * { pointer-events: auto; }
+.model-stage .model-controls .hint { margin-right: auto; background: color-mix(in srgb, var(--paper) 88%, transparent); padding: var(--s-1) var(--s-2); }
+.model-stage .model-controls .btn { background: var(--paper); }
+@media (max-width: 700px) { .model-stage .model-controls .hint { display: none; } .model-stage .model-controls { left: var(--s-2); right: var(--s-2); bottom: var(--s-2); justify-content: center; } .model-stage .model-controls .btn { min-width: 2.5rem; min-height: 2.5rem; padding: var(--s-2); } }
+.model-controls .reset-icon { display: none; }
+@media (max-width: 700px) { .model-controls .reset-text { display: none; } .model-controls .reset-icon { display: block; } .model-controls .pad { flex-wrap: nowrap; gap: var(--s-1); } }

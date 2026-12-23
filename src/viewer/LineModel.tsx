@@ -50,6 +50,8 @@ function Scene({ header, lines, handle }: { header: LinesHeader; lines: DecodedL
     const start = cameraFor(header, view, aspect)
     const cam = camera as THREE.PerspectiveCamera
     cam.position.copy(start.position)
+    cam.fov = start.fov
+    cam.aspect = aspect
     cam.near = start.near
     cam.far = start.far
     cam.updateProjectionMatrix()
