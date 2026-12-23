@@ -1,4 +1,4 @@
-// Number style (decided 2026-12-22), shared by all three sketches; the rule for the 1.3 tokens.
+// Number style (decided 2026-12-22), part of the design system (1.3).
 // SI / ISO 80000: numbers of five or more digits are grouped in threes by a thin gap, never a comma
 // (a comma is a decimal mark in much of Europe and Latin America). Four digits and years stay ungrouped.
 // The decimal mark is a point. In HTML the gap is CSS margin (see <Nums>), not a character, so screen

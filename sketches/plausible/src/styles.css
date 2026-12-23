@@ -1,26 +1,7 @@
-/* Type (decided 2026-12-22): Archivo variable (width + weight) for display and text, IBM Plex Mono for data. Both OFL, self-hosted, Latin subsets load on demand. */
-@import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/700.css';
+/* Tokens, fonts, base, focus and number grouping come from the design system (1.3). */
+@import '../../../src/design/tokens.css';
 
-:root {
-  --ink: #0a0a0a;
-  --paper: #ffffff;
-  --hot: #ff3d00; /* "look here": what changed (thin bar) and warnings (hatch + label + symbol); form tells them apart; never the only carrier of meaning; ink on hot, never paper on hot */
-  --grey: #6b6b6b;
-  --rule: #0a0a0a;
-  --sans: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
-  --condensed: 72%; /* display width; the zoom overrides it per scale */
-  --hair: 1px; /* the one line weight (decided 2026-12-22) */
-  --wash: #ececec; /* highlight fill */
-  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-html, body, #root { height: 100%; margin: 0; }
-body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html, body, #root { height: 100%; }
 .status { padding: 2rem; font-family: var(--mono); }
 .fine { font: 0.75rem/1.4 var(--mono); color: var(--grey); max-width: 60ch; }
 
@@ -28,8 +9,6 @@ a { color: inherit; }
 /* Type pair (review C5/D4): heavy display for the consequence, monospace for everything that explains or measures. */
 .lede { font: clamp(0.9rem, 1.2vw, 1.05rem)/1.45 var(--mono); max-width: 52ch; margin: 1rem 0 0; }
 .display.says { font-size: clamp(2.25rem, 6vw, 5rem); line-height: 0.9; max-width: 16ch; }
-/* Digit grouping: a thin visual gap, no character (numbers.ts). */
-.num .g { margin-left: 0.16em; }
 .eyebrow { font: 0.8rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 1rem; }
 
 /* ---------- Home: the scale spine ---------- */
@@ -49,7 +28,7 @@ a { color: inherit; }
 .ruler .dots i { width: 8px; height: 8px; background: var(--ink); display: block; }
 .ruler a:hover .nm { text-decoration: underline; text-decoration-thickness: 3px; }
 .ruler a.on { background: var(--ink); color: var(--paper); }
-.ruler a.on .rg { color: #d0d0d0; }
+.ruler a.on .rg { color: var(--grey-on-ink); }
 .ruler a.on .dots i { background: var(--paper); }
 .ruler a.on::after { content: ''; position: absolute; right: -1px; top: 0; bottom: 0; width: 8px; background: var(--hot); }
 .hint { font: 0.7rem var(--mono); color: var(--grey); margin: 1rem 0 0; }
@@ -64,7 +43,7 @@ a { color: inherit; }
 .rows li.live a { background: linear-gradient(var(--hot), var(--hot)) left bottom / 0 4px no-repeat; transition: background-size 0.25s ease; }
 .rows li.live a:hover, .rows li.live a:focus-visible { background-size: 100% 4px; }
 .rows li.live .ti::after { content: ' \2192'; }
-.rows li.idle { color: #3a3a3a; }
+.rows li.idle { color: var(--ink-soft); }
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; margin: 0 0 1rem; font: 0.75rem var(--mono); }
 
 /* ---------- Project stage (3D page) ---------- */
@@ -74,7 +53,7 @@ a { color: inherit; }
 .stage-head > * { pointer-events: auto; }
 .back { display: inline-block; font: 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; background: var(--paper); padding: 0.25rem 0.5rem; border: var(--hair) solid var(--rule); text-decoration: none; }
 .back:hover { background: var(--ink); color: var(--paper); }
-.stage-head .head-text { display: block; width: fit-content; max-width: 100%; background: rgba(255, 255, 255, 0.88); padding: 0.25rem 0.75rem 0.5rem 0; }
+.stage-head .head-text { display: block; width: fit-content; max-width: 100%; background: color-mix(in srgb, var(--paper) 88%, transparent); padding: 0.25rem 0.75rem 0.5rem 0; }
 
 .panel { position: relative; flex: 0 0 auto; background: var(--paper); border-top: var(--hair) solid var(--rule); padding: 0.9rem 1.5rem 1rem; max-height: 52vh; overflow: auto; }
 .rail { position: relative; height: 10px; border-top: var(--hair) solid var(--rule); margin: 0.25rem 0 0; }
@@ -86,9 +65,9 @@ a { color: inherit; }
 .steps button { width: 100%; cursor: pointer; background: var(--paper); border: var(--hair) solid var(--rule); padding: 0.35rem 0.1rem; display: flex; flex-direction: column; align-items: center; font-family: var(--mono); color: var(--ink); }
 .steps button .n { font-weight: 900; font-size: 1.15rem; line-height: 1; }
 .steps button .gap { font-size: 0.6rem; margin-top: 0.15rem; color: var(--grey); }
-.steps button:hover { background: #eee; }
+.steps button:hover { background: var(--wash); }
 .steps button.on { background: var(--ink); color: var(--paper); }
-.steps button.on .gap { color: #d0d0d0; }
+.steps button.on .gap { color: var(--grey-on-ink); }
 .caption { margin: 0 0 0.75rem; font-size: clamp(1.05rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; }
 .caption .date { display: block; font: 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 400; margin-bottom: 0.25rem; }
 
@@ -103,7 +82,7 @@ a { color: inherit; }
 .legend .k { display: inline-block; width: 1.4rem; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 0.4rem; }
 .legend .carried { border-color: var(--ink); }
 .legend .added { border-color: var(--hot); border-top-width: 5px; }
-.legend .gone { border-color: #9a9a9a; border-top-style: dashed; }
+.legend .gone { border-color: var(--ghost); border-top-style: dashed; }
 .slider { display: flex; align-items: center; gap: 1rem; font: 0.8rem var(--mono); margin-bottom: 0.5rem; }
 .slider input { flex: 1; max-width: 32rem; accent-color: var(--ink); }
 

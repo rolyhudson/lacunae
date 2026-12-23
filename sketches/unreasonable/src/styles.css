@@ -1,4 +1,4 @@
-/* Unreasonable sketch. Tokens come from the Plausible sketch. */
+/* Unreasonable sketch. Tokens come from src/design/tokens.css (via the Plausible styles). */
 .zoom { position: relative; }
 .runway { height: 1400vh; }
 .stick { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
@@ -31,8 +31,7 @@
 .time .tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 0.55rem; background: var(--grey); }
 .time .tick.on::before { height: 1.3rem; background: var(--ink); }
 .time .tick.hi::before { height: 1.9rem; background: var(--ink); }
-.time .tick:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; } /* focus rings stay heavier than lines, for visibility */
-.time .tip { position: absolute; bottom: 100%; margin-bottom: 0.35rem; font: 0.75rem var(--mono); white-space: nowrap; background: var(--paper); border: 1px solid var(--rule); padding: 0.2rem 0.45rem; pointer-events: none; }
+.time .tip { position: absolute; bottom: 100%; margin-bottom: 0.35rem; font: 0.75rem var(--mono); white-space: nowrap; background: var(--paper); border: var(--hair) solid var(--rule); padding: 0.2rem 0.45rem; pointer-events: none; }
 .time .yr { position: absolute; bottom: 0; font: 0.7rem var(--mono); color: var(--grey); border-left: 1px solid var(--grey); padding-left: 0.25rem; }
 
 /* Preview card: docked bottom left, above the time strip. */

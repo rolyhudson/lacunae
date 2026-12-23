@@ -1,10 +1,11 @@
-import Nums from './Nums'
-import { fmtNum } from './numbers'
+import Nums from '../../../src/design/Nums'
+import { fmtNum } from '../../../src/design/numbers'
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
 import { loadSg50, type Step, type StepGeo } from './data'
 import ShiftView from './ShiftView'
+import { usePalette } from '../../../src/design/tokens'
 
 type Loaded = Awaited<ReturnType<typeof loadSg50>>
 
@@ -17,20 +18,21 @@ function dayGap(a: string, b: string) {
 }
 
 function Scene({ geo, radius }: { geo: StepGeo; radius: number }) {
+  const c = usePalette()
   return (
     <>
-      <color attach="background" args={['#ffffff']} />
+      <color attach="background" args={[c.paper]} />
       {/* ghost: in the previous step, not in this one */}
       <lineSegments geometry={geo.removed}>
-        <lineBasicMaterial color="#9a9a9a" transparent opacity={0.55} />
+        <lineBasicMaterial color={c.ghost} transparent opacity={0.55} />
       </lineSegments>
       {/* carried over */}
       <lineSegments geometry={geo.base}>
-        <lineBasicMaterial color="#0a0a0a" />
+        <lineBasicMaterial color={c.ink} />
       </lineSegments>
       {/* added by this step */}
       <lineSegments geometry={geo.added}>
-        <lineBasicMaterial color="#ff3d00" />
+        <lineBasicMaterial color={c.hot} />
       </lineSegments>
       <ShiftView />
       <OrbitControls makeDefault enableDamping autoRotate={!reduced()} autoRotateSpeed={0.6} maxDistance={radius * 6} />

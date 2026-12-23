@@ -1,0 +1,96 @@
+/* Lacunae design tokens v0 (1.3). The one source: the site and the sketches import this file.
+   Decisions behind each value are in TRACKER.md (decisions log, 2026-12-22 and 2026-12-23).
+   Canvas and three.js read the same values at runtime through tokens.ts; never copy a hex into a component. */
+
+/* Type (decided 2026-12-22): Archivo variable (width + weight) for display and text, IBM Plex Mono for data.
+   Both OFL, self-hosted via Fontsource; Latin subsets load on demand. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/700.css';
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Colour: light ("drawing on paper") ---- */
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --ink-soft: #3a3a3a; /* secondary text that is still body text (idle rows): 11.4:1 */
+  --grey: #6b6b6b; /* captions, help, data labels: 5.3:1 */
+  --grey-on-ink: #d0d0d0; /* grey text on an inverted (ink) fill: 12.8:1 */
+  --rule: #0a0a0a; /* every rule, border and drawn square, at --hair */
+  --wash: #ececec; /* highlight fill under geometry; hover fill */
+  --ghost: #9a9a9a; /* lines only, never text: geometry that has gone (dashed in legends) */
+  --faint: #b5b5b5; /* lines only, never text: secondary drawing lines (sightlines) */
+  /* "Look here": what changed (thin bar) and warnings (hatch + filled label + symbol); form tells them apart,
+     never the only carrier of meaning. On paper it is 3.5:1: graphics only, never text in hot. */
+  --hot: #ff3d00;
+  --on-hot: #0a0a0a; /* text on a hot fill, both modes (5.6:1); light text on hot fails */
+  --plate: #ffffff; /* background behind result colours (bowl analysis); stays light in both modes */
+
+  /* ---- Line ---- */
+  --hair: 1px; /* the one line weight (decided 2026-12-22) */
+  --focus-w: 2px; /* focus ring, heavier than lines so it is never missed */
+
+  /* ---- Type ---- */
+  --sans: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --condensed: 72%; /* display width; the zoom overrides it per scale */
+  /* Scale: mono data sizes are fixed; display and text sizes are fluid. */
+  --t-2xs: 0.65rem; /* drawing labels at full size */
+  --t-xs: 0.72rem; /* fine print, readout labels */
+  --t-s: 0.8rem; /* mono UI: eyebrows, buttons, legends */
+  --t-m: 1rem; /* body */
+  --t-l: clamp(1.1rem, 2vw, 1.6rem); /* row titles, captions */
+  --t-xl: clamp(1.8rem, 4vw, 3rem); /* stats */
+  --t-2xl: clamp(2.25rem, 6vw, 5rem); /* consequence heading */
+  --t-3xl: clamp(3.5rem, 13vw, 11rem); /* display */
+  --track-caps: 0.08em; /* letter-spacing for uppercase mono */
+
+  /* ---- Space: one step ladder, rem so it follows the reader's text size ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem; /* page gutter */
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+}
+
+/* ---- Colour: dark ("drawing on a lightbox"); follows the system, no toggle in v0 ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111111;
+    --ink: #ebebeb; /* 15.8:1 */
+    --ink-soft: #c8c8c8; /* 11.3:1 */
+    --grey: #9a9a9a; /* 6.7:1 */
+    --grey-on-ink: #4a4a4a; /* on #ebebeb: 7.4:1 */
+    --rule: #bdbdbd; /* light lines read heavier on dark: dim the colour, keep 1 px */
+    --wash: #2a2a2a;
+    --ghost: #6b6b6b;
+    --faint: #4a4a4a;
+    --hot: #ff3d00; /* 5.3:1 on dark paper */
+  }
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+
+/* Focus: one rule for everything. 2 px ink outline with a 2 px paper halo outside it, square corners,
+   keyboard only, never hot. In forced colours the box-shadow drops and the outline carries it. */
+:focus-visible {
+  outline: var(--focus-w) solid var(--ink);
+  outline-offset: 0;
+  box-shadow: 0 0 0 calc(var(--focus-w) * 2) var(--paper);
+  border-radius: 0;
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Digit grouping: a thin visual gap, no character (numbers.ts). */
+.num .g { margin-left: 0.16em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

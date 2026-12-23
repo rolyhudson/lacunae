@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { PROJECTS } from '../../plausible/src/projects'
 import { fmtSize } from './sizes'
-import Nums from '../../plausible/src/Nums'
+import Nums from '../../../src/design/Nums'
+import { usePalette } from '../../../src/design/tokens'
 
 // Preview card: the zoom-to-page handoff (review A7). Opens in place; "Open" goes on to the page.
 
@@ -72,9 +73,10 @@ export function Card({ items, pick, geo, onPick, onClose }: {
   }, [onClose])
 
   const hasPlan = !!pick && (pick.title === 'SG50' || pick.title === 'Seating Bowl Generator')
+  const { ink } = usePalette()
   useEffect(() => {
-    if (pick && plan.current) drawPlan(plan.current, pick.title, geo, getComputedStyle(document.documentElement).getPropertyValue('--ink').trim())
-  }, [pick, geo])
+    if (pick && plan.current) drawPlan(plan.current, pick.title, geo, ink)
+  }, [pick, geo, ink])
 
   const meta = pick && PROJECTS.find((p) => p.title === pick.title)
   const href = pick && PAGES[pick.title]

@@ -1,5 +1,5 @@
-import Nums from '../../plausible/src/Nums'
-import { fmtNum } from '../../plausible/src/numbers'
+import Nums from '../../../src/design/Nums'
+import { fmtNum } from '../../../src/design/numbers'
 import { useMemo, useRef, useState } from 'react'
 import { DEFAULTS, LIMITS, PITCH, SEAT_WIDTH, outcome, section, type Outcome, type Params, type Pt, type Tier } from './section'
 

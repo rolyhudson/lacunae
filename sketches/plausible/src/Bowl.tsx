@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { loadBowl } from './data'
 import ShiftView from './ShiftView'
-import Nums from './Nums'
-import { fmtNum } from './numbers'
+import { usePalette } from '../../../src/design/tokens'
+import Nums from '../../../src/design/Nums'
+import { fmtNum } from '../../../src/design/numbers'
 
 type Loaded = Awaited<ReturnType<typeof loadBowl>>
 
@@ -14,10 +15,11 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 function Scene({ data, height }: { data: Loaded; height: number }) {
   // Horizontal section: keep everything at or below `height`.
+  const c = usePalette()
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), height), [height])
   return (
     <>
-      <color attach="background" args={['#ffffff']} />
+      <color attach="background" args={[c.plate]} /* result colours stay on a light plate in both modes */ />
       <mesh geometry={data.geometry}>
         <meshBasicMaterial vertexColors side={THREE.DoubleSide} clippingPlanes={[plane]} />
       </mesh>

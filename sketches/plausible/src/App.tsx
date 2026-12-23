@@ -1,4 +1,4 @@
-import Nums from './Nums'
+import Nums from '../../../src/design/Nums'
 import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react'
 import { BANDS, PROJECTS, type BandId, type Consequence } from './projects'
 

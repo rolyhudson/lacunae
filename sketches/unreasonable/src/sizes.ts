@@ -3,7 +3,7 @@
 // 'estimate' = Roly's figure from memory, reviewed 2026-12-22; 'proposal' = unreviewed guess. Both show as "≈".
 // Titles must match sketches/plausible/src/projects.ts.
 
-import { fmtNum } from '../../plausible/src/numbers'
+import { fmtNum } from '../../../src/design/numbers'
 
 export type SizeBasis = 'model' | 'estimate' | 'proposal'
 

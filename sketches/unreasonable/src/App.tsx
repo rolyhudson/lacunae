@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { BANDS, BAND_FROM, PROJECTS, type BandId } from '../../plausible/src/projects'
 import { SIZES, fmtSize } from './sizes'
 import { Card } from './Card'
-import { canvasNums } from '../../plausible/src/numbers'
+import { canvasNums } from '../../../src/design/numbers'
+import { usePalette, type Palette } from '../../../src/design/tokens'
 
 // One continuous zoom, 20 cm to 3000 km. Scroll maps to log10 of the frame width through a
 // content-weighted warp (built below ITEMS): scales with projects in view get more scroll, empty ones less.
@@ -115,7 +116,8 @@ function hitTest(hits: Hit[], x: number, y: number): { group: number; item: Item
   return inside.length ? { group: inside[0].group, item: null } : null
 }
 
-function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, ink: string, wash: string, hi: number | null): Hit[] {
+function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: number, geo: Geo, c: Palette, hi: number | null): Hit[] {
+  const { ink, wash } = c
   const hits: Hit[] = []
   ctx.clearRect(0, 0, w, h)
   const px = (Math.min(w, h) * 0.78) / frameM // pixels per metre
@@ -162,7 +164,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, frameM: numbe
   ctx.lineJoin = 'round'
   // Labels get a paper-coloured halo so they stay legible over geometry.
   const label = (t: string, x: number, y: number) => {
-    ctx.strokeStyle = '#ffffff'
+    ctx.strokeStyle = c.paper
     ctx.lineWidth = 4
     ctx.strokeText(t, x, y)
     ctx.fillText(t, x, y)
@@ -213,6 +215,7 @@ export default function App() {
   const [frameM, setFrameM] = useState(() => (STILL > 0 ? STILL : LANDING))
   const [missing, setMissing] = useState(false)
   const [fontsReady, setFontsReady] = useState(false)
+  const palette = usePalette() // redraws when light/dark flips
   useEffect(() => {
     // Canvas text doesn't trigger a web-font load: ask for both faces, then redraw.
     Promise.all([document.fonts.load('800 15px "Archivo Variable"'), document.fonts.load('700 13px "IBM Plex Mono"')])
@@ -268,10 +271,9 @@ export default function App() {
     if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr }
     const ctx = c.getContext('2d')!
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    const css = getComputedStyle(document.documentElement)
     const lit = card ? card.group : hi === null ? null : STRIP[hi].it.group // open card wins over hover
-    hits.current = draw(ctx, w, h, frameM, geo, css.getPropertyValue('--ink').trim(), css.getPropertyValue('--wash').trim(), lit)
-  }, [frameM, geo, hi, card, fontsReady])
+    hits.current = draw(ctx, w, h, frameM, geo, palette, lit)
+  }, [frameM, geo, hi, card, fontsReady, palette])
 
   const openCard = (group: number, item: Item | null, from: HTMLElement | null) => {
     if (!card) opener.current = from

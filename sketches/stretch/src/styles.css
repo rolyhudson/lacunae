@@ -1,4 +1,4 @@
-/* Stretch sketch. Tokens come from the Plausible sketch (--ink, --paper, --hot, --grey). */
+/* Stretch sketch. Tokens come from src/design/tokens.css (via the Plausible styles). */
 .stretch { min-height: 100%; display: flex; flex-direction: column; }
 .stretch .tag { color: var(--grey); }
 .intro { padding: 1.5rem 1.5rem 1rem; border-bottom: var(--hair) solid var(--rule); }
@@ -22,7 +22,7 @@
 .section .scale { stroke: var(--ink); stroke-width: var(--hair); }
 .section .now { fill: none; stroke: var(--ink); stroke-width: var(--hair); stroke-linejoin: miter; }
 .section .ghost { fill: none; stroke: var(--hot); stroke-width: var(--hair); stroke-dasharray: 4 3; }
-.section .sight { stroke: #b5b5b5; stroke-width: var(--hair); }
+.section .sight { stroke: var(--faint); stroke-width: var(--hair); }
 .section .eye { fill: var(--ink); }
 .section .lab { font: 0.65px var(--mono); fill: var(--grey); text-transform: uppercase; }
 .section .lab.strong { fill: var(--ink); font-weight: 700; }
@@ -42,10 +42,10 @@
 .readout .limit { font: 0.72rem var(--mono); color: var(--grey); }
 /* Warning: the same hot as "what changed", told apart by form. A change is a thin bar beside one line;
    a warning is a hazard-hatched edge, a filled hot label with a symbol, and the excess spelled out.
-   Ink on hot only (5.6:1); never paper on hot. */
+   Text on hot is --on-hot (5.6:1) in both modes; never paper on hot. */
 .readout .over { position: relative; padding-left: calc(1.25rem + 10px); }
 .readout .over::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(-45deg, var(--ink) 0 4px, var(--hot) 4px 8px); }
-.readout .warn { align-self: flex-start; order: -1; margin-bottom: 0.3rem; background: var(--hot); color: var(--ink); font: 700 0.95rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.5rem; }
+.readout .warn { align-self: flex-start; order: -1; margin-bottom: 0.3rem; background: var(--hot); color: var(--on-hot); font: 700 0.95rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.5rem; }
 .readout .over .limit { color: var(--ink); font-size: 0.85rem; font-weight: 700; }
 .section .over-band { fill: none; stroke: var(--hot); stroke-width: 7; stroke-linecap: butt; stroke-linejoin: round; }
 .section .over-mark .tri { fill: var(--hot); stroke: var(--ink); stroke-width: 1; }
