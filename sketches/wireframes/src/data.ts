@@ -84,8 +84,11 @@ export const ENTRIES: WfProject[] = PROJECTS.map((p) => {
   }
 })
 
-/** One per page, named by its page (Free labs: one page, two zoom entries and two index rows). */
-export const PAGES: WfProject[] = ENTRIES.filter((e, i) => ENTRIES.findIndex((f) => f.slug === e.slug) === i).map((e) => ({ ...e, title: e.page }))
+/** One per page, named by its page (Free labs: one page, two zoom entries and two index rows).
+ *  A page with several entries takes its smallest one, so it has one place on the size spine (decided 2026-12-23). */
+export const PAGES: WfProject[] = ENTRIES.filter((e) => !ENTRIES.some((f) => f.slug === e.slug && f.size < e.size))
+  .filter((e, i, a) => a.findIndex((f) => f.slug === e.slug) === i)
+  .map((e) => ({ ...e, title: e.page }))
 
 export const bySlug = (slug: string) => PAGES.find((p) => p.slug === slug)
 

@@ -1,6 +1,6 @@
 # Wireframes (1.5)
 
-Status: **built 2026-12-23; review rounds 1–3 done, remaining proposals open.** The wireframes are live greyscale pages (format chosen by Roly, 2026-12-23): `npm run sketch:wireframes` (port 5184), source `sketches/wireframes/`. They use the real tokens (`src/design/`), the real project list, sizes and slugs, and the routes in `ia.md`. Placeholder boxes and grey bars stand in for images and copy, so nothing reads as proposed text. Each design decision is pinned to the page as a dashed **WF** note; the button at the bottom right hides them.
+Status: **approved 2026-12-23** (review rounds 1–3, then every remaining proposal confirmed by Roly). The wireframes are live greyscale pages (format chosen by Roly, 2026-12-23): `npm run sketch:wireframes` (port 5184), source `sketches/wireframes/`. They use the real tokens (`src/design/`), the real project list, sizes and slugs, and the routes in `ia.md`. Placeholder boxes and grey bars stand in for images and copy, so nothing reads as proposed text. Each design decision is pinned to the page as a dashed **WF** note; the button at the bottom right hides them.
 
 Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typecheck and lint pass. **Not checked:** a real phone, screen reader, dark mode by eye, or the view transition with a real pointer (headless can't show it).
 
@@ -39,17 +39,15 @@ Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typechec
 **Round 3 (Roly, 2026-12-23):**
 - **One nav system site-wide:** every page has the wordmark and the sketch-label menu (Projects, Publications, Other work, About; the current page is marked). The header no longer has a Projects link, and the footer no longer carries navigation. Inner pages keep a thin footer with only the climate repos, LinkedIn (after the byline) and the dates; the landing has none.
 
-## Proposals for review (not yet decided)
+**Close-out (Roly, 2026-12-23):** every remaining proposal confirmed as written, with two notes:
+- **Footer** (was 2): superseded by round 3. Inner pages carry only the climate repos, LinkedIn once the byline is settled, and the dates. No navigation, no contact form.
+- **Smaller / Larger and Free labs** (11): a page with two zoom entries takes its smaller one on the size walk (Free labs walks as Component, ~1 m), so every page has exactly one place on the spine.
 
-**Shell**
-1. (Settled in round 3: one menu, from the sketch label, on every page.)
-2. Footer: Publications, Other work, About, then the climate repos, LinkedIn once the byline is settled, and the dates. No contact form.
+## Confirmed proposals
 
 **Home**
 3. Label rule for the zoom (fixes the round 2 overrun at 375 px). A square gets its name only when the name fits inside it and clears the next square in; otherwise it has no label, and a tap opens its card. The time strip stays the keyboard path to every project.
-4. (Dropped in round 1: the In view list. No project list on the landing.)
-5. Under 700 px the scale jumps leave the drawing for one row beneath it (fixes "buttons sit over the drawing"); the sketch label wraps to two lines at 375 px.
-6. (Settled in round 2: the card stays where the sketch docks it.)
+5. Under 700 px the scale jumps leave the drawing for one row beneath it; the sketch label wraps to two lines at 375 px.
 
 **Index**
 7. Ruler options are links (`?scale=room`, `?view=filter`), so back works and every view can be shared. At 375 px the six options wrap to a 3 × 2 grid.
@@ -58,13 +56,13 @@ Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typechec
 
 **Project page**
 10. One template in this order: eyebrow, heading, lede, then the variant's hero, then facts, body, images, models and video, papers, then **Smaller / Larger**.
-11. **Smaller / Larger** walks to the next project by size, not by date: the scale spine, used from inside a page.
-12. Heading: the consequence where one is written. Otherwise the project name at the same size, with the band in the eyebrow. Full display size is kept for section pages (Projects, Publications), because a long name at display size ran to three lines.
+11. **Smaller / Larger** walks to the next project by size, not by date. A page with several zoom entries uses its smallest.
+12. Heading: the consequence where one is written. Otherwise the project name at the same size, with the band in the eyebrow. Full display size is kept for section pages (Projects, Publications).
 13. SG50 keeps the Plausible step-through (one line on what changed, ten steps, the "different layer" state).
 14. Object variant: 3D-led pages show a poster and a "Load 3D model · size" button. Three.js loads on click, and without WebGL the poster stays. Image-led pages show one lead image.
 15. Link-out variant: one image, then "Open the live site" and "Code on GitHub". No gallery or embeds.
 16. Facts as a definition list. Scale and filter tags link into the index with that filter on. Fact tags are plain text.
-17. Images: up to 12, 3 columns (2 at 375 px), opening in a lightbox. Sketchfab and YouTube stay behind click-to-load posters.
+17. Images: up to 12, 3 columns (2 at 375 px), opening in a lightbox. Sketchfab and YouTube stay behind click-to-load posters. Lightbox keyboard and focus behaviour checked in a real browser in 1.6.
 
 **Other work**: one sentence and one image each, 3 columns (1 at 375 px), sharing the same lightbox. Not on the zoom.
 
