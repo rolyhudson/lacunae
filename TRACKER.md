@@ -3,11 +3,11 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); next 1.5 wireframes; Phase 0 complete
+**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); 1.5 wireframes built, in review (`docs/design/wireframes.md`); Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-0. **Next session: 1.5 wireframes** (home, index, project page variants: consequence / object / link-out, Other work, mobile). Build on `docs/design/ia.md` (routes, nav, filters, slugs) and the tokens in `src/design/`. Fold in the round 2 loose ends at 375 px (canvas labels overrun squares; scale buttons cover the drawing). 1.3 core components land with the shell (3.2).
+0. **Next: Roly reviews 1.5 wireframes** (`npm run sketch:wireframes`, port 5184; `docs/design/wireframes.md` lists 17 proposals plus screenshots). Confirm or change each, log the confirmed ones as decisions, then 1.6 (Lansdowne Road prototype). Screenshots: Playwright's `chrome-headless-shell` works on this machine where headless Edge hangs. 1.3 core components land with the shell (3.2).
 1. **Repo state:** everything through round 2f committed and pushed; push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
@@ -46,7 +46,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [x] 1.2 Visual direction (round 2 approved 2026-12-22): three directions in `docs/design/brief.md`, all sketched on real data: Plausible `sketches/plausible` (`npm run sketch`), Stretch `sketches/stretch` (`npm run sketch:stretch`), Unreasonable `sketches/unreasonable` (`npm run sketch:unreasonable`). Layered reading: Unreasonable = navigation, Stretch = consequence pages, Plausible = object pages + accessible ruler. Review round 1 done (one reviewer); findings in `docs/design/review-questions.md`
 - [~] 1.3 Design system v0: tokens + light/dark + focus done (`src/design/`); core components move to 3.2 with the shell
 - [x] 1.4 Information architecture and URL scheme: `docs/design/ia.md` approved (routes, nav, filters, slugs); `content/tag-map.json` covers all 70 legacy keywords
-- [ ] 1.5 Wireframes (home, index, project variants, Other work, mobile)
+- [~] 1.5 Wireframes: built as live greyscale pages (`sketches/wireframes`, `docs/design/wireframes.md`); in review
 - [ ] 1.6 Prototype: Lansdowne Road page with a real 3D model
 - [ ] 1.7 **GATE:** Roland approves direction
 
@@ -156,6 +156,8 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Tags, not a single type of work: each page's tags come from its legacy `KEYWORDS`, cleaned by `content/tag-map.json`, in three filter groups (What it does, Building type, Built with) plus page-only facts (competition, collaboration, funding, training). Only tags on 2+ pages become filters |
 | 2026-12-23 | SamsonPhotos renamed "Photo sculptures", slug `photo-sculptures`, crediting artist Jonah Samson; his consent to be named checked in 5.4 |
 | 2026-12-23 | IA approved: no `/climate` section (climate summaries are Territory-band project pages); no place filter (place shown, not filtered); slug table in `docs/design/ia.md` fixed, #19 = `daylight-acoustic-optimisation` (Roly) |
+| 2026-12-23 | 1.5 wireframes are live greyscale pages (`sketches/wireframes`) on the real tokens and data, documented in `docs/design/wireframes.md`, not static drawings |
+| 2026-12-23 | Zoom-to-page handoff: "Open" is a real link to `/projects/:slug`; the card's plan box and the page hero share a view-transition name so the square carries over; plain cut under reduced motion or without support. The zoom does not stay mounted behind pages |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -164,7 +166,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
 - [ ] Domain: `lacunae.io` looks lapsed; stay on github.io?
-- [ ] Zoom-to-page handoff: cut to a page, or the page grows out of the zoom? (review A7: T1 expected a pop-up or a new page)
+- [x] Zoom-to-page handoff: cut to the page, with the square carried over by a view transition (decided 2026-12-23)
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
 - [ ] Named byline: with LinkedIn linking in, does the site stay "Lacunae" only or carry Roly's name? (revisits the 2026-12-21 decision)
 - [ ] Scope beyond 2019: include later public work (e.g. open-source BHoM toolkits) or keep the 2006-2019 archive?
@@ -206,3 +208,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.4: tags from legacy keywords (tag map, three filter groups) replace the single type; Samson project renamed Photo sculptures |
 | 2026-12-23 | Claude + Roly | 1.4 done: IA approved, slugs fixed (#19 named by Roly) |
 | 2026-12-23 | Claude + Roly | Session end: 1.3 tokens and 1.4 IA pushed; next session starts 1.5 wireframes |
+| 2026-12-23 | Claude + Roly | 1.5 wireframes built (format and handoff decided by Roly); 375 px label and jump fixes folded in; 17 proposals await review |

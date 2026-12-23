@@ -11,9 +11,10 @@
     "sketch": "vite sketches/plausible --config vite.config.ts --base / --port 5181",
     "sketch:data": "node scripts/sketch-data.mjs",
     "sketch:build": "vite build sketches/plausible --config vite.config.ts --base ./ --outDir ../../dist-sketch --emptyOutDir",
-    "sketch:check": "tsc -p sketches/plausible/tsconfig.json && tsc -p sketches/stretch/tsconfig.json && tsc -p sketches/unreasonable/tsconfig.json",
+    "sketch:check": "tsc -p sketches/plausible/tsconfig.json && tsc -p sketches/stretch/tsconfig.json && tsc -p sketches/unreasonable/tsconfig.json && tsc -p sketches/wireframes/tsconfig.json",
     "sketch:stretch": "vite sketches/stretch --config sketches/stretch/vite.config.ts --base / --port 5182",
-    "sketch:unreasonable": "vite sketches/unreasonable --config sketches/unreasonable/vite.config.ts --base / --port 5183"
+    "sketch:unreasonable": "vite sketches/unreasonable --config sketches/unreasonable/vite.config.ts --base / --port 5183",
+    "sketch:wireframes": "vite sketches/wireframes --config sketches/wireframes/vite.config.ts --base / --port 5184"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
