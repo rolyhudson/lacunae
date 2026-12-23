@@ -167,11 +167,12 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Prototype images stay gitignored until the 5.4 imagery review; `sharp` added as a dev dependency (2.4 needs it) |
 | 2026-12-23 | Routing must use a data router (`createBrowserRouter`): React Router runs `viewTransition` only in data mode, so the 1.5 wireframes' handoff was a plain cut |
 | 2026-12-23 | 3D-led project pages open on the Plausible stage (option B, Roly): the model fills the first screen under the header, heading over its top left on a paper wash, controls on the stage, caption in a bottom bar; under 700 px the heading stacks above. Every other project page keeps the stacked template. Viewer opens exactly on the poster at any box shape |
+| 2026-12-23 | Lansdowne Road (1.6 questions, Roly): heading "One model, from first sketch to factory floor" approved; size 211 m, basis `model` (measured from the façade model, was ≈ 430 m estimate; still Building); merged page dated 2006–2008; draft lede and body accepted as the base for the 5.4 edit pass; Phase 3 prerenders pages to HTML at build (for mobile Perf ≥ 90), on a data router |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
-- [ ] Prerender approach (3.1): `vite-react-ssg` vs plain SPA + 404 fallback. 1.6 evidence: as an SPA the prototype scores mobile Perf 86, LCP 3.6 s, all render delay; prerendering is the proposed answer. Whichever tool, it must use a data router (view transitions need one)
-- [ ] Lansdowne Road (1.6): approve the draft heading "One model, from first sketch to factory floor"; size 430 m estimate vs 211 m measured from the model; years 2006–2008 for the merged page
+- [x] Prerender approach (3.1): **prerender** (decided by Roly 2026-12-23); tool chosen in 3.1. 1.6 evidence: as an SPA the prototype scores mobile Perf 86, LCP 3.6 s, all render delay; prerendering is the proposed answer. Whichever tool, it must use a data router (view transitions need one)
+- [x] Lansdowne Road (1.6), all decided by Roly 2026-12-23 (see decisions log): approve the draft heading "One model, from first sketch to factory floor"; size 430 m estimate vs 211 m measured from the model; years 2006–2008 for the merged page
 - [ ] Which client names/imagery are OK to show on project pages?
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
@@ -227,3 +228,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.6 Lansdowne Road prototype built: converter, poster, lazy viewer, embed, lightbox; CLS fixed with width-matched fallbacks; view-transition router bug found and fixed in the prototype; Lighthouse desktop 100/100, mobile 86/100. Awaiting Roly's browser check |
 | 2026-12-23 | Claude + Roly | 1.6 layout: model was cut off below the fold; Roly chose option B, the Plausible stage, for 3D-led pages. Viewer framing matches the poster at any aspect; arrow controls as icons |
 | 2026-12-23 | Claude + Roly | 1.6 closed: Roly approved the stage layout in a browser; all 1.5 and 1.6 work pushed. Next: gate 1.7 |
+| 2026-12-23 | Claude + Roly | 1.6 questions 1–5 decided (heading, size 211 m measured, 2006–2008, copy to 5.4, prerender in 3.1); size updated in `sizes.ts` |

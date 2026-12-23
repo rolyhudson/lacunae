@@ -27,7 +27,7 @@ export const SIZES: Record<string, { m: number; basis: SizeBasis }> = {
   'Singapore Domes': { m: 2000, basis: 'estimate' },
   'Stadium seating design tool': { m: 650, basis: 'estimate' },
   'Towers: Blackfriars, Gazprom, Moscow': { m: 200, basis: 'estimate' }, // height: ~50 floors at 4 m,
-  'Lansdowne Road Stadium': { m: 430, basis: 'estimate' },
+  'Lansdowne Road Stadium': { m: 211, basis: 'model' }, // façade model, 211 x 190 m in plan (1.6, Roly 2026-12-23)
   'Lost City': { m: 2000, basis: 'estimate' },
   'Distributed BIM dashboard': { m: 800, basis: 'estimate' },
   'Racetrack design tool': { m: 3000, basis: 'estimate' },

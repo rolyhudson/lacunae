@@ -59,10 +59,10 @@ Production build (`vite build` + `vite preview`), Lighthouse 12, headless Chromi
 
 **Not checked:** a real phone, a real GPU, a screen reader, the transition's look with a real pointer (headless can't show the animation).
 
-## For Roly
+## Decided (Roly, 2026-12-23)
 
-1. **Heading (draft):** "One model, from first sketch to factory floor". The rule says use a consequence heading where one is written, so this one needs approving or rewriting.
-2. **Size:** the shared data says ≈ 430 m (estimate); the model measures about 211 × 190 m in plan. Switch to 211 m, basis `model`? Same band (Building) either way, but Smaller / Larger order may change.
-3. **Years:** the page merges Stadium (2006) and Roof (2008) as 2006–2008. OK?
-4. **Copy:** lede and three body paragraphs are drafts from the legacy text, with no client names. They go to the 5.4 edit pass.
-5. **Prerendering (3.1):** propose answering the open question with prerendering, for mobile Perf ≥ 90.
+1. **Heading:** "One model, from first sketch to factory floor", approved.
+2. **Size:** 211 m, basis `model` (measured from the façade model; was ≈ 430 m estimate). Updated in `sketches/unreasonable/src/sizes.ts`, so the zoom, index and Smaller / Larger follow. Still Building.
+3. **Years:** 2006–2008 for the merged Stadium + Roof page.
+4. **Copy:** the draft lede and body are accepted as the base for the 5.4 edit pass (no client names until then).
+5. **Prerendering:** Phase 3 prerenders pages to HTML at build, for mobile Perf ≥ 90 (tool chosen in 3.1; must use a data router).
