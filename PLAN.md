@@ -78,7 +78,7 @@ Build-time scripts in `scripts/`; the source folder is read via the `LACUNAE_SRC
 Batches of related projects; each project must pass the definition of done in `CLAUDE.md`.
 1. **Stadiums and bowls:** Lansdowne Road (Stadium + Roof), Forest Green Rovers, Seating Bowl Generator, SeatView, TORO, Stadium tools family (Seating Design Tool, Stadium Competition, Hockey Rink Tool), Racetrack.
 2. **Geometry rationalisation:** SG50, Singapore Domes, Hotel Columns, Daegu Library, SQ_85 (+ Sheet metal), Towers (Blackfriars / Gazprom / Moscow).
-3. **Design and research:** Miami Shade, Chicago Kiosk, Lost City, SmartGeometryTroy, Free labs, OG optimisation (3 merged), Distributed BIM dashboard, REschool2018, SamsonPhotos.
+3. **Design and research:** Miami Shade, Chicago Kiosk, Lost City, SmartGeometryTroy, Free labs, OG optimisation (3 merged), Distributed BIM dashboard, REschool2018, Photo sculptures (SamsonPhotos).
 4. **Edit pass:** rewrite summaries to be tight, confident and consistent; check client naming and IP (see below).
 
 ### Phase 6: Climate link-outs and Other work (1 day)

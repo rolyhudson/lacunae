@@ -1,9 +1,9 @@
 # Information architecture and URL scheme (1.4)
 
-Status: **draft for Roly's review**, 2026-12-23. Only "flat URLs" is decided; everything marked *proposal* waits for a yes.
+Status: **draft for Roly's review**, 2026-12-23. Decided: flat URLs; tags from the legacy keywords via a tag map, in three filter groups. Everything marked *proposal* waits for a yes.
 
 ## Principles
-1. **Scale is the spine, time the second axis, type of work a filter** (review D4). Nothing becomes a rival way to navigate.
+1. **Scale is the spine, time the second axis, tags are filters** (review D4). Nothing becomes a rival way to navigate.
 2. **The zoom is the front door, the index is the way in that always works.** Every project is reachable from `/projects` without the zoom: by keyboard, on a screen reader, on a phone, without WebGL.
 3. **Flat, permanent URLs** (decided 2026-12-23). A project's band can change, as five already have, and its URL doesn't. Once a slug is published it never changes.
 4. **One page per project; state in the query string.** Interactive tools live inside their project page, not on their own routes.
@@ -14,7 +14,7 @@ All paths sit under the base `/lacunae/`. Each route below is prerendered (metho
 | Route | Page | Built from | Notes |
 |---|---|---|---|
 | `/` | Home: the zoom, with the statement as `h1` | Unreasonable sketch | Zoom state stays in the hash (`#w=260`): shareable but not indexed, as now. Opens on the Building preset |
-| `/projects` | Index: every project, grouped by scale band, newest first in each band | Plausible ruler + rows | Filters in the query: `?scale=building&type=tool&from=2010&to=2015`. Each filter is a link or a native control, so the back button works and results can be shared |
+| `/projects` | Index: every project, grouped by scale band, newest first in each band | Plausible ruler + rows | Filters in the query: `?scale=building&does=rationalisation&with=c-sharp&from=2010&to=2015`. Each filter is a link or a native control, so the back button works and results can be shared |
 | `/projects/:slug` | Project page | Stretch (consequence) or Plausible (object) | The variant follows the data, not the URL: *consequence* where the archive has data to show, *object* otherwise, *link-out* for the climate summaries. Deep-link state in the query (`?step=4`, `?section=40`) |
 | `/other-work` | Other work: a sentence and an image each; clicking opens the image | Phase 6.4 | No per-entry pages |
 | `/publications` | Papers, newest first; PDF where permission is clear, otherwise a link to the publisher | Phase 2.6 | Permission status per paper |
@@ -30,47 +30,54 @@ All paths sit under the base `/lacunae/`. Each route below is prerendered (metho
 - **Between the zoom and the pages:** the zoom card's "Open" goes to `/projects/:slug`. Each project page and index row gets a "See it at scale" link to `/#w=<size>`, so the zoom works both ways.
 - **Footer:** links to the climate repos, plus LinkedIn once the byline question is settled.
 
-## Facets on the index
-| Facet | Values | Source |
+## Filters on the index
+| Filter | Values | Source |
 |---|---|---|
 | Scale | Component, Room, Building, Site, Territory | Derived from size (`BAND_FROM`); never stored by hand |
 | Year | 2006–2019, as a from/to range | Content model |
-| Type of work (*proposal*) | `tool` (software that others use), `analysis` (measures what a design does), `structure` (geometry for something built), `teaching` (workshops, courses) | Content model; a project can have more than one type |
+| What it does | Rationalisation, Panelisation, Fabrication, View analysis, Optimisation, Climate, Software tools, Information modelling … | Tags, group `does` |
+| Building type | Stadium, Tower, Pavilion … | Tags, group `building` |
+| Built with | Rhino + Grasshopper, GenerativeComponents, C#, OpenGL … | Tags, group `builtWith`; shown below the other two |
 
-`teaching` is the one addition to the three values in review D4: without it, the workshops (SmartGeometry, and probably REschool and Free labs) get forced into `structure`.
+**Tags** (decided 2026-12-23) come from each legacy folder's `KEYWORDS` line, cleaned up by `content/tag-map.json`. The map turns 70 raw keywords (with drifting spellings) into tags, puts each in a group, and drops a few. A project can have any number of tags.
+- Only tags used on **two or more pages** become filters. The rest still show on their own page.
+- The `fact` group (competition, interdisciplinary team, remote collaboration, funded research, training) shows on the page and is **never a filter**, because it applies to nearly everything.
+- Merged pages take the combined tags of their folders. Where the archive is thin (TORO has only "grasshopper"), tags are added by hand in `content/merge-map.json`.
+- The pipeline (2.2) fails on any keyword missing from the map, so a new keyword can't slip through unmapped.
+- Query values are tag slugs (`c-sharp`, `rhino-grasshopper`); several values in one group are OR, different groups are AND.
 
-## Slugs and type of work (*proposal*, every row)
+## Slugs (*proposal*, every row)
 Slug rules: lowercase ASCII, kebab-case, short, named after the work rather than a code or a client. **No client names until the 5.4 edit pass clears them**, because a slug can't be changed once published.
 
-| Slug | Page (tracker #) | Band | Type |
-|---|---|---|---|
-| `lansdowne-road` | Lansdowne Road (1) | Building | structure |
-| `forest-green-rovers` | Forest Green Rovers Stadium (2) | Building | structure |
-| `seating-bowl-generator` | Seating Bowl Generator (3) | Building | tool, analysis |
-| `seatview` | SeatView (4) | Building | tool, analysis |
-| `toro` | TORO (5) | Site | tool, analysis |
-| `stadium-tools` | Stadium tools (6) | Site | tool |
-| `racetrack-design-tool` | Racetrack design tool (7) | Site | tool |
-| `sg50` | SG50 (8) | Building | structure |
-| `singapore-domes` | Singapore Domes (9) | Site | structure |
-| `hotel-columns` | Hotel Columns (10) | Room | structure |
-| `daegu-library` | Daegu Library (11) | Building | structure |
-| `sheet-metal-facades` | SQ_85 + Sheet metal (12) | Component | structure, tool |
-| `towers` | Towers (13) | Building | structure |
-| `miami-shade` | Miami Shade (14) | Site | structure ? |
-| `chicago-kiosk` | Chicago Kiosk (15) | Room | structure |
-| `lost-city` | Lost City (16) | Site | analysis |
-| `smartgeometry-troy` | SmartGeometry Troy (17) | Component | teaching |
-| `free-labs` | Free labs (18) | Component + Room | teaching, tool, structure |
-| `daylight-optimisation` | OG optimisation (19) | Room | analysis |
-| `bim-dashboard` | Distributed BIM dashboard (20) | Site | tool |
-| `reschool` | REschool2018 (21) | Building | teaching ? |
-| `samson-photos` | Samson Photos (22) | Component | ? |
-| `clima-colombia` | Clima-Colombia (6.1) | Territory | tool, analysis |
-| `climate-classification` | Climate Classification App (6.2) | Territory | analysis, tool |
-| `colombia-climate-data` | Colombia Climate Data Processing (6.3) | Territory | analysis |
+| Slug | Page (tracker #) | Band |
+|---|---|---|
+| `lansdowne-road` | Lansdowne Road (1) | Building |
+| `forest-green-rovers` | Forest Green Rovers Stadium (2) | Building |
+| `seating-bowl-generator` | Seating Bowl Generator (3) | Building |
+| `seatview` | SeatView (4) | Building |
+| `toro` | TORO (5) | Site |
+| `stadium-tools` | Stadium tools (6) | Site |
+| `racetrack-design-tool` | Racetrack design tool (7) | Site |
+| `sg50` | SG50 (8) | Building |
+| `singapore-domes` | Singapore Domes (9) | Site |
+| `hotel-columns` | Hotel Columns (10) | Room |
+| `daegu-library` | Daegu Library (11) | Building |
+| `sheet-metal-facades` | SQ_85 + Sheet metal (12) | Component |
+| `towers` | Towers (13) | Building |
+| `miami-shade` | Miami Shade (14) | Site |
+| `chicago-kiosk` | Chicago Kiosk (15) | Room |
+| `lost-city` | Lost City (16) | Site |
+| `smartgeometry-troy` | SmartGeometry Troy (17) | Component |
+| `free-labs` | Free labs (18) | Component + Room |
+| `daylight-optimisation` | OG optimisation (19) | Room |
+| `bim-dashboard` | Distributed BIM dashboard (20) | Site |
+| `reschool` | REschool2018 (21) | Building |
+| `photo-sculptures` | Photo sculptures, with Jonah Samson (22) | Component |
+| `clima-colombia` | Clima-Colombia (6.1) | Territory |
+| `climate-classification` | Climate Classification App (6.2) | Territory |
+| `colombia-climate-data` | Colombia Climate Data Processing (6.3) | Territory |
 
-`?` marks a guess. The slug for #19 drops the client initials, and #22 may need renaming if "Samson" is a private person.
+The slug for #19 drops the client initials; the word "daylight" is still to be confirmed against LinkedIn (light and acoustics). #22 is named after the work: sculptures 3D printed in metal and plastic, their surfaces generated from found black-and-white photographs, for artist Jonah Samson (Toronto exhibition, 2017). Credit him on the page; confirm in 5.4 that he is happy to be named.
 
 ## Not in scope
 - **Legacy `*.html` URLs:** not redirected (the old host is dead; 7.5 confirms this).

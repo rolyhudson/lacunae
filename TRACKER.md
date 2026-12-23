@@ -44,7 +44,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [x] 1.1 Brief written: `docs/design/brief.md` (provocation, rules to break, constraints, three directions, kill criteria). Audience: potential clients, students, curious colleagues; byline "Lacunae" only. Style references: bruno-simon.com, iventions.com, by-kin.com
 - [x] 1.2 Visual direction (round 2 approved 2026-12-22): three directions in `docs/design/brief.md`, all sketched on real data: Plausible `sketches/plausible` (`npm run sketch`), Stretch `sketches/stretch` (`npm run sketch:stretch`), Unreasonable `sketches/unreasonable` (`npm run sketch:unreasonable`). Layered reading: Unreasonable = navigation, Stretch = consequence pages, Plausible = object pages + accessible ruler. Review round 1 done (one reviewer); findings in `docs/design/review-questions.md`
 - [~] 1.3 Design system v0: tokens + light/dark + focus done (`src/design/`); core components move to 3.2 with the shell
-- [~] 1.4 Information architecture and URL scheme: draft in `docs/design/ia.md` (routes, nav, facets, slugs); proposals await Roly
+- [~] 1.4 Information architecture and URL scheme: draft in `docs/design/ia.md` (routes, nav, filters, slugs); tags decided, `content/tag-map.json` drafted (covers all 70 legacy keywords); still to confirm: no climate section, no place filter, slugs
 - [ ] 1.5 Wireframes (home, index, project variants, Other work, mobile)
 - [ ] 1.6 Prototype: Lansdowne Road page with a real 3D model
 - [ ] 1.7 **GATE:** Roland approves direction
@@ -101,7 +101,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 19 | OG optimisation | OGBazinet, OGVernacularMOO, OGHalifaxHomeOffice | 3 | todo | explorer port 4.5c |
 | 20 | Distributed BIM dashboard | Distributed BIM dashboard | 3 | todo | server upload bits dropped |
 | 21 | REschool2018 | REschool2018 | 3 | todo | |
-| 22 | Samson Photos | SamsonPhotos | 3 | todo | |
+| 22 | Photo sculptures (with Jonah Samson) | SamsonPhotos | 3 | todo | renamed 2026-12-23; credit the artist, confirm naming in 5.4 |
 - [ ] 5.4 Edit pass: summaries, client naming, IP check
 
 ## Phase 6: Climate link-outs and Other work
@@ -152,6 +152,8 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Tokens v0 confirmed as proposed: dark follows `prefers-color-scheme` (no toggle), `--on-hot` dark text on hot in both modes, one focus rule (2 px ink + 2 px paper halo, `:focus-visible`, never hot). Sketch dark mode wired but not polished; real dark-mode test is the Phase 3 shell |
 | 2026-12-23 | Extra tokens for the remaining hardcoded greys: `--ink-soft` (idle text), `--grey-on-ink` (grey on an ink fill), `--ghost` and `--faint` (lines only, never text), `--plate` (light background for result colours, both modes) |
 | 2026-12-23 | Flat project URLs: `/projects/:slug`, no scale band in the path, so moving a project to another band never breaks its link; slugs are permanent once published |
+| 2026-12-23 | Tags, not a single type of work: each page's tags come from its legacy `KEYWORDS`, cleaned by `content/tag-map.json`, in three filter groups (What it does, Building type, Built with) plus page-only facts (competition, collaboration, funding, training). Only tags on 2+ pages become filters |
+| 2026-12-23 | SamsonPhotos renamed "Photo sculptures", slug `photo-sculptures`, crediting artist Jonah Samson; his consent to be named checked in 5.4 |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -199,3 +201,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.2 closed; 1.3 tokens v0: `src/design/` (tokens.css, tokens.ts, numbers), dark mode + focus rule, sketches and site rewired |
 | 2026-12-23 | Claude + Roly | Dark mode checked by Roly (DevTools emulation); 1.3 tokens pushed, deploy green |
 | 2026-12-23 | Claude + Roly | 1.4 started: flat URLs decided; IA draft (routes, nav, facets, slug table) for review |
+| 2026-12-23 | Claude + Roly | 1.4: tags from legacy keywords (tag map, three filter groups) replace the single type; Samson project renamed Photo sculptures |

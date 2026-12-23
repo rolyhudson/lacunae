@@ -12,7 +12,7 @@ export const SIZES: Record<string, { m: number; basis: SizeBasis }> = {
   'SmartGeometry ceramics': { m: 0.3, basis: 'estimate' },
   'Free labs 1 and 2': { m: 1, basis: 'estimate' },
   'Free lab 3': { m: 5, basis: 'estimate' },
-  'Samson photographs': { m: 0.5, basis: 'estimate' },
+  'Photo sculptures': { m: 0.5, basis: 'estimate' },
   'Home office optimisation': { m: 4, basis: 'estimate' },
   'Miami Shade': { m: 600, basis: 'estimate' },
   'Chicago Kiosk': { m: 4.5, basis: 'estimate' },
