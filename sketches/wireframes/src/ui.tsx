@@ -1,10 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
 
 // Wireframe kit: the real shell (header, nav, footer) plus placeholders and annotation notes.
 // Notes are the wireframe's design decisions; the toggle hides them to see the page clean.
 
-// Header: Projects only (inner pages); the landing has no menu. The rest sits small in the footer (Roly, 2026-12-23).
+// Header: Projects only (inner pages). The rest sits small in the footer there, and in the sketch-label menu on the landing.
 const SECONDARY = [
   { to: '/publications', label: 'Publications' },
   { to: '/other-work', label: 'Other work' },
@@ -15,14 +15,47 @@ export function Shell({ children, home = false }: { children: ReactNode; home?: 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className={home ? 'hdr hdr-home' : 'hdr'}>
-        <Link to="/" className="wordmark" viewTransition>Lacunae</Link>
-        {!home && <nav aria-label="Site"><NavLink to="/projects" viewTransition>Projects</NavLink></nav>}
-      </header>
+      {/* The landing draws its own mast (sketch type sizes, menu under the sketch label); it has no footer,
+          because scrolling there drives the zoom and would never reach one. */}
+      {!home && (
+        <header className="hdr">
+          <Link to="/" className="wordmark" viewTransition>Lacunae</Link>
+          <nav aria-label="Site"><NavLink to="/projects" viewTransition>Projects</NavLink></nav>
+        </header>
+      )}
       <main id="main" tabIndex={-1}>{children}</main>
-      <Footer />
+      {!home && <Footer />}
       <NotesToggle />
     </>
+  )
+}
+
+/** Landing menu: the sketch label "Unreasonable sketch: one continuous zoom" stays as a process memory and
+    opens the site menu. Hover opens it for a mouse; it is also a real button (click, tap, Enter), stays open
+    while focus is inside, and Esc closes it, so it works without a pointer. */
+export function SketchMenu() {
+  const [open, setOpen] = useState(() => new URLSearchParams(location.search).has('menu')) // ?menu: open, for review screenshots
+  const box = useRef<HTMLDivElement>(null)
+  const timer = useRef<number | undefined>(undefined)
+  const show = () => { window.clearTimeout(timer.current); setOpen(true) }
+  const hide = () => { timer.current = window.setTimeout(() => setOpen(false), 180) }
+  return (
+    <div
+      className="sketch-menu"
+      ref={box}
+      onMouseEnter={show}
+      onMouseLeave={hide}
+      onKeyDown={(e) => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector('button')?.focus() } }}
+      onBlur={(e) => { if (!box.current?.contains(e.relatedTarget as Node)) setOpen(false) }}
+    >
+      <button type="button" className="tag" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
+        Unreasonable sketch: one continuous zoom <span aria-hidden="true">{open ? '\u25b4' : '\u25be'}</span>
+      </button>
+      <ul id="site-menu" hidden={!open}>
+        <li><Link to="/projects" viewTransition>Projects</Link></li>
+        {SECONDARY.map((n) => <li key={n.to}><Link to={n.to} viewTransition>{n.label}</Link></li>)}
+      </ul>
+    </div>
   )
 }
 

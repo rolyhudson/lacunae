@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { BANDS, ENTRIES, fmtSize, sizeLabel, type BandId, type WfProject } from './data'
-import { Box, Note, Shell } from './ui'
+import { Box, Note, Shell, SketchMenu } from './ui'
 
 // Home wireframe: the Unreasonable layout (sketches/unreasonable is the design; the zoom is not rebuilt here).
 // No site menu and no project list on the landing: the zoom holds the centre. The stage is a static stand-in,
@@ -25,8 +25,8 @@ const sqLabel = (s: Sq) => s.items.map((i) => i.title).join(' + ')
 /** Label rule (fixes the round 2 overrun at 375 px): a square is named only when the name fits inside it and
     clears the next square in. Otherwise it has no label; clicking or tapping it still opens the card, and the
     time strip is the keyboard path to every project. */
-function place(sqs: Sq[], px: (m: number) => number, w: number) {
-  const out = sqs.map((s) => { const d = px(s.size); return { s, d, x: (w - d) / 2, label: '' } })
+function place(sqs: Sq[], px: (m: number) => number, w: number, h: number) {
+  const out = sqs.map((s) => { const d = px(s.size); return { s, d, x: (w - d) / 2, y: (h - d) / 2, label: '' } })
   out.forEach((m, i) => {
     const gap = (out[i + 1]?.x ?? w) - m.x // room before the next square in
     const name = sqLabel(m.s)
@@ -40,10 +40,10 @@ export default function Home() {
   // ?open=<slug> opens a card on load, for review screenshots
   const [pick, setPick] = useState<WfProject | null>(() => ENTRIES.find((e) => e.slug === new URLSearchParams(location.search).get('open')) ?? null)
   const stage = useRef<HTMLDivElement>(null)
-  const [w, setW] = useState(600)
+  const [[w, h], setSize] = useState([600, 600])
   useLayoutEffect(() => {
     const el = stage.current!
-    const ro = new ResizeObserver(() => setW(el.clientWidth))
+    const ro = new ResizeObserver(() => setSize([el.clientWidth, el.clientHeight]))
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
@@ -54,47 +54,60 @@ export default function Home() {
   }, [])
 
   const frame = FRAME[band]
-  const marks = place(squaresIn(frame), (m: number) => (m / frame) * w, w)
+  const side = Math.min(w, h) // the frame: a square centred in the stage, as the sketch's canvas
+  const marks = place(squaresIn(frame), (m: number) => (m / frame) * side, w, h)
 
   return (
     <Shell home>
-      <div className="home">
+      <div className="landing">
+        <header className="mast">
+          <Link to="/" className="wordmark">Lacunae</Link>
+          <SketchMenu />
+        </header>
         <section className="statement">
           <h1>Software that shows architects and engineers what a design decision does, from a fa&ccedil;ade panel to a country&rsquo;s climate.</h1>
-          <p className="mono second">Lacunae, 2006&ndash;2019 &middot; software architecture, systems engineering and computational design for architecture, engineering and construction</p>
-          <p className="mono index-link">Index of every project, without the zoom: <Link to="/projects">Projects</Link></p>
-          <Note>As the Unreasonable sketch: wordmark and statement only, no menu, no project list; the zoom holds the centre. The index link sits under the statement at every width (the second line hides under 700 px), so keyboard, screen-reader and no-WebGL visitors always have a way in. Publications, Other work and About are in the small footer.</Note>
+          <p className="second">Lacunae, 2006&ndash;2019 &middot; software architecture, systems engineering and computational design for architecture, engineering and construction</p>
+          <p className="index-link">Index of every project, without the zoom: <Link to="/projects">Projects</Link></p>
         </section>
 
-        <div className="hud" aria-live="polite">
-          <p className="eyebrow">Frame</p>
-          <p className="frame">{fmtSize(frame)}</p>
-          <p className="eyebrow">across &middot; {BANDS.find((b) => b.id === band)!.name}</p>
-        </div>
-
-        <div className="stage" ref={stage}>
-          <svg width={w} height={w} aria-hidden="true">
-            {marks.map((m) => (
-              <g key={m.s.size} className="sq" onClick={() => setPick(m.s.items[0])}>
-                <rect x={m.x} y={m.x} width={m.d} height={m.d} className={m.s.measured ? 'm' : 'e'} />
-                {m.label && <text x={m.x + 5} y={m.x + 14}>{m.label}</text>}
-              </g>
+        <div className="mid">
+          <div className="hud" aria-live="polite">
+            <p className="eyebrow">Frame</p>
+            <p className="frame">{fmtSize(frame)}</p>
+            <p className="eyebrow">across &middot; {BANDS.find((b) => b.id === band)!.name}</p>
+            <p className="hint">Scroll down to zoom out, up to zoom in. Every square is a project at its real size.</p>
+          </div>
+          <div className="stage" ref={stage}>
+            <svg width={w} height={h} aria-hidden="true">
+              <rect x={(w - side) / 2} y={(h - side) / 2} width={side} height={side} className="frame-edge" />
+              {marks.map((m) => (
+                <g key={m.s.size} className="sq" onClick={() => setPick(m.s.items[0])}>
+                  <rect x={m.x} y={m.y} width={m.d} height={m.d} className={m.s.measured ? 'm' : 'e'} />
+                  {m.label && <text x={m.x + 5} y={m.y + 14}>{m.label}</text>}
+                </g>
+              ))}
+            </svg>
+          </div>
+          <nav className="jumps" aria-label="Jump to scale">
+            {BANDS.map((b) => (
+              <button key={b.id} type="button" aria-current={b.id === band ? 'true' : undefined} onClick={() => { setBand(b.id); setPick(null) }}>
+                {b.name}
+              </button>
             ))}
-          </svg>
-          <Note>Stand-in for the zoom, not the zoom. Label rule for 375 px: a square is named only when the name fits inside it and clears the next square; otherwise it is unlabelled and a tap opens its card. Jumps sit outside the drawing at every width.</Note>
+          </nav>
         </div>
-
-        <nav className="jumps" aria-label="Jump to scale">
-          {BANDS.map((b) => (
-            <button key={b.id} type="button" aria-current={b.id === band ? 'true' : undefined} onClick={() => { setBand(b.id); setPick(null) }}>
-              {b.name}
-            </button>
-          ))}
-        </nav>
 
         <div className="strip">
           <Box label="Time strip, 2006–2019 (as in the sketch)" ratio="auto" style={{ height: '3rem' }} />
         </div>
+      </div>
+
+      <div className="page landing-notes">
+        <Note>Landing = the Unreasonable sketch: its type sizes, the scroll hint, frames centred in the viewport, one screen high (in the real page, scrolling drives the zoom). No footer here: scrolling never reaches one.</Note>
+        <Note>Menu: the sketch label &ldquo;Unreasonable sketch: one continuous zoom&rdquo; stays as a process memory and drops down Projects, Publications, Other work, About. Opens on hover, and is also a button (click, tap, Enter); Esc closes. The caret says it opens. Inner pages keep the wordmark + Projects header and the small footer.</Note>
+        <Note>The index link stays under the statement at every width (the second line hides under 700 px), so keyboard, screen-reader and no-WebGL visitors always have a way in without the menu.</Note>
+        <Note>Stand-in for the zoom, not the zoom. Label rule for 375 px: a square is named only when the name fits inside it and clears the next square; otherwise it is unlabelled and a tap opens its card. Desktop: readout left and jumps right, over the drawing as in the sketch. Under 700 px the jumps leave the drawing for a row beneath it.</Note>
+      </div>
 
         {pick && (
           <div className="card" role="dialog" aria-labelledby="card-h">
@@ -106,10 +119,9 @@ export default function Home() {
               <Link className="btn" to={`/projects/${pick.slug}`} viewTransition>Open {pick.page}</Link>
               <button type="button" className="link" onClick={() => setPick(null)}>Close</button>
             </p>
-            <Note>Handoff (decided 2026-12-23): &ldquo;Open&rdquo; is a real link to /projects/{pick.slug}. The plan box carries over as the page&rsquo;s hero via a view transition; with reduced motion, or where unsupported, it is a plain cut. Desktop: panel at the right. Under 700 px: a bottom sheet.</Note>
+            <Note>Handoff (decided 2026-12-23): &ldquo;Open&rdquo; is a real link to /projects/{pick.slug}. The plan box carries over as the page&rsquo;s hero via a view transition; with reduced motion, or where unsupported, it is a plain cut. As the sketch: docked bottom left, above the time strip; full width under 700 px.</Note>
           </div>
         )}
-      </div>
     </Shell>
   )
 }

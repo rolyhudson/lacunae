@@ -8,7 +8,7 @@ Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typechec
 
 | Page | Link (dev server) | Screenshots |
 |---|---|---|
-| Home (`/?open=sg50` opens a card) | `/` | [1440](wireframes/home-1440.png), [375](wireframes/home-375.png) |
+| Home (`?open=sg50` opens a card, `?menu` the menu) | `/` | [1440, menu open](wireframes/home-1440.png), [375](wireframes/home-375.png), [375 card](wireframes/home-card-375.png) |
 | Index, one scale | `/projects` (Building), `/projects?scale=room` | [1440](wireframes/index-1440.png), [375](wireframes/index-375.png) |
 | Index, filter | `/projects?view=filter&scale=component&scale=room` | [1440](wireframes/filter-1440.png) |
 | Project: object, 3D-led | `/projects/lansdowne-road` (`?hero=image` for image-led) | [1440](wireframes/object-1440.png) |
@@ -30,17 +30,23 @@ Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typechec
 - **Free labs:** two zoom entries restored ("Free labs 1 and 2", "Free lab 3"); the index lists it under Component and Room, both rows opening the one page.
 - **Seating Bowl Generator page = the Stretch sketch:** its heading and lede, controls left, drawing centre, readouts right, opening on the warning. The only addition is the one-sentence change above (B4).
 
+**Round 2 (Roly, 2026-12-23):**
+- **Landing keeps the sketch's type sizes** (statement, 8 rem frame readout, mono mast) **and the scroll hint**; the frames are centred in the viewport, one screen high, readout left and jumps right over the drawing as in the sketch.
+- **The sketch label "Unreasonable sketch: one continuous zoom" stays** as a process memory and **opens the site menu** (Projects, Publications, Other work, About): on hover, and as a button for click, tap and keyboard; Esc closes.
+- **No footer on the landing:** scrolling drives the zoom there, so a footer would never be reached. Inner pages keep wordmark + Projects and the small footer.
+- The card docks bottom left above the time strip, as in the sketch.
+
 ## Proposals for review (not yet decided)
 
 **Shell**
-1. No hamburger anywhere: the header carries at most one link.
+1. No hamburger anywhere. Inner pages: wordmark + Projects in the header, the rest in the footer. Should inner pages use the same sketch-label menu instead, for one pattern site-wide?
 2. Footer: Publications, Other work, About, then the climate repos, LinkedIn once the byline is settled, and the dates. No contact form.
 
 **Home**
 3. Label rule for the zoom (fixes the round 2 overrun at 375 px). A square gets its name only when the name fits inside it and clears the next square in; otherwise it has no label, and a tap opens its card. The time strip stays the keyboard path to every project.
 4. (Dropped in round 1: the In view list. No project list on the landing.)
-5. Scale jumps leave the drawing at every width: a column to the right on desktop, and a 3 + 2 grid under the drawing at 375 px (fixes "buttons sit over the drawing").
-6. The card is a panel at the right on desktop and a bottom sheet under 700 px.
+5. Under 700 px the scale jumps leave the drawing for one row beneath it (fixes "buttons sit over the drawing"); the sketch label wraps to two lines at 375 px.
+6. (Settled in round 2: the card stays where the sketch docks it.)
 
 **Index**
 7. Ruler options are links (`?scale=room`, `?view=filter`), so back works and every view can be shared. At 375 px the six options wrap to a 3 × 2 grid.
