@@ -7,7 +7,7 @@ Update this file in the same change as the work it describes. Plan lives in `PLA
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-0. **Next: Roly reviews 1.5 wireframes** (`npm run sketch:wireframes`, port 5184; `docs/design/wireframes.md` lists 17 proposals plus screenshots). Confirm or change each, log the confirmed ones as decisions, then 1.6 (Lansdowne Road prototype). Screenshots: Playwright's `chrome-headless-shell` works on this machine where headless Edge hangs. 1.3 core components land with the shell (3.2).
+0. **Next: Roly reviews 1.5 wireframes, round 2** (`npm run sketch:wireframes`, port 5184; round 1 changes made; `docs/design/wireframes.md` lists the open proposals plus screenshots). Confirm or change each, log the confirmed ones as decisions, then 1.6 (Lansdowne Road prototype). Screenshots: Playwright's `chrome-headless-shell` works on this machine where headless Edge hangs. 1.3 core components land with the shell (3.2).
 1. **Repo state:** everything through round 2f committed and pushed; push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
@@ -158,6 +158,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | IA approved: no `/climate` section (climate summaries are Territory-band project pages); no place filter (place shown, not filtered); slug table in `docs/design/ia.md` fixed, #19 = `daylight-acoustic-optimisation` (Roly) |
 | 2026-12-23 | 1.5 wireframes are live greyscale pages (`sketches/wireframes`) on the real tokens and data, documented in `docs/design/wireframes.md`, not static drawings |
 | 2026-12-23 | Zoom-to-page handoff: "Open" is a real link to `/projects/:slug`; the card's plan box and the page hero share a view-transition name so the square carries over; plain cut under reduced motion or without support. The zoom does not stay mounted behind pages |
+| 2026-12-23 | Wireframe round 1 (Roly): home stays the Unreasonable sketch (no menu, no project list, zoom in the centre) plus one index link under the statement; header = wordmark + Projects (wordmark only on the landing); Publications, Other work, About in a small footer on every page; `/projects` = ruler across the top, one scale's list at a time (Plausible), Filter as a sixth option and the only mixed view, default Building; Free labs split kept on zoom and index; bowl page = the Stretch sketch as designed |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -209,3 +210,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.4 done: IA approved, slugs fixed (#19 named by Roly) |
 | 2026-12-23 | Claude + Roly | Session end: 1.3 tokens and 1.4 IA pushed; next session starts 1.5 wireframes |
 | 2026-12-23 | Claude + Roly | 1.5 wireframes built (format and handoff decided by Roly); 375 px label and jump fixes folded in; 17 proposals await review |
+| 2026-12-23 | Claude + Roly | 1.5 round 1: home back to Unreasonable (no menu or list), secondary pages to the footer, index one scale at a time with Filter as a sixth option, Free labs split restored, bowl page back to the Stretch layout |

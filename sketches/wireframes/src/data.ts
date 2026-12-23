@@ -11,7 +11,10 @@ export type Variant = 'consequence' | 'object' | 'link-out'
 
 export interface WfProject {
   slug: string
+  /** zoom entry / index row name: Free labs keeps its two parts here */
   title: string
+  /** project page name (one page per slug) */
+  page: string
   year: number
   place: string
   band: BandId
@@ -58,7 +61,7 @@ const SLUG: Record<string, string> = {
 // Approved consequence headings (round 2d, 2026-12-22). Everything else waits for the 5.4 edit pass.
 const HEADING: Record<string, string> = {
   SG50: 'Ten steps to a pavilion that can be built',
-  'Seating Bowl Generator': 'About 15 000 seats, each scored for its view',
+  'Seating Bowl Generator': 'Ask for a better view, and the stand climbs', // the Stretch page heading
 }
 
 /** One zoom entry per legacy title; Free labs has two entries but one page. */
@@ -67,7 +70,8 @@ export const ENTRIES: WfProject[] = PROJECTS.map((p) => {
   const band = (Object.keys(BAND_FROM) as BandId[]).filter((b) => s.m >= BAND_FROM[b]).pop()!
   return {
     slug: SLUG[p.title],
-    title: p.title === 'Free labs 1 and 2' || p.title === 'Free lab 3' ? 'Free labs' : p.title,
+    title: p.title,
+    page: p.title === 'Free labs 1 and 2' || p.title === 'Free lab 3' ? 'Free labs' : p.title,
     year: p.year,
     place: p.place,
     band,
@@ -80,8 +84,8 @@ export const ENTRIES: WfProject[] = PROJECTS.map((p) => {
   }
 })
 
-/** One row per page. A page with two zoom entries keeps its first (Free labs: the 1 and 2 entry). */
-export const PAGES: WfProject[] = ENTRIES.filter((e, i) => ENTRIES.findIndex((f) => f.slug === e.slug) === i)
+/** One per page, named by its page (Free labs: one page, two zoom entries and two index rows). */
+export const PAGES: WfProject[] = ENTRIES.filter((e, i) => ENTRIES.findIndex((f) => f.slug === e.slug) === i).map((e) => ({ ...e, title: e.page }))
 
 export const bySlug = (slug: string) => PAGES.find((p) => p.slug === slug)
 

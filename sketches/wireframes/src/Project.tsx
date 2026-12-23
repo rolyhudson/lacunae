@@ -25,7 +25,9 @@ export default function Project() {
         <header className="p-head">
           <p className="eyebrow">{p.heading === p.title ? band.name : p.title} &middot; {p.year} &middot; {p.place}</p>
           <h1 className="consequence">{p.heading}</h1>
-          <div className="lede"><Lines n={2} mono /></div>
+          {p.slug === 'seating-bowl-generator'
+            ? <p className="lede">Every row must see over the head in front. Change how much, and watch what it costs in height, steepness and distance.</p>
+            : <div className="lede"><Lines n={2} mono /></div>}
           <Note>Heading states the consequence where one is written (round 2d); the project name moves to the eyebrow. Until 5.4 writes them, most pages carry the name as the heading, at the same size (full display size is for section pages: a long name ran to three lines). Lede in mono, two lines at most.</Note>
         </header>
 
@@ -51,38 +53,85 @@ export default function Project() {
 }
 
 function Consequence({ p }: { p: WfProject }) {
-  const sg = p.slug === 'sg50'
+  return p.slug === 'sg50' ? <StepThrough p={p} /> : <StretchWork p={p} />
+}
+
+/** SG50: the Plausible step-through. */
+function StepThrough({ p }: { p: WfProject }) {
+  return (
+    <section className="conseq" aria-label="Step-through">
+      <p className="delta">
+        <span className="bar" aria-hidden="true" />
+        <span className="mono">Step 4 of 10: </span>
+        <Lines n={1} mono />
+      </p>
+      <div className="conseq-grid">
+        <Box label="Step-through: linework at step 4, ghost of step 3" ratio="16 / 10" name={`sq-${p.slug}`} />
+        <div className="controls">
+          <p className="eyebrow">Step</p>
+          <div className="steps">{Array.from({ length: 10 }, (_, i) => <button key={i} type="button" aria-pressed={i === 3}>{i + 1}</button>)}</div>
+        </div>
+      </div>
+      <dl className="readouts">
+        {['Members', 'Nodes', 'Changed'].map((r) => (
+          <div key={r}><dt className="eyebrow">{r}</dt><dd className="mono">&mdash;</dd></div>
+        ))}
+      </dl>
+      <Note>SG50 keeps the Plausible step-through: what changed at this step in one line above the drawing; ten steps, keyboard-steppable; &ldquo;different layer&rdquo; state where a diff would lie. State in the query (?step=4).</Note>
+    </section>
+  )
+}
+
+const STRETCH_CONTROLS = [
+  { label: 'C-value', help: true },
+  { label: 'Row depth', help: true },
+  { label: 'Rows per tier', help: false },
+  { label: 'Tiers', help: true },
+  { label: 'Setback from touchline', help: false },
+]
+const STRETCH_READOUTS = ['Seats per 100 m of stand', 'Back-row eye height', 'Steepest rake', 'Back row to far corner', 'Stand depth']
+
+/** Seating Bowl Generator: the Stretch sketch's layout carried over as designed. */
+function StretchWork({ p }: { p: WfProject }) {
   return (
     <section className="conseq" aria-label="Interactive">
       <p className="delta">
         <span className="bar" aria-hidden="true" />
-        <span className="mono">{sg ? 'Step 4 of 10: ' : 'Upper tier rake: '}</span>
+        <span className="mono">The change, in one sentence: </span>
         <Lines n={1} mono />
       </p>
-      <div className="conseq-grid">
-        <Box label={sg ? 'Step-through: linework at step 4, ghost of step 3' : 'Section drawing, live'} ratio="16 / 10" name={`sq-${p.slug}`} />
-        <div className="controls">
-          {sg ? (
-            <>
-              <p className="eyebrow">Step</p>
-              <div className="steps">{Array.from({ length: 10 }, (_, i) => <button key={i} type="button" aria-pressed={i === 3}>{i + 1}</button>)}</div>
-            </>
-          ) : (
-            <>
-              <p className="eyebrow">Decisions</p>
-              {['C-value (the main lever)', 'Row depth', 'Rows', 'Tiers', 'Setback'].map((c, i) => (
-                <label key={c} className={i === 0 ? 'lever main' : 'lever'}>{c}<input type="range" /></label>
-              ))}
-            </>
-          )}
+      <div className="work">
+        <form className="controls stretch-controls" aria-label="Decisions" onSubmit={(e) => e.preventDefault()}>
+          {STRETCH_CONTROLS.map((c, i) => (
+            <label key={c.label} className={i === 0 ? 'lever main' : 'lever'}>
+              <span className="cl">{c.label} <b>&mdash;</b></span>
+              <input type="range" />
+              {c.help && <Lines n={1} />}
+            </label>
+          ))}
+          <button type="button" className="btn">Back to 2012 defaults</button>
+        </form>
+        <div className="figure">
+          <Box label="Section drawing, live: stand, sightlines, rows past the limit marked" ratio="16 / 10" name={`sq-${p.slug}`} />
+          <p className="legend mono">&#9473; this decision &nbsp; <span className="ghost-k">&#9476;</span> before your last change &nbsp; &#9472; sightlines, every fifth row</p>
         </div>
+        <dl className="readout">
+          {STRETCH_READOUTS.map((r) => {
+            const over = r === 'Steepest rake'
+            return (
+              <div key={r} className={over ? 'over' : ''}>
+                <dt className="eyebrow">{r}</dt>
+                <dd>
+                  {over && <span className="warn"><span aria-hidden="true">&#9650;</span> Over limit</span>}
+                  <span className="big">{over ? '36.7\u00b0' : '\u2014'}</span>
+                  {over ? <span className="limit mono">2.7&deg; over the 34&deg; safety limit</span> : <span className="chg mono">change since last move</span>}
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
       </div>
-      <dl className="readouts">
-        {(sg ? ['Members', 'Nodes', 'Changed'] : ['Back row', 'Rake', 'Capacity', 'Far corner', 'Eye height']).map((r) => (
-          <div key={r}><dt className="eyebrow">{r}</dt><dd className="mono">&mdash;</dd></div>
-        ))}
-      </dl>
-      <Note>Consequence variant (Stretch). Order: the sentence that states the change (B4) above the drawing, so the consequence is announced before it is explored; the drawing; controls beside it (below it at 375 px), the main lever marked (B3); readouts in a row. State in the query (?step=4). Heavy code loads only here, lazily, with the poster first.</Note>
+      <Note>As the Stretch sketch: controls left (C-value marked as the main lever, B3; help under each), section drawing centre with its legend, readouts stacked right with their change. Opens on the generator&rsquo;s 2012 defaults, so on the warning (36.7&deg;, hatch, filled label, excess in words, mark on the drawing). Only addition: the one-sentence change above (B4, for 1.6). Under 1000 px the three columns stack.</Note>
     </section>
   )
 }
