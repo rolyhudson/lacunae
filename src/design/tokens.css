@@ -32,8 +32,12 @@
   --focus-w: 2px; /* focus ring, heavier than lines so it is never missed */
 
   /* ---- Type ---- */
-  --sans: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Fallbacks are width-matched (measured 2026-12-23, 1.6), so the swap to the web font doesn't re-wrap
+     lines and shift the page: Arial ~ Archivo at 100% (1% off); Arial Narrow Bold ~ Archivo at 72%/900
+     (0.1% off); Courier New = Plex Mono (same advance). Condensed type uses --sans-condensed. */
+  --sans: 'Archivo Variable', Arial, 'Helvetica Neue', sans-serif;
+  --sans-condensed: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue Condensed', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'Courier New', ui-monospace, monospace;
   --condensed: 72%; /* display width; the zoom overrides it per scale */
   /* Scale: mono data sizes are fixed; display and text sizes are fluid. */
   --t-2xs: 0.65rem; /* drawing labels at full size */

@@ -10,8 +10,8 @@ button { font: inherit; color: inherit; }
 .small { font-size: var(--t-xs); }
 .grey { color: var(--grey); }
 .eyebrow { font: var(--t-s) / 1.2 var(--mono); text-transform: uppercase; letter-spacing: var(--track-caps); margin: 0 0 var(--s-3); }
-.display { font-weight: 900; font-stretch: var(--condensed); text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.82; font-size: var(--t-3xl); }
-.consequence { font-weight: 900; font-stretch: var(--condensed); text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9; font-size: var(--t-2xl); max-width: 16ch; }
+.display { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.82; font-size: var(--t-3xl); }
+.consequence { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9; font-size: var(--t-2xl); max-width: 16ch; }
 .lede { font: var(--t-m) / 1.45 var(--mono); max-width: 52ch; margin-top: var(--s-4); }
 .link { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
 .btn { display: inline-block; font: 700 var(--t-s) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-caps); padding: var(--s-3) var(--s-4); border: var(--hair) solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; }
@@ -72,7 +72,7 @@ main { outline: none; }
 .frame-edge { fill: none; stroke: var(--faint); stroke-width: 1; }
 .hud { position: absolute; left: var(--s-5); top: var(--s-4); z-index: 1; pointer-events: none; }
 .hud .eyebrow { margin: 0; }
-.hud .frame { font-weight: 900; font-stretch: var(--condensed); font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; margin: 0.25rem 0; text-transform: uppercase; }
+.hud .frame { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; margin: 0.25rem 0; text-transform: uppercase; }
 .hud .hint { font: 0.85rem / 1.3 var(--mono); max-width: 30ch; margin-top: var(--s-4); }
 .sq { cursor: pointer; }
 .sq rect { fill: transparent; stroke: var(--rule); stroke-width: 1; }
@@ -99,7 +99,7 @@ main { outline: none; }
 .ruler a[aria-current='page'] { background: var(--ink); color: var(--paper); }
 .ruler a[aria-current='page'] .small { color: var(--grey-on-ink); }
 .ruler-filter { border-left-style: double !important; border-left-width: 3px !important; }
-.ruler-name { font-weight: 900; font-stretch: var(--condensed); text-transform: uppercase; font-size: var(--t-l); line-height: 1; }
+.ruler-name { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; font-size: var(--t-l); line-height: 1; }
 .ruler .dots { letter-spacing: 0.1em; font-size: 0.6rem; word-break: break-all; }
 .filters { display: flex; flex-wrap: wrap; gap: var(--s-5); padding-top: var(--s-5); }
 .filters fieldset { border: var(--hair) solid var(--rule); padding: var(--s-3); margin: 0; display: grid; gap: var(--s-2); align-content: start; min-width: 12rem; }
@@ -110,7 +110,7 @@ main { outline: none; }
 .filters .actions { flex-basis: 100%; margin: 0; }
 .index section > .display { margin-bottom: 0; }
 .index section > .rows { margin-top: var(--s-6); border-top: var(--hair) solid var(--rule); }
-.band h2 { font-weight: 900; font-stretch: var(--condensed); text-transform: uppercase; font-size: var(--t-xl); line-height: 1; padding-bottom: var(--s-2); border-bottom: var(--hair) solid var(--rule); scroll-margin-top: var(--s-4); }
+.band h2 { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; font-size: var(--t-xl); line-height: 1; padding-bottom: var(--s-2); border-bottom: var(--hair) solid var(--rule); scroll-margin-top: var(--s-4); }
 .rows .row { display: grid; grid-template-columns: 4rem minmax(0, 2.4fr) minmax(0, 1.4fr) 9rem 6rem 5rem; gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-bottom: var(--hair) solid var(--rule); font-size: var(--t-s); }
 .rows .row:hover { background: var(--wash); }
 .rows .title { font-size: var(--t-l); font-weight: 700; text-decoration: none; line-height: 1.1; }
@@ -142,7 +142,7 @@ main { outline: none; }
 .readout > div { border-bottom: var(--hair) solid var(--rule); padding: var(--s-3) var(--s-4); }
 .readout dt { margin: 0; font-size: var(--t-xs); }
 .readout dd { margin: var(--s-1) 0 0; display: flex; flex-direction: column; gap: var(--s-1); }
-.readout .big { font-weight: 900; font-stretch: var(--condensed); font-size: 2.4rem; line-height: 1; letter-spacing: -0.03em; }
+.readout .big { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); font-size: 2.4rem; line-height: 1; letter-spacing: -0.03em; }
 .readout .chg, .readout .limit { font-size: var(--t-xs); color: var(--grey); }
 .readout .over { position: relative; padding-left: calc(var(--s-4) + 10px); }
 .readout .over::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(-45deg, var(--ink) 0 4px, var(--hot) 4px 8px); }
