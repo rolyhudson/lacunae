@@ -66,3 +66,7 @@ Production build (`vite build` + `vite preview`), Lighthouse 12, headless Chromi
 3. **Years:** 2006–2008 for the merged Stadium + Roof page.
 4. **Copy:** the draft lede and body are accepted as the base for the 5.4 edit pass (no client names until then).
 5. **Prerendering:** Phase 3 prerenders pages to HTML at build, for mobile Perf ≥ 90 (tool chosen in 3.1; must use a data router).
+6. **Lansdowne Road is the model for every project page.** Shared by all: shell, type, facts, body, gallery + lightbox, models, papers, Smaller / Larger. The hero varies by variant:
+   - 3D-led object pages: the stage with the model (this page).
+   - Image-led object pages: the stage with one lead image, heading over its top left on the paper wash, stacked under 700 px. Lead images need a quiet top-left area, or the wash carries the contrast; check per page in 5.x.
+   - Seating Bowl Generator: the Stretch layout as designed. SG50: the step-through. Climate pages: the link-out hero.

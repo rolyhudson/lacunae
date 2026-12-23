@@ -168,6 +168,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Routing must use a data router (`createBrowserRouter`): React Router runs `viewTransition` only in data mode, so the 1.5 wireframes' handoff was a plain cut |
 | 2026-12-23 | 3D-led project pages open on the Plausible stage (option B, Roly): the model fills the first screen under the header, heading over its top left on a paper wash, controls on the stage, caption in a bottom bar; under 700 px the heading stacks above. Every other project page keeps the stacked template. Viewer opens exactly on the poster at any box shape |
 | 2026-12-23 | Lansdowne Road (1.6 questions, Roly): heading "One model, from first sketch to factory floor" approved; size 211 m, basis `model` (measured from the façade model, was ≈ 430 m estimate; still Building); merged page dated 2006–2008; draft lede and body accepted as the base for the 5.4 edit pass; Phase 3 prerenders pages to HTML at build (for mobile Perf ≥ 90), on a data router |
+| 2026-12-23 | **Lansdowne Road is the model for every project page** (Roly): every page uses its shell, type, facts, body, gallery + lightbox, models, papers and Smaller / Larger. Only the hero varies by variant: 3D-led pages open on the stage with the model; image-led object pages open on the stage with one lead image (heading over its top left on the wash, stacked under 700 px); Seating Bowl keeps the Stretch layout, SG50 its step-through, climate pages the link-out hero. Supersedes the stacked lead image in wireframes proposal 14 |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -229,3 +230,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.6 layout: model was cut off below the fold; Roly chose option B, the Plausible stage, for 3D-led pages. Viewer framing matches the poster at any aspect; arrow controls as icons |
 | 2026-12-23 | Claude + Roly | 1.6 closed: Roly approved the stage layout in a browser; all 1.5 and 1.6 work pushed. Next: gate 1.7 |
 | 2026-12-23 | Claude + Roly | 1.6 questions 1–5 decided (heading, size 211 m measured, 2006–2008, copy to 5.4, prerender in 3.1); size updated in `sizes.ts` |
+| 2026-12-23 | Claude + Roly | Lansdowne Road confirmed as the model for all project pages (template shared, hero by variant; image-led pages on the stage) |

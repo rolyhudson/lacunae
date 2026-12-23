@@ -59,7 +59,7 @@ Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typechec
 11. **Smaller / Larger** walks to the next project by size, not by date. A page with several zoom entries uses its smallest.
 12. Heading: the consequence where one is written. Otherwise the project name at the same size, with the band in the eyebrow. Full display size is kept for section pages (Projects, Publications).
 13. SG50 keeps the Plausible step-through (one line on what changed, ten steps, the "different layer" state).
-14. Object variant: 3D-led pages show a poster and a "Load 3D model · size" button. Three.js loads on click, and without WebGL the poster stays. Image-led pages show one lead image.
+14. Object variant: 3D-led pages show a poster and a "Load 3D model · size" button. Three.js loads on click, and without WebGL the poster stays. Image-led pages show one lead image. **Updated in 1.6 (Roly, 2026-12-23):** object pages open on the Plausible stage, with the model or the lead image filling the first screen and the heading over it; Lansdowne Road (`prototype.md`) is the model for every project page.
 15. Link-out variant: one image, then "Open the live site" and "Code on GitHub". No gallery or embeds.
 16. Facts as a definition list. Scale and filter tags link into the index with that filter on. Fact tags are plain text.
 17. Images: up to 12, 3 columns (2 at 375 px), opening in a lightbox. Sketchfab and YouTube stay behind click-to-load posters. Lightbox keyboard and focus behaviour checked in a real browser in 1.6.
