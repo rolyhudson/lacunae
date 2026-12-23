@@ -3,7 +3,7 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, awaiting Roly's look in a real browser; next 1.4 IA; Phase 0 complete
+**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; next 1.4 IA; Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
@@ -196,3 +196,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | Towers sized by height (200 m, Building); dark mode and focus proposal drafted for 1.3 |
 | 2026-12-22 | Claude + Roly | Session end: round 2 closed and pushed; 1.3 starts next session from the dark/focus proposal |
 | 2026-12-23 | Claude + Roly | 1.2 closed; 1.3 tokens v0: `src/design/` (tokens.css, tokens.ts, numbers), dark mode + focus rule, sketches and site rewired |
+| 2026-12-23 | Claude + Roly | Dark mode checked by Roly (DevTools emulation); 1.3 tokens pushed, deploy green |
