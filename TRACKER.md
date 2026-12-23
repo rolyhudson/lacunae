@@ -3,7 +3,7 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; next 1.4 IA; Phase 0 complete
+**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA drafted in `docs/design/ia.md`, awaiting Roly's review; Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
@@ -44,7 +44,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [x] 1.1 Brief written: `docs/design/brief.md` (provocation, rules to break, constraints, three directions, kill criteria). Audience: potential clients, students, curious colleagues; byline "Lacunae" only. Style references: bruno-simon.com, iventions.com, by-kin.com
 - [x] 1.2 Visual direction (round 2 approved 2026-12-22): three directions in `docs/design/brief.md`, all sketched on real data: Plausible `sketches/plausible` (`npm run sketch`), Stretch `sketches/stretch` (`npm run sketch:stretch`), Unreasonable `sketches/unreasonable` (`npm run sketch:unreasonable`). Layered reading: Unreasonable = navigation, Stretch = consequence pages, Plausible = object pages + accessible ruler. Review round 1 done (one reviewer); findings in `docs/design/review-questions.md`
 - [~] 1.3 Design system v0: tokens + light/dark + focus done (`src/design/`); core components move to 3.2 with the shell
-- [ ] 1.4 Information architecture and URL scheme
+- [~] 1.4 Information architecture and URL scheme: draft in `docs/design/ia.md` (routes, nav, facets, slugs); proposals await Roly
 - [ ] 1.5 Wireframes (home, index, project variants, Other work, mobile)
 - [ ] 1.6 Prototype: Lansdowne Road page with a real 3D model
 - [ ] 1.7 **GATE:** Roland approves direction
@@ -151,6 +151,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Band thresholds: Component < 4 m, Room 4 to 30 m, Building 30 to 500 m, Site 500 m to 10 km, Territory > 10 km (`BAND_FROM` in `projects.ts`, one source). Sizes are the extent the work acts on: Miami Shade is a system applied to a site (600 m). Re-banded to Site: Miami Shade, TORO, Singapore Domes, Stadium seating tool. Towers sized by height (~50 floors at 4 m = 200 m), so Building; size = largest dimension, plan or height |
 | 2026-12-23 | Tokens v0 confirmed as proposed: dark follows `prefers-color-scheme` (no toggle), `--on-hot` dark text on hot in both modes, one focus rule (2 px ink + 2 px paper halo, `:focus-visible`, never hot). Sketch dark mode wired but not polished; real dark-mode test is the Phase 3 shell |
 | 2026-12-23 | Extra tokens for the remaining hardcoded greys: `--ink-soft` (idle text), `--grey-on-ink` (grey on an ink fill), `--ghost` and `--faint` (lines only, never text), `--plate` (light background for result colours, both modes) |
+| 2026-12-23 | Flat project URLs: `/projects/:slug`, no scale band in the path, so moving a project to another band never breaks its link; slugs are permanent once published |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -197,3 +198,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-22 | Claude + Roly | Session end: round 2 closed and pushed; 1.3 starts next session from the dark/focus proposal |
 | 2026-12-23 | Claude + Roly | 1.2 closed; 1.3 tokens v0: `src/design/` (tokens.css, tokens.ts, numbers), dark mode + focus rule, sketches and site rewired |
 | 2026-12-23 | Claude + Roly | Dark mode checked by Roly (DevTools emulation); 1.3 tokens pushed, deploy green |
+| 2026-12-23 | Claude + Roly | 1.4 started: flat URLs decided; IA draft (routes, nav, facets, slug table) for review |
