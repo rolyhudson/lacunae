@@ -1,0 +1,20 @@
+/* 1.6 prototype: what the real page adds to the wireframe layout (wf.css). Tokens only. */
+.proto .prose { max-width: 65ch; }
+.proto .prose p { line-height: 1.55; }
+.proto .p-head .consequence { max-width: 18ch; }
+
+/* Gallery thumbnails: real images in the wireframe grid */
+.thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--wash); }
+.thumb:hover img { opacity: 0.85; }
+
+/* Lightbox */
+.lightbox { width: min(96vw, 80rem); max-height: 94vh; padding: var(--s-4); border: var(--hair) solid var(--rule); background: var(--paper); color: var(--ink); }
+.lightbox::backdrop { background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.lightbox figure { margin: 0; display: grid; gap: var(--s-3); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 9rem); width: auto; height: auto; margin: 0 auto; }
+.lightbox figcaption { display: flex; justify-content: space-between; gap: var(--s-4); font-size: var(--t-xs); }
+.lb-actions { display: flex; gap: var(--s-2); justify-content: flex-end; margin-top: var(--s-3); }
+.lb-actions .btn { min-width: 2.75rem; min-height: 2.75rem; }
+
+.papers li > span:first-child { font-weight: 700; }
+

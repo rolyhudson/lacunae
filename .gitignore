@@ -44,3 +44,7 @@ CentroCiclistaBoyacense/
 # Private working notes
 CLAUDE.local.md
 dist-sketch
+dist-proto
+
+# 1.6 prototype images: client imagery stays unpublished until 5.4 (scripts/prototype-images.mjs)
+sketches/prototype/public/img/

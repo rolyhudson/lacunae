@@ -3,11 +3,11 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); 1.5 wireframes approved (`docs/design/wireframes.md`); next 1.6; Phase 0 complete
+**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); 1.5 wireframes approved (`docs/design/wireframes.md`); 1.6 Lansdowne Road prototype built (`docs/design/prototype.md`), awaiting Roly's browser check; Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-0. **Next: 1.6 Lansdowne Road prototype.** 1.5 is closed: every wireframe proposal is confirmed (`docs/design/wireframes.md`; `npm run sketch:wireframes`, port 5184; flags `?open=<slug>`, `?menu`, `?variant=`, `?hero=`). 1.6 builds the object page (3D-led, poster + "Load 3D model") with a real model, and checks in a real browser the view transition, the lightbox's keyboard and focus behaviour, and 375 px. Screenshots: Playwright's `chrome-headless-shell` works on this machine where headless Edge hangs. 1.3 core components land with the shell (3.2).
+0. **Next: Roly checks the 1.6 prototype, then gate 1.7.** `LACUNAE_SRC=<archive> node scripts/prototype-images.mjs` once, then `npm run sketch:prototype` (port 5185) -> `/projects/lansdowne-road`, or `/?open=lansdowne-road` for the zoom handoff. Five questions for Roly at the end of `docs/design/prototype.md` (heading draft, size 430 vs 211 m, years, copy, prerendering). Lighthouse: desktop 100/100, mobile Perf 86 / A11y 100 (LCP is SPA render delay: prerender in 3.1). Phase 3 shell must use a data router (`createBrowserRouter`), or view transitions never run. Screenshots: Playwright's `chrome-headless-shell`; Lighthouse with Playwright's `chromium-1200` as `CHROME_PATH`; in Git Bash prefix Vite with `MSYS_NO_PATHCONV=1` or `--base /` gets mangled.
 1. **Repo state:** everything through round 2f committed and pushed; push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
@@ -47,7 +47,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [~] 1.3 Design system v0: tokens + light/dark + focus done (`src/design/`); core components move to 3.2 with the shell
 - [x] 1.4 Information architecture and URL scheme: `docs/design/ia.md` approved (routes, nav, filters, slugs); `content/tag-map.json` covers all 70 legacy keywords
 - [x] 1.5 Wireframes: live greyscale pages (`sketches/wireframes`, `docs/design/wireframes.md`); approved 2026-12-23 after rounds 1–3 and a close-out pass (landing = Unreasonable, one site menu from the sketch label, index one scale at a time + Filter, bowl page = Stretch, project template + Smaller/Larger by size)
-- [ ] 1.6 Prototype: Lansdowne Road page with a real 3D model
+- [~] 1.6 Prototype: Lansdowne Road page with a real 3D model, built (`sketches/prototype`, `docs/design/prototype.md`): converter, poster, lazy viewer, click-to-load embed, lightbox; Lighthouse desktop 100/100, mobile 86/100; awaiting Roly's real-browser check
 - [ ] 1.7 **GATE:** Roland approves direction
 
 ## Phase 2: Content pipeline
@@ -162,10 +162,15 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Wireframe round 2 (Roly): landing keeps the Unreasonable sketch's type sizes, scroll hint and centred frames; the "Unreasonable sketch: one continuous zoom" label stays as a process memory and opens the site menu (hover, plus click/tap/keyboard); no footer on the landing because scrolling drives the zoom |
 | 2026-12-23 | Wireframe round 3 (Roly): one nav system site-wide. Every page uses the wordmark + sketch-label menu (Projects, Publications, Other work, About); no Projects link in the header, no navigation in the footer. Inner pages keep a thin footer (climate repos, LinkedIn after the byline, dates) |
 | 2026-12-23 | Wireframe close-out (Roly): all remaining 1.5 proposals confirmed as written (zoom label rule, jumps below the drawing under 700 px, ruler as links, no-JS GET filter form, index rows without thumbnails, one project template, Smaller/Larger by size, heading rule, SG50 step-through, 3D on click behind a poster, link-out pages, facts as a definition list, 12-image grid + lightbox, Other work grid). Footer proposal superseded by round 3. A page with several zoom entries (Free labs) takes its smallest on the size walk |
+| 2026-12-23 | 3D data format `lacunae-lines/1` (`scripts/convert-3d.mjs`): welded, Uint16-quantised positions + index, JSON header; poster rendered in Node from the same camera maths (`scripts/poster-3d.mjs`) as an alpha mask painted with the ink token. Lansdowne panels: 3.8 MB JS -> 586 KB at 1.6 mm |
+| 2026-12-23 | Width-matched font fallbacks (fixes CLS 0.37 -> 0.001 on mobile): `--mono` falls back to Courier New, `--sans` to Arial, new `--sans-condensed` to Arial Narrow; every condensed rule uses it |
+| 2026-12-23 | Prototype images stay gitignored until the 5.4 imagery review; `sharp` added as a dev dependency (2.4 needs it) |
+| 2026-12-23 | Routing must use a data router (`createBrowserRouter`): React Router runs `viewTransition` only in data mode, so the 1.5 wireframes' handoff was a plain cut |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
-- [ ] Prerender approach (3.1): `vite-react-ssg` vs plain SPA + 404 fallback
+- [ ] Prerender approach (3.1): `vite-react-ssg` vs plain SPA + 404 fallback. 1.6 evidence: as an SPA the prototype scores mobile Perf 86, LCP 3.6 s, all render delay; prerendering is the proposed answer. Whichever tool, it must use a data router (view transitions need one)
+- [ ] Lansdowne Road (1.6): approve the draft heading "One model, from first sketch to factory floor"; size 430 m estimate vs 211 m measured from the model; years 2006–2008 for the merged page
 - [ ] Which client names/imagery are OK to show on project pages?
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
@@ -218,3 +223,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.5 round 3: sketch-label menu on every page; footer nav removed; screenshots refreshed. Commits local, not pushed |
 | 2026-12-23 | Claude + Roly | Session end: 1.5 rounds 1–3 pushed; next session closes 1.5 from the open proposals in `docs/design/wireframes.md`, then 1.6 |
 | 2026-12-23 | Claude + Roly | 1.5 closed: remaining proposals confirmed; Free labs walks by its smaller entry (made explicit in the wireframe data); next 1.6 |
+| 2026-12-23 | Claude + Roly | 1.6 Lansdowne Road prototype built: converter, poster, lazy viewer, embed, lightbox; CLS fixed with width-matched fallbacks; view-transition router bug found and fixed in the prototype; Lighthouse desktop 100/100, mobile 86/100. Awaiting Roly's browser check |
