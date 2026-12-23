@@ -3,11 +3,11 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); 1.5 wireframes built, in review (`docs/design/wireframes.md`); Phase 0 complete
+**Last updated:** 2026-12-23 · **Current phase:** 1 (UI/UX): 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); 1.5 wireframes built, review rounds 1–3 done (`docs/design/wireframes.md`); Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
-0. **Next: Roly reviews 1.5 wireframes, round 3** (`npm run sketch:wireframes`, port 5184; round 1 changes made; `docs/design/wireframes.md` lists the open proposals plus screenshots). Confirm or change each, log the confirmed ones as decisions, then 1.6 (Lansdowne Road prototype). Screenshots: Playwright's `chrome-headless-shell` works on this machine where headless Edge hangs. 1.3 core components land with the shell (3.2).
+0. **Next: close 1.5.** Rounds 1–3 are in (`npm run sketch:wireframes`, port 5184; review flags `?open=<slug>`, `?menu`, `?variant=`, `?hero=`). `docs/design/wireframes.md` lists the proposals still open (label rule, index rows, project page order, Smaller/Larger by size, object/link-out variants, filter form): Roly confirms or changes each, log them, tick 1.5, then 1.6 (Lansdowne Road prototype). Screenshots: Playwright's `chrome-headless-shell` works on this machine where headless Edge hangs. 1.3 core components land with the shell (3.2).
 1. **Repo state:** everything through round 2f committed and pushed; push only with Roly's go-ahead (a push deploys; the sketches are in the public repo but not on the live site). Do not commit `boundary-pushing-design-brief.md` (a blank template in the repo root, not part of the project) unless asked.
 2. **Pages deploy live (0.4/0.5 done):** every push to `main` deploys to `https://rolyhudson.github.io/lacunae/`. Manual trigger: `gh workflow run deploy.yml`. Housekeeping: actions still target Node 20 (deprecated warning); bump versions on the next workflow edit.
 3. **Next task: 1.2 sketch round 2** (in `sketches/unreasonable`, extended; the source of truth is the confirmed findings table in `docs/design/review-questions.md`). Build in this order, one commit each:
@@ -46,7 +46,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [x] 1.2 Visual direction (round 2 approved 2026-12-22): three directions in `docs/design/brief.md`, all sketched on real data: Plausible `sketches/plausible` (`npm run sketch`), Stretch `sketches/stretch` (`npm run sketch:stretch`), Unreasonable `sketches/unreasonable` (`npm run sketch:unreasonable`). Layered reading: Unreasonable = navigation, Stretch = consequence pages, Plausible = object pages + accessible ruler. Review round 1 done (one reviewer); findings in `docs/design/review-questions.md`
 - [~] 1.3 Design system v0: tokens + light/dark + focus done (`src/design/`); core components move to 3.2 with the shell
 - [x] 1.4 Information architecture and URL scheme: `docs/design/ia.md` approved (routes, nav, filters, slugs); `content/tag-map.json` covers all 70 legacy keywords
-- [~] 1.5 Wireframes: built as live greyscale pages (`sketches/wireframes`, `docs/design/wireframes.md`); in review
+- [~] 1.5 Wireframes: live greyscale pages (`sketches/wireframes`, `docs/design/wireframes.md`); review rounds 1–3 done (landing = Unreasonable, one site menu from the sketch label, index one scale at a time + Filter, bowl page = Stretch); remaining proposals to confirm
 - [ ] 1.6 Prototype: Lansdowne Road page with a real 3D model
 - [ ] 1.7 **GATE:** Roland approves direction
 
@@ -160,6 +160,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Zoom-to-page handoff: "Open" is a real link to `/projects/:slug`; the card's plan box and the page hero share a view-transition name so the square carries over; plain cut under reduced motion or without support. The zoom does not stay mounted behind pages |
 | 2026-12-23 | Wireframe round 1 (Roly): home stays the Unreasonable sketch (no menu, no project list, zoom in the centre) plus one index link under the statement; header = wordmark + Projects (wordmark only on the landing); Publications, Other work, About in a small footer on every page; `/projects` = ruler across the top, one scale's list at a time (Plausible), Filter as a sixth option and the only mixed view, default Building; Free labs split kept on zoom and index; bowl page = the Stretch sketch as designed |
 | 2026-12-23 | Wireframe round 2 (Roly): landing keeps the Unreasonable sketch's type sizes, scroll hint and centred frames; the "Unreasonable sketch: one continuous zoom" label stays as a process memory and opens the site menu (hover, plus click/tap/keyboard); no footer on the landing because scrolling drives the zoom |
+| 2026-12-23 | Wireframe round 3 (Roly): one nav system site-wide. Every page uses the wordmark + sketch-label menu (Projects, Publications, Other work, About); no Projects link in the header, no navigation in the footer. Inner pages keep a thin footer (climate repos, LinkedIn after the byline, dates) |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -213,3 +214,4 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.5 wireframes built (format and handoff decided by Roly); 375 px label and jump fixes folded in; 17 proposals await review |
 | 2026-12-23 | Claude + Roly | 1.5 round 1: home back to Unreasonable (no menu or list), secondary pages to the footer, index one scale at a time with Filter as a sixth option, Free labs split restored, bowl page back to the Stretch layout |
 | 2026-12-23 | Claude + Roly | 1.5 round 2: landing back to the sketch's sizes, hint and centred frames; site menu drops from the sketch label; no footer on the landing |
+| 2026-12-23 | Claude + Roly | 1.5 round 3: sketch-label menu on every page; footer nav removed; screenshots refreshed. Commits local, not pushed |

@@ -1,6 +1,6 @@
 # Wireframes (1.5)
 
-Status: **built 2026-12-23, in review.** The wireframes are live greyscale pages (format chosen by Roly, 2026-12-23): `npm run sketch:wireframes` (port 5184), source `sketches/wireframes/`. They use the real tokens (`src/design/`), the real project list, sizes and slugs, and the routes in `ia.md`. Placeholder boxes and grey bars stand in for images and copy, so nothing reads as proposed text. Each design decision is pinned to the page as a dashed **WF** note; the button at the bottom right hides them.
+Status: **built 2026-12-23; review rounds 1–3 done, remaining proposals open.** The wireframes are live greyscale pages (format chosen by Roly, 2026-12-23): `npm run sketch:wireframes` (port 5184), source `sketches/wireframes/`. They use the real tokens (`src/design/`), the real project list, sizes and slugs, and the routes in `ia.md`. Placeholder boxes and grey bars stand in for images and copy, so nothing reads as proposed text. Each design decision is pinned to the page as a dashed **WF** note; the button at the bottom right hides them.
 
 Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typecheck and lint pass. **Not checked:** a real phone, screen reader, dark mode by eye, or the view transition with a real pointer (headless can't show it).
 
@@ -9,7 +9,7 @@ Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typechec
 | Page | Link (dev server) | Screenshots |
 |---|---|---|
 | Home (`?open=sg50` opens a card, `?menu` the menu) | `/` | [1440, menu open](wireframes/home-1440.png), [375](wireframes/home-375.png), [375 card](wireframes/home-card-375.png) |
-| Index, one scale | `/projects` (Building), `/projects?scale=room` | [1440](wireframes/index-1440.png), [375](wireframes/index-375.png) |
+| Index, one scale (menu open) | `/projects` (Building), `/projects?scale=room&menu` | [1440](wireframes/index-1440.png), [375](wireframes/index-375.png) |
 | Index, filter | `/projects?view=filter&scale=component&scale=room` | [1440](wireframes/filter-1440.png) |
 | Project: object, 3D-led | `/projects/lansdowne-road` (`?hero=image` for image-led) | [1440](wireframes/object-1440.png) |
 | Project: consequence | `/projects/seating-bowl-generator` (Stretch), `/projects/sg50` (step-through) | [1440](wireframes/consequence-1440.png), [375](wireframes/consequence-375.png) |
@@ -36,10 +36,13 @@ Checked at 1440 px and 375 px in headless Chromium (screenshots below). Typechec
 - **No footer on the landing:** scrolling drives the zoom there, so a footer would never be reached. Inner pages keep wordmark + Projects and the small footer.
 - The card docks bottom left above the time strip, as in the sketch.
 
+**Round 3 (Roly, 2026-12-23):**
+- **One nav system site-wide:** every page has the wordmark and the sketch-label menu (Projects, Publications, Other work, About; the current page is marked). The header no longer has a Projects link, and the footer no longer carries navigation. Inner pages keep a thin footer with only the climate repos, LinkedIn (after the byline) and the dates; the landing has none.
+
 ## Proposals for review (not yet decided)
 
 **Shell**
-1. No hamburger anywhere. Inner pages: wordmark + Projects in the header, the rest in the footer. Should inner pages use the same sketch-label menu instead, for one pattern site-wide?
+1. (Settled in round 3: one menu, from the sketch label, on every page.)
 2. Footer: Publications, Other work, About, then the climate repos, LinkedIn once the byline is settled, and the dates. No contact form.
 
 **Home**

@@ -23,10 +23,6 @@ button { font: inherit; color: inherit; }
 /* ---- Shell ---- */
 .skip { position: absolute; left: var(--s-4); top: -10rem; z-index: 20; }
 .skip:focus { top: var(--s-4); background: var(--paper); padding: var(--s-2) var(--s-3); }
-.hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-2) var(--s-5); padding: var(--s-4) var(--s-5); border-bottom: var(--hair) solid var(--rule); font: var(--t-s) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-caps); }
-.hdr .wordmark { font: 900 1.25rem / 1 var(--sans); font-stretch: var(--condensed); letter-spacing: 0.02em; text-decoration: none; view-transition-name: wordmark; }
-.hdr a { text-decoration: none; padding: var(--s-1) 0; }
-.hdr a:hover, .hdr a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; }
 main { outline: none; }
 .ftr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-5); padding: var(--s-4) var(--s-5); margin-top: var(--s-8); border-top: var(--hair) solid var(--rule); font-size: var(--t-xs); }
 .ftr ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
@@ -64,6 +60,8 @@ main { outline: none; }
 .sketch-menu li + li { border-top: var(--hair) solid var(--rule); }
 .sketch-menu a { display: block; padding: var(--s-3) var(--s-4); text-decoration: none; }
 .sketch-menu a:hover { background: var(--wash); }
+.sketch-menu a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.mast-inner { padding-bottom: var(--s-4); border-bottom: var(--hair) solid var(--rule); }
 .statement { padding: 0 var(--s-5) var(--s-4); border-bottom: var(--hair) solid var(--rule); }
 .statement h1 { max-width: 44ch; font-weight: 800; font-stretch: 88%; font-size: clamp(1.15rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.015em; }
 .statement p { margin-top: 0.4rem; max-width: 90ch; font: 0.75rem / 1.4 var(--mono); color: var(--grey); }
@@ -190,7 +188,6 @@ main { outline: none; }
 
 /* ---- Under 700 px (checked at 375) ---- */
 @media (max-width: 700px) {
-  .hdr { padding: var(--s-3) var(--s-4); }
   .page { padding: var(--s-5) var(--s-4) 0; }
   .mast { padding: var(--s-3) var(--s-3) var(--s-2); font-size: var(--t-xs); }
   .statement { padding: 0 var(--s-3) var(--s-3); }

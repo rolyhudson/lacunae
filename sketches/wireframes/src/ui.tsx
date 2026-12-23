@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router'
 // Wireframe kit: the real shell (header, nav, footer) plus placeholders and annotation notes.
 // Notes are the wireframe's design decisions; the toggle hides them to see the page clean.
 
-// Header: Projects only (inner pages). The rest sits small in the footer there, and in the sketch-label menu on the landing.
+// Site menu: dropped from the sketch label on every page (decided 2026-12-23). Projects first.
 const SECONDARY = [
   { to: '/publications', label: 'Publications' },
   { to: '/other-work', label: 'Other work' },
@@ -17,10 +17,11 @@ export function Shell({ children, home = false }: { children: ReactNode; home?: 
       <a className="skip" href="#main">Skip to content</a>
       {/* The landing draws its own mast (sketch type sizes, menu under the sketch label); it has no footer,
           because scrolling there drives the zoom and would never reach one. */}
+      {/* One nav system site-wide (Roly, 2026-12-23): wordmark + the sketch-label menu, on every page. */}
       {!home && (
-        <header className="hdr">
+        <header className="mast mast-inner">
           <Link to="/" className="wordmark" viewTransition>Lacunae</Link>
-          <nav aria-label="Site"><NavLink to="/projects" viewTransition>Projects</NavLink></nav>
+          <SketchMenu />
         </header>
       )}
       <main id="main" tabIndex={-1}>{children}</main>
@@ -52,8 +53,8 @@ export function SketchMenu() {
         Unreasonable sketch: one continuous zoom <span aria-hidden="true">{open ? '\u25b4' : '\u25be'}</span>
       </button>
       <ul id="site-menu" hidden={!open}>
-        <li><Link to="/projects" viewTransition>Projects</Link></li>
-        {SECONDARY.map((n) => <li key={n.to}><Link to={n.to} viewTransition>{n.label}</Link></li>)}
+        <li><NavLink to="/projects" viewTransition>Projects</NavLink></li>
+        {SECONDARY.map((n) => <li key={n.to}><NavLink to={n.to} viewTransition>{n.label}</NavLink></li>)}
       </ul>
     </div>
   )
@@ -62,17 +63,12 @@ export function SketchMenu() {
 function Footer() {
   return (
     <footer className="ftr">
-      <nav aria-label="More" className="mono">
-        <ul>
-          {SECONDARY.map((n) => <li key={n.to}><NavLink to={n.to} viewTransition>{n.label}</NavLink></li>)}
-        </ul>
-      </nav>
       <ul className="mono">
         <li><a href="#climate-repos">Climate repos on GitHub</a></li>
         <li><span className="tbd">LinkedIn, once the byline is settled</span></li>
         <li>Lacunae, 2006&ndash;2019</li>
       </ul>
-      <Note>Small footer on every page, the landing included: Publications, Other work and About live here, not in the header. Also the climate repos (8.3 back-links) and LinkedIn after the byline question. No contact form (static hosting).</Note>
+      <Note>Footer carries no navigation (the menu does): just the climate repos (8.3 back-links), LinkedIn after the byline question, and the dates. Inner pages only; the landing has none. No contact form (static hosting).</Note>
     </footer>
   )
 }
