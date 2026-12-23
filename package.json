@@ -11,10 +11,11 @@
     "sketch": "vite sketches/plausible --config vite.config.ts --base / --port 5181",
     "sketch:data": "node scripts/sketch-data.mjs",
     "sketch:build": "vite build sketches/plausible --config vite.config.ts --base ./ --outDir ../../dist-sketch --emptyOutDir",
-    "sketch:check": "tsc -p sketches/plausible/tsconfig.json && tsc -p sketches/stretch/tsconfig.json && tsc -p sketches/unreasonable/tsconfig.json && tsc -p sketches/wireframes/tsconfig.json",
+    "sketch:check": "tsc -p sketches/plausible/tsconfig.json && tsc -p sketches/stretch/tsconfig.json && tsc -p sketches/unreasonable/tsconfig.json && tsc -p sketches/wireframes/tsconfig.json && tsc -p sketches/prototype/tsconfig.json",
     "sketch:stretch": "vite sketches/stretch --config sketches/stretch/vite.config.ts --base / --port 5182",
     "sketch:unreasonable": "vite sketches/unreasonable --config sketches/unreasonable/vite.config.ts --base / --port 5183",
-    "sketch:wireframes": "vite sketches/wireframes --config sketches/wireframes/vite.config.ts --base / --port 5184"
+    "sketch:wireframes": "vite sketches/wireframes --config sketches/wireframes/vite.config.ts --base / --port 5184",
+    "sketch:prototype": "vite sketches/prototype --config sketches/prototype/vite.config.ts --base / --port 5185"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -33,6 +34,7 @@
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.98.0",
+    "sharp": "^0.35.6",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
   }

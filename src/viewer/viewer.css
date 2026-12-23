@@ -1,0 +1,21 @@
+/* Viewer styles. Tokens only (src/design/tokens.css). */
+.model-hero { margin-inline: 0; margin-bottom: 0; } /* keep the page rhythm on top */
+.model-stage { position: relative; aspect-ratio: 16 / 9; border: var(--hair) solid var(--rule); background: var(--paper); overflow: hidden; }
+.model-poster, .model-canvas { position: absolute; inset: 0; }
+.model-poster { background: var(--ink); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
+.model-canvas { touch-action: pan-y; cursor: grab; }
+.model-canvas:active { cursor: grabbing; }
+.model-stage .on-stage { position: absolute; left: 50%; bottom: var(--s-4); transform: translateX(-50%); white-space: nowrap; }
+.model-status:empty { display: none; }
+.model-status, .model-note { font-size: var(--t-xs); color: var(--ink-soft); margin-top: var(--s-2); outline: none; }
+.model-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-2); }
+.model-controls .hint { font-size: var(--t-xs); color: var(--grey); margin-right: var(--s-2); }
+.model-controls .btn { min-width: 2.75rem; min-height: 2.75rem; padding: var(--s-2) var(--s-3); }
+/* Forced colours: the mask would paint nothing visible; show the drawing as a plain image instead. */
+@media (forced-colors: active) { .model-poster { background: CanvasText; } }
+
+/* Click-to-load third-party embed (Sketchfab, YouTube): nothing loads from them until asked. */
+.embed { position: relative; aspect-ratio: 16 / 9; border: var(--hair) solid var(--rule); background: var(--wash); display: grid; place-items: center; text-align: center; padding: var(--s-4); }
+.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.embed .embed-title { font-weight: 700; font-size: var(--t-l); line-height: 1.1; margin-bottom: var(--s-2); }
+.embed .embed-note { font: var(--t-xs) / 1.4 var(--mono); color: var(--ink-soft); margin-top: var(--s-3); max-width: 36ch; }

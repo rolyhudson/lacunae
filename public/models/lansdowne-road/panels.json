@@ -1,0 +1,36 @@
+{
+  "format": "lacunae-lines/1",
+  "source": "allpanels.js",
+  "units": "m",
+  "up": "y",
+  "vertices": 52944,
+  "segments": 70592,
+  "index": "uint16",
+  "indexOffset": 317664,
+  "min": [
+    -105.278,
+    -20.076,
+    -95.03
+  ],
+  "max": [
+    105.278,
+    20.076,
+    95.03
+  ],
+  "radius": 143.238,
+  "precisionMm": 1.6,
+  "bytes": 600032,
+  "view": {
+    "azimuth": 30,
+    "elevation": 24,
+    "fov": 35,
+    "aspect": 1.7777777777777777,
+    "fit": 0.488,
+    "target": [
+      6.33,
+      -22.36,
+      7.85
+    ]
+  },
+  "poster": "panels.poster.webp"
+}
