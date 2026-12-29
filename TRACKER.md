@@ -58,6 +58,10 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [x] 2.5 Link audit: `npm run links:audit` (`scripts/link-audit.mjs`) checks all 86 legacy links live (dead hosts listed, not fetched) -> `docs/link-audit.md` (labels and URL paths left out: they can name clients; detail in gitignored `content/.link-audit.json`). Result: 40 ok, 5 redirected, 2 broken, 22 unreachable (curl cross-check in the report), 6 dead-host, 4 empty, 1 blocked, 6 local. The audit only reports: rewrite/drop calls per link wait for Roly (open questions)
 - [ ] 2.6 Publications JSON + PDFs; permission flags
 
+## Follow-ups (not in a phase yet)
+- [ ] F1 Host the Climate Classification results viewer on GitHub (`S3-dump/results/index.html` + `geovis*` run folders, ~600 MB, so far over the site's budget and raw results dumps are barred from this repo). Belongs in `rolyhudson/climacolombia` (or a new results repo) with Pages; needs Roly's go-ahead before touching that repo. The run the old link used (`geovis2018_09_29_13_35_00`) is in the archive. Then 6.2 links to it and the dead `lacunae.io/geovis...` link is dropped
+- [ ] F2 Host the legacy Seating Bowl Generator (`S3-dump/Seating Bowl Generator/Generator`: `bowlMaster.html`, `bowlFns.js`, three.js r-old, dat.gui, DXF/IFC export; `fileWrite.php` is server code and must not be copied) as a static live demo. Overlaps 4.5a (port to the shared viewer): decide whether F2 is a stopgap copy of the old tool or is replaced by the 4.5a port. Replaces the dead `lacunae.io/Seating Bowl Generator/...` link
+
 ## Phase 3: Site shell
 - [ ] 3.1 Decide + implement prerender / sitemap / 404 fallback
 - [ ] 3.2 Router, layout, nav, theming, transitions
@@ -171,6 +175,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | **Lansdowne Road is the model for every project page** (Roly): every page uses its shell, type, facts, body, gallery + lightbox, models, papers and Smaller / Larger. Only the hero varies by variant: 3D-led pages open on the stage with the model; image-led object pages open on the stage with one lead image (heading over its top left on the wash, stacked under 700 px); Seating Bowl keeps the Stretch layout, SG50 its step-through, climate pages the link-out hero. Supersedes the stacked lead image in wireframes proposal 14 |
 | 2026-12-29 | Gate 1.7 passed: Roly approved the direction after running the sketches locally (landing = Unreasonable zoom, consequence pages = Stretch, project pages = Lansdowne Road model, tokens v0). Phases 3-5 unlocked; Phase 2 starts with 2.1 |
 | 2026-12-29 | 2.2 content findings accepted (Roly): Free lab 3 takes the archive's 2012 (labs 1 and 2 stay 2010 and 2011); Lansdowne download `05_Shepherd.pdf` is `04_Shepherd.pdf`; Clima-Colombia paper added to the archive (`fileFixes` maps its filename); TORO gets hand tags Software tools, Information modelling, View analysis, Rhino + Grasshopper (`addTags` in the merge map); legacy prose and link labels stay in gitignored `content/legacy-copy.json` until the 5.4 client review |
+| 2026-12-29 | 2.5 dispositions (Roly): `clima-colombia.org` links rewrite to `rolyhudson.github.io/climaColombiaOrg`; the Climate Classification results link and the Bowl Modeller link are not dropped but wait for GitHub-hosted replacements (follow-ups F1, F2); until then the pages carry no live link for them |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -180,7 +185,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
 - [x] 2.2 findings resolved by Roly 2026-12-29 (see decisions log): Free lab 3 year, Lansdowne download fix, Clima-Colombia paper, TORO tags, legacy prose kept out of the public repo. Still open: page places come from the legacy `PLACE` lines (some are odd, e.g. "Virtual. Bogota, Colombia + Mount Desert Island, Maine") and wait for the 5.4 edit pass
-- [ ] 2.5 link dispositions (Roly): the 6 dead-host links (4 lacunae.io, 1 clima-colombia.org, 1 rolson.org; rewrite the climate ones to `rolyhudson.github.io/climaColombiaOrg` / the climate repos in 6.1-6.3, drop the Bowl Modeller and the rolson.org one?), 4 empty, 2 broken, the ~14 gone/expired and the 13 scheme-less links (generator should add `https://` where the site is live). Proposals in `docs/link-audit.md`; nothing changed in `projects.json` yet
+- [~] 2.5 link dispositions: decided by Roly 2026-12-29 for the climate and bowl links (see decisions log and follow-ups F1, F2); still to confirm: the 4 empty, 2 broken and ~14 gone/expired links (proposal: drop) and the 13 scheme-less links (generator adds `https://` where live)
 - [ ] Domain: `lacunae.io` looks lapsed; stay on github.io?
 - [x] Zoom-to-page handoff: cut to the page, with the square carried over by a view transition (decided 2026-12-23)
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
