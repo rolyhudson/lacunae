@@ -176,6 +176,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-29 | Gate 1.7 passed: Roly approved the direction after running the sketches locally (landing = Unreasonable zoom, consequence pages = Stretch, project pages = Lansdowne Road model, tokens v0). Phases 3-5 unlocked; Phase 2 starts with 2.1 |
 | 2026-12-29 | 2.2 content findings accepted (Roly): Free lab 3 takes the archive's 2012 (labs 1 and 2 stay 2010 and 2011); Lansdowne download `05_Shepherd.pdf` is `04_Shepherd.pdf`; Clima-Colombia paper added to the archive (`fileFixes` maps its filename); TORO gets hand tags Software tools, Information modelling, View analysis, Rhino + Grasshopper (`addTags` in the merge map); legacy prose and link labels stay in gitignored `content/legacy-copy.json` until the 5.4 client review |
 | 2026-12-29 | 2.5 dispositions (Roly): `clima-colombia.org` links rewrite to `rolyhudson.github.io/climaColombiaOrg`; the Climate Classification results link and the Bowl Modeller link are not dropped but wait for GitHub-hosted replacements (follow-ups F1, F2); until then the pages carry no live link for them |
+| 2026-12-29 | 2.5 drop list approved (Roly): drop the empty-URL, 404, no-DNS, timed-out (Populous portfolio page, wikiclay) and expired-certificate links, plus `lrsdc.ie` after a browser check; keep Jonah Samson's credit by name without the link; redirected links move to their final hosts; scheme-less links get `https://`; ResearchGate 403 stays. Full list was reviewed in session (labels are private, so not recorded here) |
 | 2026-12-21 | Repo renamed `lacunae-site` -> `lacunae` and made public; Pages at `/lacunae/`. Private working notes moved to gitignored `CLAUDE.local.md` before the first push |
 
 ## Open questions
@@ -185,7 +186,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
 - [x] 2.2 findings resolved by Roly 2026-12-29 (see decisions log): Free lab 3 year, Lansdowne download fix, Clima-Colombia paper, TORO tags, legacy prose kept out of the public repo. Still open: page places come from the legacy `PLACE` lines (some are odd, e.g. "Virtual. Bogota, Colombia + Mount Desert Island, Maine") and wait for the 5.4 edit pass
-- [~] 2.5 link dispositions: decided by Roly 2026-12-29 for the climate and bowl links (see decisions log and follow-ups F1, F2); still to confirm: the 4 empty, 2 broken and ~14 gone/expired links (proposal: drop) and the 13 scheme-less links (generator adds `https://` where live)
+- [x] 2.5 link dispositions: decided by Roly 2026-12-29 (decisions log). Still to build: apply them in `scripts/content.mjs` (a drop list in the merge map or a new `content/link-fixes.json`, so it is data, not code) and add `https://` to scheme-less links. Check in a browser first: `lrsdc.ie` (node 200, curl 410), Frontis3d (maybe a new domain; LinkedIn names it), iconourbano/Ramboll/Bath/Silverback redirects to final hosts
 - [ ] Domain: `lacunae.io` looks lapsed; stay on github.io?
 - [x] Zoom-to-page handoff: cut to the page, with the square carried over by a view transition (decided 2026-12-23)
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
@@ -241,7 +242,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.6 questions 1–5 decided (heading, size 211 m measured, 2006–2008, copy to 5.4, prerender in 3.1); size updated in `sizes.ts` |
 | 2026-12-23 | Claude + Roly | Lansdowne Road confirmed as the model for all project pages (template shared, hero by variant; image-led pages on the stage) |
 | 2026-12-29 | Claude + Roly | Gate 1.7 approved after local review of the sketches; Phase 1 closed |
-| 2026-12-29 | Claude | 2.5 done: link audit script and report (86 links; 6 dead-host, 2 broken, ~14 gone or expired, 4 empty, 13 without a scheme); dispositions left to Roly. Next 2.6 publications |
+| 2026-12-29 | Claude | 2.5 done: link audit script and report (86 links; 6 dead-host, 2 broken, ~14 gone or expired, 4 empty, 13 without a scheme); dispositions left to Roly. Next 2.6 publications (first apply the 2.5 drop list in the generator) |
 | 2026-12-29 | Claude | 2.4 done: image optimiser, curation file, contact-sheet tool; Lansdowne Road curated (9 images). Next 2.5 link audit |
 | 2026-12-29 | Claude | 2.2 and 2.3 done: content model, merge map, generator; 25 pages and 6 other-work items; found a missing download, a typo'd filename and a Free lab 3 year clash (open questions). Next 2.4 |
 | 2026-12-29 | Claude | 2.1 done: legacy `.txt` parser + `content:check` report; 43/43 files parse, one expected warning. Next 2.2 (content model + schema -> `projects.json`) |
