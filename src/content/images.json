@@ -1,0 +1,142 @@
+{
+  "generated": "npm run images: do not edit",
+  "pages": {
+    "lansdowne-road": [
+      {
+        "id": "ventilation-concept-1",
+        "file": "ventilation-concept-1.webp",
+        "w": 724,
+        "h": 510,
+        "thumb": {
+          "file": "ventilation-concept-1.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 95,
+        "alt": "Rendered façade from the shared model: horizontal bands of panels, with a patch of panels opened to ventilate the stand behind.",
+        "caption": "Ventilation study, rendered from the model",
+        "animated": false
+      },
+      {
+        "id": "panel-data-extracted-from-model",
+        "file": "panel-data-extracted-from-model.webp",
+        "w": 1296,
+        "h": 972,
+        "thumb": {
+          "file": "panel-data-extracted-from-model.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 190,
+        "alt": "A wall chart of panel data pinned up in an office, colour-coded by panel row and type.",
+        "caption": "Panel data, extracted from the model",
+        "animated": false
+      },
+      {
+        "id": "panel-pack-coding",
+        "file": "panel-pack-coding.webp",
+        "w": 1296,
+        "h": 972,
+        "thumb": {
+          "file": "panel-pack-coding.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 97,
+        "alt": "A shrink-wrapped stack of façade panels in a factory, labelled with its pack code and a barcode.",
+        "caption": "A packed panel, coded for its place",
+        "animated": false
+      },
+      {
+        "id": "panels-in-factory",
+        "file": "panels-in-factory.webp",
+        "w": 1296,
+        "h": 972,
+        "thumb": {
+          "file": "panels-in-factory.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 158,
+        "alt": "A factory floor filled with pallets of finished polycarbonate façade panels.",
+        "caption": "Finished panels waiting for dispatch",
+        "animated": false
+      },
+      {
+        "id": "bracket-positioning",
+        "file": "bracket-positioning.webp",
+        "w": 724,
+        "h": 510,
+        "thumb": {
+          "file": "bracket-positioning.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 34,
+        "alt": "A façade bracket fixed to a steel tube on site, against hoarding and sky.",
+        "caption": "A bracket set out from the model",
+        "animated": false
+      },
+      {
+        "id": "generalconstruction-7",
+        "file": "generalconstruction-7.webp",
+        "w": 724,
+        "h": 682,
+        "thumb": {
+          "file": "generalconstruction-7.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 54,
+        "alt": "Close view of the façade framing: steel tubes and brackets holding glazing and panels off the main structure.",
+        "caption": "Brackets and tubes behind the skin",
+        "animated": false
+      },
+      {
+        "id": "panel-installation-4",
+        "file": "panel-installation-4.webp",
+        "w": 724,
+        "h": 840,
+        "thumb": {
+          "file": "panel-installation-4.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 64,
+        "alt": "The curved end of the stadium during installation, panels being fixed over the steel ribs.",
+        "caption": "The façade going on",
+        "animated": false
+      },
+      {
+        "id": "roof-panel-installation-2",
+        "file": "roof-panel-installation-2.webp",
+        "w": 724,
+        "h": 965,
+        "thumb": {
+          "file": "roof-panel-installation-2.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 101,
+        "alt": "Workers laying roof panels on top of the white tubular roof structure.",
+        "caption": "Roof panels over the twisted structure",
+        "animated": false
+      },
+      {
+        "id": "generalconstruction-16",
+        "file": "generalconstruction-16.webp",
+        "w": 724,
+        "h": 808,
+        "thumb": {
+          "file": "generalconstruction-16.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 43,
+        "alt": "The finished façade sweeping up into the roof against a pale sky.",
+        "caption": "Façade and roof as one surface",
+        "animated": false
+      }
+    ]
+  }
+}

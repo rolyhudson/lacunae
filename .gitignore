@@ -51,3 +51,7 @@ sketches/prototype/public/img/
 
 # 2.2 legacy prose and link labels (may name clients; 5.4 edit pass reads it)
 content/legacy-copy.json
+
+# 2.4 optimised page images and contact sheets: client imagery stays unpublished until the 5.4 review
+public/img/
+.contact/

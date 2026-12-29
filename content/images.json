@@ -1,0 +1,61 @@
+{
+  "$comment": "Image curation (2.4), edited by hand. Per page slug (or 'other/<id>'): an ordered list of {src, id?, alt, caption?}; src is relative to LACUNAE_SRC; the first image is the page's lead; alt text required; max 12 per page. `npm run images:sheet -- <slug>` makes a contact sheet to choose from; `npm run images` builds them. Captions and alt are drafts until the 5.4 edit pass.",
+  "pages": {
+    "lansdowne-road": [
+      {
+        "src": "Lansdowne Road Stadium/IMG/ventilation_concept (1).jpg",
+        "id": "ventilation-concept-1",
+        "alt": "Rendered façade from the shared model: horizontal bands of panels, with a patch of panels opened to ventilate the stand behind.",
+        "caption": "Ventilation study, rendered from the model"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/panel_data_extracted_from_model.jpg",
+        "id": "panel-data-extracted-from-model",
+        "alt": "A wall chart of panel data pinned up in an office, colour-coded by panel row and type.",
+        "caption": "Panel data, extracted from the model"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/panel_pack_coding.jpg",
+        "id": "panel-pack-coding",
+        "alt": "A shrink-wrapped stack of façade panels in a factory, labelled with its pack code and a barcode.",
+        "caption": "A packed panel, coded for its place"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/panels_in_factory.jpg",
+        "id": "panels-in-factory",
+        "alt": "A factory floor filled with pallets of finished polycarbonate façade panels.",
+        "caption": "Finished panels waiting for dispatch"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/bracket_positioning.jpg",
+        "id": "bracket-positioning",
+        "alt": "A façade bracket fixed to a steel tube on site, against hoarding and sky.",
+        "caption": "A bracket set out from the model"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/generalConstruction (7).jpg",
+        "id": "generalconstruction-7",
+        "alt": "Close view of the façade framing: steel tubes and brackets holding glazing and panels off the main structure.",
+        "caption": "Brackets and tubes behind the skin"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/panel_installation (4).jpg",
+        "id": "panel-installation-4",
+        "alt": "The curved end of the stadium during installation, panels being fixed over the steel ribs.",
+        "caption": "The façade going on"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/roof_panel_installation (2).jpg",
+        "id": "roof-panel-installation-2",
+        "alt": "Workers laying roof panels on top of the white tubular roof structure.",
+        "caption": "Roof panels over the twisted structure"
+      },
+      {
+        "src": "Lansdowne Road Stadium/IMG/generalConstruction (16).jpg",
+        "id": "generalconstruction-16",
+        "alt": "The finished façade sweeping up into the roof against a pale sky.",
+        "caption": "Façade and roof as one surface"
+      }
+    ]
+  }
+}

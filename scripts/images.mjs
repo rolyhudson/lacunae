@@ -1,0 +1,131 @@
+// Image optimiser (2.4). Builds the web images for the pages from a curated list.
+//
+//   LACUNAE_SRC=<archive> npm run images [-- <slug> ...] [--force]
+//
+// Input:   content/images.json   curation, edited by hand: per page slug (or `other/<id>` for an Other work item) an ordered list of
+//          { src, id?, alt, caption? }. `src` is relative to LACUNAE_SRC. The FIRST image is the page's
+//          lead image. Alt text is required; at most 12 per page (CLAUDE.md definition of done).
+// Output:  public/img/<slug>/<id>.webp          full size, longest side <= 1600 px
+//          public/img/<slug>/<id>.thumb.webp    480 x 360 crop (index and gallery)
+//          SVGs are copied as they are (line drawings stay crisp); animated GIFs become still WebP
+//          (first frame) and are flagged `animated` so the page can offer a pause/click-to-play later.
+//          src/content/images.json              manifest (dimensions, alt, caption, kB); committed
+// Read-only on the archive. public/img/ is gitignored until the 5.4 imagery review clears client images.
+import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import sharp from 'sharp'
+
+const root = join(import.meta.dirname, '..')
+const SRC = process.env.LACUNAE_SRC
+if (!SRC) {
+  console.error('Set LACUNAE_SRC to the legacy archive folder.')
+  process.exit(1)
+}
+const args = process.argv.slice(2)
+const force = args.includes('--force')
+const only = args.filter((a) => !a.startsWith('--'))
+
+const MAX_PER_PAGE = 12
+const FULL = { px: 1600, quality: 78 }
+const THUMB = { w: 480, h: 360, quality: 66 }
+const SVG_WARN_KB = 300
+
+const curation = JSON.parse(await readFile(join(root, 'content', 'images.json'), 'utf8'))
+const content = JSON.parse(await readFile(join(root, 'src', 'content', 'projects.json'), 'utf8'))
+const pages = new Set([...content.projects.map((p) => p.slug), ...content.other.map((o) => `other/${o.id}`)])
+
+const manifestPath = join(root, 'src', 'content', 'images.json')
+let manifest = {}
+try {
+  manifest = JSON.parse(await readFile(manifestPath, 'utf8')).pages ?? {}
+} catch {
+  /* first run */
+}
+
+const errors = []
+const idOf = (file) =>
+  file.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+const mtime = (p) => stat(p).then((s) => s.mtimeMs, () => 0)
+
+for (const [slug, list] of Object.entries(curation.pages)) {
+  if (!pages.has(slug)) errors.push(`images.json: "${slug}" is not a page in projects.json`)
+  if (list.length > MAX_PER_PAGE) errors.push(`${slug}: ${list.length} images, the limit is ${MAX_PER_PAGE}`)
+  const ids = new Set()
+  for (const [i, img] of list.entries()) {
+    const id = img.id ?? idOf(img.src)
+    if (ids.has(id)) errors.push(`${slug}: duplicate image id "${id}"`)
+    ids.add(id)
+    if (!img.alt?.trim()) errors.push(`${slug} #${i + 1} (${img.src}): alt text is required`)
+  }
+}
+if (errors.length) {
+  console.error(`images: ${errors.length} problem(s), nothing built:\n` + errors.map((e) => `  - ${e}`).join('\n'))
+  process.exit(1)
+}
+
+let built = 0
+let skipped = 0
+let totalKb = 0
+for (const [slug, list] of Object.entries(curation.pages)) {
+  if (only.length && !only.includes(slug)) continue
+  const outDir = join(root, 'public', 'img', slug)
+  await mkdir(outDir, { recursive: true })
+  const entries = []
+  for (const img of list) {
+    const id = img.id ?? idOf(img.src)
+    const from = join(SRC, img.src)
+    if (!(await mtime(from))) {
+      errors.push(`${slug}: source image not found: ${img.src}`)
+      continue
+    }
+    const isSvg = /\.svg$/i.test(img.src)
+    const fullName = isSvg ? `${id}.svg` : `${id}.webp`
+    const thumbName = `${id}.thumb.webp`
+    const prev = manifest[slug]?.find((e) => e.id === id)
+    const fresh =
+      !force && prev && (await mtime(join(outDir, fullName))) > (await mtime(from)) && (isSvg || (await mtime(join(outDir, thumbName))) > 0)
+
+    let e
+    if (fresh) {
+      e = { ...prev, alt: img.alt, caption: img.caption ?? null }
+      skipped++
+    } else if (isSvg) {
+      await copyFile(from, join(outDir, fullName))
+      const kb = Math.round((await stat(join(outDir, fullName))).size / 1024)
+      if (kb > SVG_WARN_KB) console.warn(`  ! ${slug}/${fullName} is ${kb} KB; consider rasterising or simplifying`)
+      const meta = await sharp(from).metadata() // SVG intrinsic size
+      e = { id, file: fullName, w: meta.width ?? 0, h: meta.height ?? 0, thumb: null, kb, alt: img.alt, caption: img.caption ?? null, animated: false }
+      built++
+    } else {
+      const base = sharp(from, { animated: false }).rotate()
+      const meta = await sharp(from).metadata()
+      const full = await base.clone().resize({ width: FULL.px, height: FULL.px, fit: 'inside', withoutEnlargement: true }).webp({ quality: FULL.quality }).toFile(join(outDir, fullName))
+      const thumb = await base.clone().resize({ width: THUMB.w, height: THUMB.h, fit: 'cover', withoutEnlargement: true }).webp({ quality: THUMB.quality }).toFile(join(outDir, thumbName))
+      e = {
+        id,
+        file: fullName,
+        w: full.width,
+        h: full.height,
+        thumb: { file: thumbName, w: thumb.width, h: thumb.height },
+        kb: Math.round((full.size + thumb.size) / 1024),
+        alt: img.alt,
+        caption: img.caption ?? null,
+        animated: (meta.pages ?? 1) > 1,
+      }
+      built++
+    }
+    totalKb += e.kb
+    entries.push(e)
+  }
+  manifest[slug] = entries
+  console.log(`${slug.padEnd(32)} ${String(entries.length).padStart(2)} images`)
+}
+// drop manifest pages that are no longer curated
+for (const slug of Object.keys(manifest)) if (!curation.pages[slug]) delete manifest[slug]
+
+if (errors.length) {
+  console.error(`images: ${errors.length} problem(s):\n` + errors.map((e) => `  - ${e}`).join('\n'))
+  process.exit(1)
+}
+await writeFile(manifestPath, JSON.stringify({ generated: 'npm run images: do not edit', pages: manifest }, null, 2) + '\n')
+console.log(`\nimages: ${built} built, ${skipped} unchanged, ${(totalKb / 1024).toFixed(1)} MB output this run -> src/content/images.json`)
