@@ -48,7 +48,7 @@
       "zoom": [{ "title": "REschool", "m": 80, "basis": "estimate" }] },
     { "slug": "photo-sculptures", "title": "Photo sculptures", "sources": ["SamsonPhotos"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "Photo sculptures", "m": 0.5, "basis": "estimate" }] },
-    { "slug": "clima-colombia", "title": "Clima-Colombia", "sources": ["Clima-Colombia"], "variant": "link-out", "hero": "image",
+    { "slug": "clima-colombia", "title": "Clima-Colombia", "sources": ["Clima-Colombia"], "fileFixes": { "Modelling and representing climatic data in the tropics.pdf": "Modellingandrepresentingclimaticdatainthetropics.pdf" }, "variant": "link-out", "hero": "image",
       "zoom": [{ "title": "Clima-Colombia", "m": 1800000, "basis": "estimate" }] },
     { "slug": "climate-classification", "title": "Climate classification", "sources": ["Climate Classification App"], "variant": "link-out", "hero": "image",
       "zoom": [{ "title": "Climate classification", "m": 1800000, "basis": "estimate" }] },
