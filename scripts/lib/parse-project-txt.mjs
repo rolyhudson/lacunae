@@ -118,7 +118,8 @@ export function parseProjectTxt(input) {
   data.iframeDescription = single('IFRAMEDESCRIPTION')
   data.threeD = splitList(single('3D') ?? '')
   data.videos = splitList(single('VIDEOS') ?? '')
-  data.place = single('PLACE')
+  const place = single('PLACE')
+  data.place = place && !/^(none|n\/a|-)$/i.test(place) ? place : null // legacy files write "none" for no place
   data.mainImage = single('MAINIMGOVERRIDE')
 
   const links = single('LINKS')

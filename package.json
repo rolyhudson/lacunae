@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "content": "node scripts/content.mjs",
     "content:check": "node scripts/parse-check.mjs",
     "preview": "vite preview",
     "sketch": "vite sketches/plausible --config vite.config.ts --base / --port 5181",

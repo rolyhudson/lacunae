@@ -48,3 +48,6 @@ dist-proto
 
 # 1.6 prototype images: client imagery stays unpublished until 5.4 (scripts/prototype-images.mjs)
 sketches/prototype/public/img/
+
+# 2.2 legacy prose and link labels (may name clients; 5.4 edit pass reads it)
+content/legacy-copy.json
