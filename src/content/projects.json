@@ -450,6 +450,21 @@
       "size": 500,
       "tags": [
         {
+          "group": "does",
+          "name": "Information modelling",
+          "slug": "information-modelling"
+        },
+        {
+          "group": "does",
+          "name": "Software tools",
+          "slug": "software-tools"
+        },
+        {
+          "group": "does",
+          "name": "View analysis",
+          "slug": "view-analysis"
+        },
+        {
           "group": "builtWith",
           "name": "Rhino + Grasshopper",
           "slug": "rhino-grasshopper"

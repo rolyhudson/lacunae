@@ -9,7 +9,7 @@
       "zoom": [{ "title": "Seating Bowl Generator", "m": 229, "basis": "model" }] },
     { "slug": "seatview", "title": "SeatView", "sources": ["SeatView"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "SeatView", "m": 450, "basis": "estimate" }] },
-    { "slug": "toro", "title": "TORO", "sources": ["TORO"], "variant": "object", "hero": "image",
+    { "slug": "toro", "title": "TORO", "sources": ["TORO"], "addTags": [["does", "Software tools"], ["does", "Information modelling"], ["does", "View analysis"], ["builtWith", "Rhino + Grasshopper"]], "variant": "object", "hero": "image",
       "zoom": [{ "title": "TORO", "m": 500, "basis": "estimate" }] },
     { "slug": "stadium-tools", "title": "Stadium tools", "sources": ["Stadium Seating Design Tool", "Stadium Competition", "Hockey Rink Tool"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "Stadium seating design tool", "m": 650, "basis": "estimate", "sources": ["Stadium Seating Design Tool"] }] },
