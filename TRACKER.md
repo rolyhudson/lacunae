@@ -3,7 +3,7 @@
 Update this file in the same change as the work it describes. Plan lives in `PLAN.md`.
 
 **Legend:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked · `[-]` dropped
-**Last updated:** 2026-12-29 · **Current phase:** 2 (content pipeline; 2.1, 2.2, 2.3 done; Phase 1 closed, gate 1.7 passed). Phase 1 history: 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); 1.5 wireframes approved (`docs/design/wireframes.md`); 1.6 Lansdowne Road prototype done, stage layout approved by Roly (`docs/design/prototype.md`); next 1.7 gate; Phase 0 complete
+**Last updated:** 2026-12-29 · **Current phase:** 2 (content pipeline; 2.1 to 2.5 done; Phase 1 closed, gate 1.7 passed). Phase 1 history: 1.2 closed; 1.3 tokens v0 built (`src/design/`), dark mode and focus rule live in the sketches, dark mode checked by Roly in a browser and pushed; 1.4 IA approved (`docs/design/ia.md`); 1.5 wireframes approved (`docs/design/wireframes.md`); 1.6 Lansdowne Road prototype done, stage layout approved by Roly (`docs/design/prototype.md`); next 1.7 gate; Phase 0 complete
 
 ## Next up (handoff for a new session)
 Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `docs/design/notes.md`.
@@ -55,7 +55,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [x] 2.2 Content model + schema -> `src/content/projects.json`: `npm run content` (`scripts/content.mjs`, `LACUNAE_SRC=<archive>`) writes 25 pages + 6 other-work items from the merge map, tag map and parser; the model is `src/content/types.ts`, typed access `src/content/index.ts`. Fails, writing nothing, on an unmapped keyword, a folder not accounted for exactly once, a bad or duplicate slug, or a missing size. Band is derived from size at runtime, never stored. Legacy prose and link labels (they can name clients) go to gitignored `content/legacy-copy.json` for 5.4, not into the public JSON. See open questions for what it found
 - [x] 2.3 Merge map (`content/merge-map.json`): 25 pages (slugs as `ia.md`), 6 other-work items, CentroCiclistaBoyacense dropped; sizes and zoom entries copied from `sketches/unreasonable/src/sizes.ts` (the merge map is now the site's source; `sizes.ts` stays the sketches' until they retire); `fileFixes` and `addTags` hooks for hand corrections (no tags added yet, see open questions)
 - [x] 2.4 Image optimiser: `npm run images` (`scripts/images.mjs`) builds WebP (<= 1600 px, q78) + 480x360 thumbs + dimensions from the hand-curated `content/images.json` (per page: ordered `{src, id?, alt, caption?}`, first = lead, alt required, max 12, validated before anything is built); SVGs copied as drawn, GIFs become a still and are flagged `animated`; incremental (`--force` rebuilds). Output `public/img/<slug>/` is gitignored until the 5.4 client review; the manifest `src/content/images.json` is committed (`imagesFor(key)` in `src/content/index.ts`). `npm run images:sheet -- <slug>` makes a local contact sheet (`.contact/`, gitignored) of every legacy image for a page, to choose from. Only Lansdowne Road is curated (its 9 prototype images); the rest are curated per page in Phase 5 batches. AVIF skipped: WebP only keeps one `<img>` and the saving is small at these sizes (revisit if the 300 MB budget tightens). The archive holds 547 images (238 MB) before curation
-- [ ] 2.5 Link audit -> `docs/link-audit.md`
+- [x] 2.5 Link audit: `npm run links:audit` (`scripts/link-audit.mjs`) checks all 86 legacy links live (dead hosts listed, not fetched) -> `docs/link-audit.md` (labels and URL paths left out: they can name clients; detail in gitignored `content/.link-audit.json`). Result: 40 ok, 5 redirected, 2 broken, 22 unreachable (curl cross-check in the report), 6 dead-host, 4 empty, 1 blocked, 6 local. The audit only reports: rewrite/drop calls per link wait for Roly (open questions)
 - [ ] 2.6 Publications JSON + PDFs; permission flags
 
 ## Phase 3: Site shell
@@ -180,6 +180,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [ ] Publisher permission for the 15 PDFs (esp. IJAC)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
 - [x] 2.2 findings resolved by Roly 2026-12-29 (see decisions log): Free lab 3 year, Lansdowne download fix, Clima-Colombia paper, TORO tags, legacy prose kept out of the public repo. Still open: page places come from the legacy `PLACE` lines (some are odd, e.g. "Virtual. Bogota, Colombia + Mount Desert Island, Maine") and wait for the 5.4 edit pass
+- [ ] 2.5 link dispositions (Roly): the 6 dead-host links (4 lacunae.io, 1 clima-colombia.org, 1 rolson.org; rewrite the climate ones to `rolyhudson.github.io/climaColombiaOrg` / the climate repos in 6.1-6.3, drop the Bowl Modeller and the rolson.org one?), 4 empty, 2 broken, the ~14 gone/expired and the 13 scheme-less links (generator should add `https://` where the site is live). Proposals in `docs/link-audit.md`; nothing changed in `projects.json` yet
 - [ ] Domain: `lacunae.io` looks lapsed; stay on github.io?
 - [x] Zoom-to-page handoff: cut to the page, with the square carried over by a view transition (decided 2026-12-23)
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
@@ -235,6 +236,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.6 questions 1–5 decided (heading, size 211 m measured, 2006–2008, copy to 5.4, prerender in 3.1); size updated in `sizes.ts` |
 | 2026-12-23 | Claude + Roly | Lansdowne Road confirmed as the model for all project pages (template shared, hero by variant; image-led pages on the stage) |
 | 2026-12-29 | Claude + Roly | Gate 1.7 approved after local review of the sketches; Phase 1 closed |
+| 2026-12-29 | Claude | 2.5 done: link audit script and report (86 links; 6 dead-host, 2 broken, ~14 gone or expired, 4 empty, 13 without a scheme); dispositions left to Roly. Next 2.6 publications |
 | 2026-12-29 | Claude | 2.4 done: image optimiser, curation file, contact-sheet tool; Lansdowne Road curated (9 images). Next 2.5 link audit |
 | 2026-12-29 | Claude | 2.2 and 2.3 done: content model, merge map, generator; 25 pages and 6 other-work items; found a missing download, a typo'd filename and a Free lab 3 year clash (open questions). Next 2.4 |
 | 2026-12-29 | Claude | 2.1 done: legacy `.txt` parser + `content:check` report; 43/43 files parse, one expected warning. Next 2.2 (content model + schema -> `projects.json`) |

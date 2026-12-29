@@ -11,6 +11,7 @@
     "content:check": "node scripts/parse-check.mjs",
     "images": "node scripts/images.mjs",
     "images:sheet": "node scripts/image-sheet.mjs",
+    "links:audit": "node scripts/link-audit.mjs",
     "preview": "vite preview",
     "sketch": "vite sketches/plausible --config vite.config.ts --base / --port 5181",
     "sketch:data": "node scripts/sketch-data.mjs",
