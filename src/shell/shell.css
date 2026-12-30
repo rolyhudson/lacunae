@@ -39,7 +39,7 @@ html:not(.js) .mast { flex-wrap: wrap; }
 .statement .index-link { color: var(--ink); }
 
 /* ---- Handoff: the square carries over (decided 2026-12-23). Reduced motion: a plain cut. ---- */
-::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+::view-transition-group(*) { animation-duration: 800ms; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

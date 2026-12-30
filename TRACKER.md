@@ -268,6 +268,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-30 | Claude + Roly | Consequence lines done: 22 of 25 pages (Daegu shortened, 11 more approved as drafted); Forest Green Rovers, Chicago Kiosk and REschool stay blank by Roly's call. Cards for those three show no line |
 | 2026-12-30 | Claude + Roly | Session end: 3.7 closed (Back frame, consequence lines, stadium seating lineage, Lost City paper); pushed. Next session: 3.4 project page template |
 | 2026-12-30 | Claude + Roly | Tab icon removed (Roly): `index.html` carries an empty `data:,` icon; the Vite template's `favicon.svg` and the unused `icons.svg` deleted |
+| 2026-12-30 | Claude + Roly | 3.4 pushed; Roly found the square handoff too fast to see: view transition 320 ms -> 800 ms with a softer curve (`shell.css`). SG50 and the bowl keep the heading-block stand-in until 4.4 and 4.5a; Claude leans to pulling 4.4 forward (Roly to decide) |
 | 2026-12-30 | Claude | 3.4 done: project page template, lightbox, lineage strip, Lansdowne Road as the full page; gallery gated on image files existing at build. Next 3.5 Publications, About |
 | 2026-12-30 | Claude | 3.7 done: home zoom ported (`src/zoom/`), data moved into the merge map, geometry in `public/data/zoom/`; landing Lighthouse mobile 96/100/100/90. Next 3.3 project index |
 | 2026-12-30 | Claude | 3.2 done: shell, menu, footer, base CSS, landing statement and 404 in `src/`; 3.7 (home zoom) added. Next 3.3 project index |
