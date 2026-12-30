@@ -18,8 +18,8 @@
   "extra": [
     {
       "type": "Peer Reviewed Conference Papers",
-      "text": "Hudson, R., Velasco, R. 2017. Modelling and representing climatic data in the tropics: a web based pilot project for Colombia. In: Humanizing Digital Reality: Design Modelling Symposium Paris 2017, pp. 349-360. Springer.",
-      "year": 2017,
+      "text": "Hudson, R., Velasco, R. 2016. Modelling and representing climatic data in the tropics: a web based pilot project for Colombia. In: Humanizing Digital Reality, pp. 349-360. Springer.",
+      "year": 2016,
       "title": "Modelling and representing climatic data in the tropics: a web based pilot project for Colombia",
       "file": "Modellingandrepresentingclimaticdatainthetropics.pdf"
     }
@@ -29,11 +29,11 @@
   ],
   "openUrls": {
     "strategies-for-parametric-design-in-architecture-2010": "https://researchportal.bath.ac.uk/en/studentTheses/strategies-for-parametric-design-in-architecture-an-application-o/",
-    "modelling-and-representing-climatic-data-in-2017": "https://www.researchgate.net/publication/334521377_Modelling_and_representing_climatic_data_in_the_tropics_A_web_based_pilot_project_for_Colombia",
     "aviva-stadium-a-parametric-success-2011": "https://doi.org/10.1260/1478-0771.9.2.167",
     "aviva-stadium-a-case-study-in-2011": "https://doi.org/10.1260/1478-0771.9.2.187",
     "04_Shepherd.pdf": "https://doi.org/10.1260/1478-0771.9.2.167",
-    "05_Hudson.pdf": "https://doi.org/10.1260/1478-0771.9.2.187"
+    "05_Hudson.pdf": "https://doi.org/10.1260/1478-0771.9.2.187",
+    "modelling-and-representing-climatic-data-in-2016": "https://www.researchgate.net/publication/334521377_Modelling_and_representing_climatic_data_in_the_tropics_A_web_based_pilot_project_for_Colombia"
   },
   "_noHost": "ids listed here are not hosted: the entry links out (openUrls) instead. `openUrls` overrides or adds an open copy by id or file name.",
   "citationFixes": [

@@ -65,19 +65,6 @@
       "pdf": null
     },
     {
-      "id": "modelling-and-representing-climatic-data-in-2017",
-      "type": "Peer Reviewed Conference Papers",
-      "year": 2017,
-      "title": "Modelling and representing climatic data in the tropics: a web based pilot project for Colombia",
-      "citation": "Hudson, R., Velasco, R. 2017. Modelling and representing climatic data in the tropics: a web based pilot project for Colombia. In: Humanizing Digital Reality: Design Modelling Symposium Paris 2017, pp. 349-360. Springer.",
-      "openUrl": "https://www.researchgate.net/publication/334521377_Modelling_and_representing_climatic_data_in_the_tropics_A_web_based_pilot_project_for_Colombia",
-      "pdf": {
-        "file": "Modellingandrepresentingclimaticdatainthetropics.pdf",
-        "kb": 575,
-        "permission": "granted"
-      }
-    },
-    {
       "id": "from-complex-shape-to-simple-construction-2016",
       "type": "Peer Reviewed Conference Papers",
       "year": 2016,
@@ -87,6 +74,19 @@
       "pdf": {
         "file": "IASS2016_PAPER_POIRRIEZ_A3.pdf",
         "kb": 7116,
+        "permission": "granted"
+      }
+    },
+    {
+      "id": "modelling-and-representing-climatic-data-in-2016",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2016,
+      "title": "Modelling and representing climatic data in the tropics: a web based pilot project for Colombia",
+      "citation": "Hudson, R., Velasco, R. 2016. Modelling and representing climatic data in the tropics: a web based pilot project for Colombia. In: Humanizing Digital Reality, pp. 349-360. Springer.",
+      "openUrl": "https://www.researchgate.net/publication/334521377_Modelling_and_representing_climatic_data_in_the_tropics_A_web_based_pilot_project_for_Colombia",
+      "pdf": {
+        "file": "Modellingandrepresentingclimaticdatainthetropics.pdf",
+        "kb": 575,
         "permission": "granted"
       }
     },
