@@ -1,7 +1,7 @@
 // Renders a poster for a converted line model, from the same camera maths the viewer uses
 // (src/viewer/lines.ts), so the poster is the viewer's first frame. No browser needed.
 //
-//   node scripts/poster-3d.mjs <dir> <name> [--az 35] [--el 28] [--fov 35] [--fit 0.9] [--w 1600] [--h 900]
+//   node scripts/poster-3d.mjs <dir> <name> [--az 35] [--el 28] [--fov 35] [--fit 0.9] [--w 1600] [--h 900] [--step 1]
 //
 // Writes <dir>/<name>.poster.webp: an alpha mask (line coverage), coloured on the page with
 // CSS `mask-image` and the ink token, so one file serves light and dark mode. Also writes the
@@ -14,7 +14,7 @@ import { cameraFor, decodeLines } from '../src/viewer/lines.ts'
 
 const [dir, name, ...rest] = process.argv.slice(2)
 if (!dir || !name) {
-  console.error('Usage: node scripts/poster-3d.mjs <dir> <name> [--az] [--el] [--fov] [--fit] [--w] [--h]')
+  console.error('Usage: node scripts/poster-3d.mjs <dir> <name> [--az] [--el] [--fov] [--fit] [--w] [--h] [--step]')
   process.exit(1)
 }
 const opt = { az: 30, el: 24, fov: 35, fit: 0.9, w: 1600, h: 900 } // fit: share of the frame the drawing fills
@@ -24,15 +24,26 @@ const headerPath = join(dir, `${name}.json`)
 const header = JSON.parse(readFileSync(headerPath, 'utf8'))
 const bin = readFileSync(join(dir, `${name}.bin`))
 const buf = bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)
-const { geometry, toMetres } = decodeLines(header, buf)
-
 const W = opt.w
 const H = opt.h
-const pos = geometry.getAttribute('position')
-const n = pos.count
-const world = new Float32Array(n * 3)
 const v = new THREE.Vector3()
-for (let i = 0; i < n; i++) v.fromBufferAttribute(pos, i).applyMatrix4(toMetres).toArray(world, i * 3)
+let n, world, idx
+if (header.format === 'lacunae-steps/1') {
+  // A step file (scripts/convert-steps.mjs): the poster draws one step (--step N, default 1), unwelded.
+  const st = header.steps[(opt.step ?? 1) - 1]
+  const q = new Uint16Array(buf, st.at.segments, st.segments * 6)
+  n = st.segments * 2
+  world = new Float32Array(n * 3)
+  for (let i = 0; i < n * 3; i++) world[i] = header.min[i % 3] + (q[i] / 65535) * (header.max[i % 3] - header.min[i % 3])
+  idx = Uint32Array.from({ length: n }, (_, i) => i)
+} else {
+  const { geometry, toMetres } = decodeLines(header, buf)
+  const pos = geometry.getAttribute('position')
+  n = pos.count
+  world = new Float32Array(n * 3)
+  for (let i = 0; i < n; i++) v.fromBufferAttribute(pos, i).applyMatrix4(toMetres).toArray(world, i * 3)
+  idx = geometry.getIndex().array
+}
 
 // Auto-frame: perspective makes the near side bigger, so centring on the bounding box leaves the
 // drawing low. Centre the projected drawing and fill FILL of the frame, a few passes to settle.
@@ -92,7 +103,6 @@ function line(x0, y0, x1, y1) {
     y += grad
   }
 }
-const idx = geometry.getIndex().array
 for (let s = 0; s < idx.length; s += 2) {
   const a = idx[s]
   const b = idx[s + 1]

@@ -6,6 +6,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRe
 import * as THREE from 'three'
 import { usePalette } from '../design/tokens'
 import { cameraFor, type DecodedLines, type LinesHeader } from './lines'
+import type { DecodedSteps, StepsHeader } from './steps'
 
 export interface LineModelHandle {
   /** degrees; positive turns the model to the left */
@@ -16,12 +17,14 @@ export interface LineModelHandle {
 }
 
 interface Props {
-  header: LinesHeader
-  lines: DecodedLines
+  header: LinesHeader | StepsHeader
+  /** a single line model, or a step model drawn at `step` (0-based) */
+  lines: DecodedLines | DecodedSteps
+  step?: number
   onReady?: () => void
 }
 
-const LineModel = forwardRef<LineModelHandle, Props>(function LineModel({ header, lines, onReady }, ref) {
+const LineModel = forwardRef<LineModelHandle, Props>(function LineModel({ header, lines, step = 0, onReady }, ref) {
   return (
     <Canvas
       frameloop="demand"
@@ -30,7 +33,7 @@ const LineModel = forwardRef<LineModelHandle, Props>(function LineModel({ header
       camera={{ fov: header.view?.fov ?? 35 }}
       onCreated={() => onReady?.()}
     >
-      <Scene header={header} lines={lines} handle={ref} />
+      <Scene header={header} lines={lines} step={step} handle={ref} />
     </Canvas>
   )
 })
@@ -38,7 +41,7 @@ export default LineModel
 
 const DEFAULT_VIEW = { azimuth: 30, elevation: 24, fov: 35, aspect: 16 / 9, fit: 0.6, target: [0, 0, 0] as [number, number, number] }
 
-function Scene({ header, lines, handle }: { header: LinesHeader; lines: DecodedLines; handle: ForwardedRef<LineModelHandle> }) {
+function Scene({ header, lines, step, handle }: { header: LinesHeader | StepsHeader; lines: DecodedLines | DecodedSteps; step: number; handle: ForwardedRef<LineModelHandle> }) {
   const c = usePalette()
   const { camera, size, invalidate } = useThree()
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null)
@@ -85,12 +88,35 @@ function Scene({ header, lines, handle }: { header: LinesHeader; lines: DecodedL
   }))
 
   const material = useMemo(() => new THREE.LineBasicMaterial(), [])
-  useEffect(() => { material.color.set(c.ink); invalidate() }, [c.ink, material, invalidate])
-  useEffect(() => () => { material.dispose(); lines.geometry.dispose() }, [material, lines])
+  const hot = useMemo(() => new THREE.LineBasicMaterial(), [])
+  const ghost = useMemo(() => new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 }), [])
+  useEffect(() => {
+    material.color.set(c.ink)
+    hot.color.set(c.hot)
+    ghost.color.set(c.ghost)
+    invalidate()
+  }, [c.ink, c.hot, c.ghost, material, hot, ghost, invalidate])
+  useEffect(() => () => { material.dispose(); hot.dispose(); ghost.dispose() }, [material, hot, ghost])
+  useEffect(() => () => {
+    if ('geometry' in lines) lines.geometry.dispose()
+    else for (const s of lines.steps) { s.base.dispose(); s.added.dispose(); s.dropped.dispose() }
+  }, [lines])
+  useEffect(() => { invalidate() }, [step, invalidate])
+  const current = 'steps' in lines ? lines.steps[Math.min(step, lines.steps.length - 1)] : null
 
   return (
     <>
-      <lineSegments geometry={lines.geometry} material={material} matrix={lines.toMetres} matrixAutoUpdate={false} />
+      {'geometry' in lines && <lineSegments geometry={lines.geometry} material={material} matrix={lines.toMetres} matrixAutoUpdate={false} />}
+      {current && 'steps' in lines && (
+        <group matrix={lines.toMetres} matrixAutoUpdate={false}>
+          {/* in the previous step, not in this one */}
+          <lineSegments geometry={current.dropped} material={ghost} />
+          {/* carried over */}
+          <lineSegments geometry={current.base} material={material} />
+          {/* added by this step */}
+          <lineSegments geometry={current.added} material={hot} />
+        </group>
+      )}
       <OrbitControls
         ref={controls}
         makeDefault

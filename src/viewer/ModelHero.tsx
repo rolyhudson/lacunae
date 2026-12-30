@@ -10,12 +10,17 @@ import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type
 // Type-only: lines.ts pulls in three.js, which must stay in the lazy chunk.
 import type { DecodedLines, LinesHeader } from './lines'
 import type { LineModelHandle } from './LineModel'
+import type { DecodedSteps, StepsHeader } from './steps'
 import './viewer.css'
 
 const LineModel = lazy(() => import('./LineModel'))
 
 interface Props {
-  header: LinesHeader
+  /** a line model, or a step model (4.4): the step viewer draws `step` (0-based) and the page owns which one */
+  header: LinesHeader | StepsHeader
+  step?: number
+  /** replaces the caption: the step panel (SG50) */
+  panel?: ReactNode
   /** URL of the .bin (base-aware: an imported ?url asset or a BASE_URL path) */
   bin: string
   /** URL of the poster mask */
@@ -52,9 +57,9 @@ const Icon = ({ d }: { d: string }) => (
   <svg className="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={d} /></svg>
 )
 
-export default function ModelHero({ header, bin, poster, label, caption, name, layout = 'inline', overlay }: Props) {
+export default function ModelHero({ header, step, panel, bin, poster, label, caption, name, layout = 'inline', overlay }: Props) {
   const [state, setState] = useState<State>('poster')
-  const [lines, setLines] = useState<DecodedLines | null>(null)
+  const [lines, setLines] = useState<DecodedLines | DecodedSteps | null>(null)
   // null until mounted: the server has no canvas, and the first client render must match the server's HTML.
   const webgl = useSyncExternalStore(noSubscribe, hasWebGL, () => null)
   const model = useRef<LineModelHandle>(null)
@@ -64,12 +69,12 @@ export default function ModelHero({ header, bin, poster, label, caption, name, l
   async function load() {
     setState('loading')
     try {
-      const [buf, { decodeLines }] = await Promise.all([
+      const [buf, lib] = await Promise.all([
         fetch(bin).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer() }),
-        import('./lines'),
+        header.format === 'lacunae-steps/1' ? import('./steps') : import('./lines'),
         import('./LineModel'),
       ])
-      setLines(decodeLines(header, buf))
+      setLines('decodeSteps' in lib ? lib.decodeSteps(header as StepsHeader, buf) : lib.decodeLines(header as LinesHeader, buf))
     } catch {
       setState('failed')
     }
@@ -91,7 +96,7 @@ export default function ModelHero({ header, bin, poster, label, caption, name, l
         {lines && (
           <div className="model-canvas" aria-hidden="true">
             <Suspense fallback={null}>
-              <LineModel ref={model} header={header} lines={lines} onReady={() => { setState('ready'); status.current?.focus() }} />
+              <LineModel ref={model} header={header} lines={lines} step={step} onReady={() => { setState('ready'); status.current?.focus() }} />
             </Suspense>
           </div>
         )}
@@ -132,6 +137,7 @@ export default function ModelHero({ header, bin, poster, label, caption, name, l
           {state === 'ready' && <span className="sr">3D model loaded: {label}</span>}
         </p>
 
+        {panel}
         {caption && <figcaption className="caption mono">{caption}</figcaption>}
       </div>
     </figure>

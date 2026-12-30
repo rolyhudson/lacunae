@@ -6,12 +6,17 @@
 // Copy here is the base for the 5.4 edit pass (client names, tone, IP). Lansdowne Road's is the draft
 // Roly accepted on 2026-12-23. Never paste legacy prose in: it can name clients (see content/legacy-copy.json).
 import type { LinesHeader } from '../viewer/lines'
+import type { StepsHeader } from '../viewer/steps'
+import sg50Header from '../../public/models/sg50/steps.json'
+import sg50Bin from '../../public/models/sg50/steps.bin?url'
+import sg50Poster from '../../public/models/sg50/steps.poster.webp?url'
 import lansdowneHeader from '../../public/models/lansdowne-road/panels.json'
 import lansdowneBin from '../../public/models/lansdowne-road/panels.bin?url'
 import lansdownePoster from '../../public/models/lansdowne-road/panels.poster.webp?url'
 
 export interface PageModel {
-  header: LinesHeader
+  /** a line model, or the step model (SG50, 4.4): then the page shows the step panel instead of a caption */
+  header: LinesHeader | StepsHeader
   /** base-aware asset URLs (imported with ?url) */
   bin: string
   poster: string
@@ -76,6 +81,17 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     ],
   },
   // Approved consequence headings (round 2d, 2026-12-22). Their interactive heroes arrive with 4.4 and 4.5a.
-  sg50: { heading: 'Ten steps to a pavilion that can be built' },
+  sg50: {
+    heading: 'Ten steps to a pavilion that can be built',
+    // The sketch's lede (approved 2026-12-22), for the 5.4 pass like the rest of this copy.
+    lede: 'Rationalising the geometry of Singapore\u2019s 50th anniversary pavilion. Each step is a dated export from the working model, 4 May to 18 June 2015.',
+    model: {
+      header: sg50Header as unknown as StepsHeader,
+      bin: sg50Bin,
+      poster: sg50Poster,
+      label: 'Line drawing of the pavilion\u2019s first proposal: a doubly curved grid shell that arches over one side and tapers to a point at the other.',
+      caption: 'Ten dated exports from the working model',
+    },
+  },
   'seating-bowl-generator': { heading: 'Ask for a better view, and the stand climbs' },
 }

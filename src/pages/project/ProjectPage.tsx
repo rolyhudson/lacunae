@@ -7,6 +7,7 @@
 // zoom card's square still lands somewhere. Seating Bowl (Stretch), SG50 (step-through) and the climate
 // link-outs get their own heroes in 4.4, 4.5a and Phase 6.
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import StepPanel from '../../viewer/StepPanel'
 import { Link, useParams } from 'react-router'
 import { BANDS, bandOf } from '../../content/bands'
 import { atScale, FILTER_GROUPS } from '../../content/entries'
@@ -61,6 +62,7 @@ export default function ProjectPage() {
   const p = projectBySlug(slug)
   const narrow = useNarrow()
   const mastH = useStageHeight()
+  const [step, setStep] = useState(0)
   if (!p) return <NotFound />
 
   const copy = PAGE_COPY[p.slug] ?? {}
@@ -100,11 +102,13 @@ export default function ProjectPage() {
             layout="stage"
             overlay={narrow ? undefined : <div className="head-text">{head}</div>}
             header={copy.model.header}
+            step={step}
+            panel={copy.model.header.format === 'lacunae-steps/1' ? <StepPanel steps={copy.model.header.steps} step={step} onStep={setStep} /> : undefined}
             bin={copy.model.bin}
             poster={copy.model.poster}
             name={`sq-${p.slug}`}
             label={copy.model.label}
-            caption={<Nums>{`${copy.model.caption}: ${copy.model.header.segments} lines, about ${Math.round(w)} \u00d7 ${Math.round(d)} m in plan. Converted from the original model data.`}</Nums>}
+            caption={copy.model.header.format === 'lacunae-steps/1' ? undefined : <Nums>{`${copy.model.caption}: ${copy.model.header.segments} lines, about ${Math.round(w)} \u00d7 ${Math.round(d)} m in plan. Converted from the original model data.`}</Nums>}
           />
         </div>
       ) : null}
