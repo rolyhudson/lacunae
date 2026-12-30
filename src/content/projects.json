@@ -1947,6 +1947,7 @@
       "slug": "clima-colombia",
       "title": "Clima-Colombia",
       "variant": "link-out",
+      "consequence": "Pick a place in Colombia and see its climate, then take the data behind it.",
       "hero": "image",
       "years": [
         2018,
