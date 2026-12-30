@@ -1,14 +1,25 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { createBrowserRouter, RouterProvider, type HydrationState } from 'react-router'
 import './index.css'
-import App from './App.tsx'
+import { routes } from './routes'
 
-createRoot(document.getElementById('root')!).render(
+declare global {
+  interface Window {
+    /** written into <head> by scripts/prerender.mjs */
+    __HYDRATION__?: HydrationState
+  }
+}
+
+// BASE_URL comes from vite `base` (VITE_BASE), so routing follows the Pages path.
+const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL, hydrationData: window.__HYDRATION__ })
+const app = (
   <StrictMode>
-    {/* BASE_URL comes from vite `base` (VITE_BASE), so routing follows the Pages path. */}
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
+    <RouterProvider router={router} />
+  </StrictMode>
 )
+
+const root = document.getElementById('root')!
+// Prerendered pages arrive with markup in #root: hydrate it. The dev server serves an empty root: render.
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

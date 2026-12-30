@@ -28,8 +28,7 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /lacunae/
-      # SPA fallback: GitHub Pages serves 404.html for unknown paths, so deep links reach the router.
-      - run: cp dist/index.html dist/404.html
+      # `npm run build` prerenders every route, plus a real 404.html, sitemap.xml and robots.txt (3.1).
       # Budget guard (CLAUDE.md): no file over 25 MB in the published site.
       - name: Check asset budget
         run: |
