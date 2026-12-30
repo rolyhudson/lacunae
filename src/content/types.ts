@@ -83,9 +83,25 @@ export type OtherWork = {
   sources: SourceRef[]
 }
 
+/** One step in a lineage: a page of the site (slug, title, years from the page) or something off the site (label, years, links). */
+export type LineageStep = {
+  slug?: string
+  title?: string
+  label?: string
+  /** from the page, or a phrase such as "After 2019" for an off-site step */
+  years?: [number, number] | string
+  /** what this step added, one sentence. Hand-written, checked by Roly */
+  role: string
+  links?: { label: string; href: string }[]
+}
+
+/** A line of work that runs through several pages, in date order (e.g. stadium seating design). */
+export type Lineage = { id: string; title: string; steps: LineageStep[] }
+
 export type Content = {
   generated: 'npm run content: do not edit'
   projects: Project[]
+  lineages: Lineage[]
   other: OtherWork[]
 }
 

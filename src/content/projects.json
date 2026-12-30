@@ -343,6 +343,7 @@
       "slug": "seatview",
       "title": "SeatView",
       "variant": "object",
+      "consequence": "Measure the pitch each seat can see, less the heads in front, and view quality becomes a number.",
       "hero": "image",
       "years": [
         2014,
@@ -443,6 +444,7 @@
       "slug": "toro",
       "title": "TORO",
       "variant": "object",
+      "consequence": "Set the sight-line value, and the whole bowl regenerates in Grasshopper with every spectator's view scored.",
       "hero": "image",
       "years": [
         2017,
@@ -509,6 +511,7 @@
       "slug": "stadium-tools",
       "title": "Stadium tools",
       "variant": "object",
+      "consequence": "Write down how expert stadium designers work once, and every stand comes with its view quality, capacity and evacuation time.",
       "hero": "image",
       "years": [
         2007,
@@ -2104,6 +2107,73 @@
         "videos": []
       },
       "downloads": []
+    }
+  ],
+  "lineages": [
+    {
+      "id": "stadium-seating",
+      "title": "Stadium seating design",
+      "steps": [
+        {
+          "slug": "stadium-tools",
+          "title": "Stadium tools",
+          "years": [
+            2007,
+            2011
+          ],
+          "role": "Populous's design rules, sight-line method included, encoded in Generative Components."
+        },
+        {
+          "slug": "seating-bowl-generator",
+          "title": "Seating Bowl Generator",
+          "years": [
+            2012,
+            2012
+          ],
+          "role": "The online three.js modeller, using Populous's design rules."
+        },
+        {
+          "slug": "seatview",
+          "title": "SeatView",
+          "years": [
+            2014,
+            2014
+          ],
+          "role": "View quality measured as projected playing area and occlusion."
+        },
+        {
+          "slug": "toro",
+          "title": "TORO",
+          "years": [
+            2017,
+            2017
+          ],
+          "role": "All of it packaged as a Grasshopper plugin."
+        },
+        {
+          "label": "BHoM",
+          "years": "After 2019",
+          "role": "Continued in BHoM, and in a private version at Buro Happold.",
+          "links": [
+            {
+              "label": "Theatron object model",
+              "href": "https://github.com/BHoM/BHoM/tree/develop/Architecture_oM/Theatron"
+            },
+            {
+              "label": "Theatron geometry methods",
+              "href": "https://github.com/BHoM/BHoM_Engine/tree/develop/Architecture_Engine"
+            },
+            {
+              "label": "View-quality analysis methods",
+              "href": "https://github.com/BHoM/BHoM_Engine/tree/develop/Humans_Engine/Query"
+            },
+            {
+              "label": "View-quality documentation",
+              "href": "https://bhom.xyz/documentation/BHoM_Engine/Humans_Engine/ViewQuality/"
+            }
+          ]
+        }
+      ]
     }
   ],
   "other": [

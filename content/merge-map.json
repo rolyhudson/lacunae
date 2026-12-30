@@ -7,11 +7,11 @@
       "zoom": [{ "title": "Forest Green Rovers Stadium", "m": 450, "basis": "estimate", "place": "Stroud" }] },
     { "slug": "seating-bowl-generator", "title": "Seating Bowl Generator", "sources": ["Seating Bowl Generator"], "variant": "consequence", "hero": "image", "consequence": "Change the bowl and the view from about 15000 seats is scored again.",
       "zoom": [{ "title": "Seating Bowl Generator", "m": 229, "basis": "model", "place": "Online + plugins" }] },
-    { "slug": "seatview", "title": "SeatView", "sources": ["SeatView"], "variant": "object", "hero": "image",
+    { "slug": "seatview", "title": "SeatView", "sources": ["SeatView"], "consequence": "Measure the pitch each seat can see, less the heads in front, and view quality becomes a number.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "SeatView", "m": 450, "basis": "estimate", "place": "Rhino plugin" }] },
-    { "slug": "toro", "title": "TORO", "sources": ["TORO"], "addTags": [["does", "Software tools"], ["does", "Information modelling"], ["does", "View analysis"], ["builtWith", "Rhino + Grasshopper"]], "variant": "object", "hero": "image",
+    { "slug": "toro", "title": "TORO", "sources": ["TORO"], "addTags": [["does", "Software tools"], ["does", "Information modelling"], ["does", "View analysis"], ["builtWith", "Rhino + Grasshopper"]], "consequence": "Set the sight-line value, and the whole bowl regenerates in Grasshopper with every spectator's view scored.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "TORO", "m": 500, "basis": "estimate", "place": "Plugin" }] },
-    { "slug": "stadium-tools", "title": "Stadium tools", "sources": ["Stadium Seating Design Tool", "Stadium Competition", "Hockey Rink Tool"], "variant": "object", "hero": "image",
+    { "slug": "stadium-tools", "title": "Stadium tools", "sources": ["Stadium Seating Design Tool", "Stadium Competition", "Hockey Rink Tool"], "consequence": "Write down how expert stadium designers work once, and every stand comes with its view quality, capacity and evacuation time.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "Stadium seating design tool", "m": 650, "basis": "estimate", "place": "London", "sources": ["Stadium Seating Design Tool"] }] },
     { "slug": "racetrack-design-tool", "title": "Racetrack design tool", "sources": ["Racetrack design tool"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "Racetrack design tool", "m": 3000, "basis": "estimate", "place": "Silverstone" }] },
@@ -54,6 +54,22 @@
       "zoom": [{ "title": "Climate classification", "m": 1800000, "basis": "estimate", "place": "Colombia" }] },
     { "slug": "colombia-climate-data", "title": "Colombia climate data processing", "sources": ["Colombia Climate Data Processing"], "consequence": "Combine IDEAM's patchy 15 years with NOAA's global records, and one weather station becomes weather files for Colombia.", "variant": "link-out", "hero": "image",
       "zoom": [{ "title": "Colombia climate data processing", "m": 1800000, "basis": "estimate", "place": "Colombia" }] }
+  ],
+  "lineages": [
+    { "id": "stadium-seating", "title": "Stadium seating design",
+      "steps": [
+        { "slug": "stadium-tools", "role": "Populous's design rules, sight-line method included, encoded in Generative Components." },
+        { "slug": "seating-bowl-generator", "role": "The online three.js modeller, using Populous's design rules." },
+        { "slug": "seatview", "role": "View quality measured as projected playing area and occlusion." },
+        { "slug": "toro", "role": "All of it packaged as a Grasshopper plugin." },
+        { "label": "BHoM", "years": "After 2019", "role": "Continued in BHoM, and in a private version at Buro Happold.",
+          "links": [
+            { "label": "Theatron object model", "href": "https://github.com/BHoM/BHoM/tree/develop/Architecture_oM/Theatron" },
+            { "label": "Theatron geometry methods", "href": "https://github.com/BHoM/BHoM_Engine/tree/develop/Architecture_Engine" },
+            { "label": "View-quality analysis methods", "href": "https://github.com/BHoM/BHoM_Engine/tree/develop/Humans_Engine/Query" },
+            { "label": "View-quality documentation", "href": "https://bhom.xyz/documentation/BHoM_Engine/Humans_Engine/ViewQuality/" }
+          ] }
+      ] }
   ],
   "other": [
     { "id": "popeso", "title": "Popeso", "sources": ["Popeso"] },

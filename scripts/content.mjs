@@ -187,12 +187,32 @@ for (const [folder, { data }] of parsed) {
   }
 }
 
+// Lineages: a line of work that runs through several pages (and may end in something off the site). Steps with a
+// slug take their title and years from the page; they must be in date order and each page is in one lineage only.
+const lineages = (mergeMap.lineages ?? []).map((l) => {
+  let last = 0
+  const steps = l.steps.map((st) => {
+    if (!st.slug) return { label: st.label, years: st.years, role: st.role, links: st.links ?? [] }
+    const pg = projects.find((x) => x.slug === st.slug)
+    if (!pg) { fail(`lineage ${l.id}: no page "${st.slug}"`); return st }
+    if (pg.years[0] < last) fail(`lineage ${l.id}: "${st.slug}" starts ${pg.years[0]}, before the step above it`)
+    last = pg.years[0]
+    return { slug: pg.slug, title: pg.title, years: pg.years, role: st.role }
+  })
+  return { id: l.id, title: l.title, steps }
+})
+const inLineage = new Map()
+for (const l of lineages) for (const st of l.steps) if (st.slug) {
+  if (inLineage.has(st.slug)) fail(`"${st.slug}" is in lineages "${inLineage.get(st.slug)}" and "${l.id}"`)
+  inLineage.set(st.slug, l.id)
+}
+
 if (errors.length) {
   console.error(`content: ${errors.length} problem(s), nothing written:\n` + errors.map((e) => `  - ${e}`).join('\n'))
   process.exit(1)
 }
 
-const out = { generated: 'npm run content: do not edit', projects, other }
+const out = { generated: 'npm run content: do not edit', projects, lineages, other }
 mkdirSync(join(root, 'src', 'content'), { recursive: true })
 writeFileSync(join(root, 'src', 'content', 'projects.json'), JSON.stringify(out, null, 2) + '\n')
 writeFileSync(join(root, 'content', 'legacy-copy.json'), JSON.stringify(legacyCopy, null, 2) + '\n')
