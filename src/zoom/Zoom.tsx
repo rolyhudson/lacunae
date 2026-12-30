@@ -4,6 +4,7 @@
 // Everything here that touches the window runs in an effect, so the prerendered HTML is the readout, the
 // jumps, the time strip and the text list, and the canvas arrives after hydration.
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useNavigationType } from 'react-router'
 import { BANDS, type BandId } from '../content/bands'
 import { usePalette } from '../design/tokens'
 import Card from './Card'
@@ -14,7 +15,13 @@ import './zoom.css'
 const dataUrl = (p: string) => `${import.meta.env.BASE_URL}data/zoom/${p}`
 const f32 = (p: string) => fetch(dataUrl(p)).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((b) => new Float32Array(b))
 
+// The frame the visitor left in a client-side navigation, so Back returns to it. Module state, not storage:
+// a reload or a fresh visit starts empty and lands on Building (the sketch's reload rule).
+let leftAt: number | null = null
+
 export default function Zoom() {
+  const arrivedBy = useRef(useNavigationType()) // read once, on arrival: later navigations must not re-run the scroll setup
+  const frameNow = useRef(LANDING)
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geo>({ bowl: null, sg50: null })
@@ -48,16 +55,21 @@ export default function Zoom() {
     const max = () => document.documentElement.scrollHeight - window.innerHeight
     const onScroll = () => {
       const p = max() > 0 ? Math.min(1, Math.max(0, window.scrollY / max())) : 0
-      setFrameM(10 ** progressToLog(p))
+      frameNow.current = 10 ** progressToLog(p)
+      setFrameM(frameNow.current)
     }
-    // Land on the Building preset (densest scale, real geometry) unless #w= asks for another frame.
-    const start = w || LANDING
+    // Land on the Building preset (densest scale, real geometry) unless #w= asks for another frame, or Back
+    // returns from a project page (then the frame the visitor left).
+    const back = arrivedBy.current === 'POP' ? leftAt : null
+    leftAt = null
+    const start = w || back || LANDING
     window.scrollTo({ top: logToProgress(Math.log10(start)) * max(), behavior: 'instant' })
     setLanded(start)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
+      leftAt = frameNow.current
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
