@@ -20,7 +20,7 @@ All paths sit under the base `/lacunae/`. Each route below is prerendered (metho
 | `/projects/:slug` | Project page | Stretch (consequence) or Plausible (object) | The variant follows the data, not the URL: *consequence* where the archive has data to show, *object* otherwise, *link-out* for the climate summaries. Deep-link state in the query (`?step=4`, `?section=40`) |
 | `/other-work` | Other work: a sentence and an image each; clicking opens the image | Phase 6.4 | No per-entry pages |
 | `/publications` | Papers, newest first; PDF where permission is clear, otherwise a link to the publisher | Phase 2.6 | Permission status per paper |
-| `/about` | What Lacunae was, 2006–2019, and how to get in touch | — | Waits on the byline question |
+| `/about` | What Lacunae was, 2006–2019, and how to get in touch; one "Since 2019" line pointing to LinkedIn | — | Byline is "Lacunae" only (decided 2026-12-30) |
 | anything else | 404, linking to `/projects` and `/` | — | Deep links on Pages go through the `404.html` fallback (3.1) |
 
 **No** `/climate` **section** (decided 2026-12-23; changes `PLAN.md` 1.4). The three climate summaries are ordinary `/projects/:slug` pages in the Territory band, using the link-out variant. A separate section would be the rival navigation that D4 ruled out. The filter `?scale=territory` already gives the same list.
@@ -31,7 +31,7 @@ All paths sit under the base `/lacunae/`. Each route below is prerendered (metho
 
 - **Header, every page:** wordmark "Lacunae" → `/`; then Projects, Publications, Other work, About. A skip link comes first.
 - **Between the zoom and the pages:** the zoom card's "Open" goes to `/projects/:slug`. Each project page and index row gets a "See it at scale" link to `/#w=<size>`, so the zoom works both ways.
-- **Footer:** links to the climate repos, plus LinkedIn once the byline question is settled.
+- **Footer:** links to the climate repos, plus LinkedIn.
 
 ## Filters on the index
 
