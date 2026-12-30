@@ -14,6 +14,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { parseProjectTxt } from './lib/parse-project-txt.mjs'
+import { linkFate } from './lib/link-policy.mjs'
 
 const root = join(import.meta.dirname, '..')
 const SRC = process.env.LACUNAE_SRC
@@ -26,6 +27,9 @@ const exists = (p) => stat(p).then(() => true, () => false)
 
 const mergeMap = await json('content/merge-map.json')
 const tagMap = await json('content/tag-map.json')
+// 2.5b link dispositions: both files are gitignored (they can name clients); absent = links pass through unresolved
+const linkFixes = (await exists(join(root, 'content/link-fixes.json'))) ? await json('content/link-fixes.json') : {}
+const linkAudit = new Map(((await exists(join(root, 'content/.link-audit.json'))) ? await json('content/.link-audit.json') : []).map((a) => [`${a.folder}#${a.i}`, a]))
 
 const errors = []
 const fail = (msg) => errors.push(msg)
@@ -69,7 +73,7 @@ const tagsFor = (folders, add = []) => {
   return [...seen.values()].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || a.name.localeCompare(b.name))
 }
 
-// ---- dead hosts: never in the public JSON as live links (CLAUDE.md hard rules); 2.5 rewrites or drops them
+// ---- dead hosts: never in the public JSON as live links (CLAUDE.md hard rules); link-policy.mjs rewrites, holds or drops them
 const DEAD_HOSTS = /(^|[./])(rolson\.org|lacunae\.io|clima-colombia\.org)(\/|$|:)/i
 const droppedDead = []
 const liveOnly = (entries, where) => entries.filter((m) => {
@@ -172,7 +176,11 @@ for (const [folder, { data }] of parsed) {
     shortDescription: data.shortDescription,
     description: data.description,
     iframeDescription: data.iframeDescription,
-    links: data.links.map((l) => ({ ...l, deadHost: DEAD_HOSTS.test(l.url) })),
+    // original order and URLs are kept (the audit indexes by position); `fate` and `href` say what the site does
+    links: data.links.map((l, i) => {
+      const link = { ...l, deadHost: DEAD_HOSTS.test(l.url) }
+      return { ...link, ...linkFate(link, linkAudit.get(`${folder}#${i}`), linkFixes) }
+    }),
   }
 }
 
@@ -186,10 +194,11 @@ mkdirSync(join(root, 'src', 'content'), { recursive: true })
 writeFileSync(join(root, 'src', 'content', 'projects.json'), JSON.stringify(out, null, 2) + '\n')
 writeFileSync(join(root, 'content', 'legacy-copy.json'), JSON.stringify(legacyCopy, null, 2) + '\n')
 
-const deadLinks = Object.entries(legacyCopy).flatMap(([f, c]) => c.links.filter((l) => l.deadHost).map((l) => `${f}: ${l.url}`))
+const fates = {}
+for (const c of Object.values(legacyCopy)) for (const l of c.links) fates[l.fate] = (fates[l.fate] ?? 0) + 1
 console.log(`content: ${projects.length} pages, ${other.length} other-work items, ${mergeMap.dropped.length} dropped -> src/content/projects.json`)
 console.log(`  tags: ${new Set(projects.flatMap((p) => p.tags.map((t) => t.slug))).size} distinct on pages; ${unusedKeys.length} tag-map keys unused by the archive`)
 console.log(`  downloads: ${projects.reduce((n, p) => n + p.downloads.length, 0)} (all permission "unknown")`)
 if (missingDownloads.length) console.log(`  downloads listed but not in the archive (${missingDownloads.length}):\n    ${missingDownloads.join('\n    ')}`)
 if (droppedDead.length) console.log(`  dead-host media/main images left out of projects.json (${droppedDead.length}):\n    ${droppedDead.join('\n    ')}`)
-if (deadLinks.length) console.log(`  dead-host links held for 2.5 (${deadLinks.length}):\n    ${deadLinks.join('\n    ')}`)
+console.log(`  links (2.5b): ${Object.entries(fates).map(([k, v]) => `${v} ${k}`).join(', ')}${linkAudit.size ? '' : ' (no audit file: unresolved)'}`)

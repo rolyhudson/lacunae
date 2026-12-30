@@ -56,3 +56,6 @@ content/.link-audit.json
 # 2.4 optimised page images and contact sheets: client imagery stays unpublished until the 5.4 review
 public/img/
 .contact/
+
+# 2.5b per-host link overrides (host names can identify clients)
+content/link-fixes.json
