@@ -102,7 +102,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 13 | Towers | Blackfriars Tower, Gazprom Tower, Moscow Tower | 2 | todo | PhD sections |
 | 14 | Miami Shade | Miami Shade | 3 | todo | |
 | 15 | Chicago Kiosk | ChicagoKiosk | 3 | todo | |
-| 16 | Lost City | Lost City | 3 | todo | |
+| 16 | Lost City | Lost City | 3 | todo | link the 2021 J. Archaeological Science paper (DOI 10.1016/j.jas.2021.105373, on Publications); summary can draw on its abstract |
 | 17 | SmartGeometry Troy | SmartGeometryTroy | 3 | todo | |
 | 18 | Free labs | Free lab 1, Free lab 2, Free lab 3 | 3 | todo | merged into one page; two zoom entries (1 and 2 machines, Component; 3 shade, Room, 5 m) |
 | 19 | OG optimisation | OGBazinet, OGVernacularMOO, OGHalifaxHomeOffice | 3 | todo | explorer port 4.5c |
@@ -260,6 +260,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-30 | Claude + Roly | Publication links closed: IASS personal-site wording accepted, Bath thesis and ResearchGate (Clima) links checked in a browser. F1 and F2 stay as follow-ups, not scheduled |
 | 2026-12-30 | Claude | 3.3 done: project index with scale views and live filters; Lighthouse 96/100. Next 3.4 project page template (+ lightbox) |
 | 2026-12-30 | Claude + Roly | 3.7 points confirmed (Roly): (1) no consequence line where none is written, (4) labels dropped when they overrun at any width, (5) drawing box as the wireframe: all kept. (3) **changed**: Back from a project returns to the frame the visitor left (module state in `Zoom.tsx`, so reload, wordmark and fresh visits still land on Building). (2) **Hold the push until 3.4** so "Open" never reaches a placeholder page. (6) is a 3.4 requirement: the page hero carries `sq-<slug>`; checked in headless Chromium: Back, reload, wordmark |
+| 2026-12-30 | Claude + Roly | Consequence lines written for Lansdowne Road, Singapore Domes, Daegu Library, Lost City (from the paper abstract) and Colombia climate data; Mazuera and Hudson 2021 (J. Archaeological Science 129) added to Publications as a DOI link (citation checked in Crossref). Other cards stay without a line until approved |
 | 2026-12-30 | Claude + Roly | Tab icon removed (Roly): `index.html` carries an empty `data:,` icon; the Vite template's `favicon.svg` and the unused `icons.svg` deleted |
 | 2026-12-30 | Claude | 3.7 done: home zoom ported (`src/zoom/`), data moved into the merge map, geometry in `public/data/zoom/`; landing Lighthouse mobile 96/100/100/90. Next 3.3 project index |
 | 2026-12-30 | Claude | 3.2 done: shell, menu, footer, base CSS, landing statement and 404 in `src/`; 3.7 (home zoom) added. Next 3.3 project index |

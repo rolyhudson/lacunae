@@ -1,7 +1,7 @@
 {
   "$comment": "Which legacy folders make which page (2.3). Slugs are permanent once published (docs/design/ia.md). 'zoom' = the entries on the scale zoom/index: m is the largest dimension in metres (plan, or height for towers); place is the short label on the zoom card (carried over from the sketch); basis 'model' = measured from a converted model, 'estimate' = Roly's figure from memory (reviewed 2026-12-22). An entry's years come from its 'sources' (default: the page's). A page with several entries takes its smallest for the size walk. 'fileFixes' corrects a legacy download filename typo. 'addTags' are hand additions as [group, tag] where the archive's KEYWORDS are thin. 'variant': consequence | object | link-out; 'hero': model | image. Every folder with a project .txt must appear exactly once, in a page, in 'other', or in 'dropped'.",
   "projects": [
-    { "slug": "lansdowne-road", "title": "Lansdowne Road", "sources": ["Lansdowne Road Stadium", "Lansdowne Road Roof"], "fileFixes": { "05_Shepherd.pdf": "04_Shepherd.pdf" }, "variant": "object", "hero": "model",
+    { "slug": "lansdowne-road", "title": "Lansdowne Road", "sources": ["Lansdowne Road Stadium", "Lansdowne Road Roof"], "fileFixes": { "05_Shepherd.pdf": "04_Shepherd.pdf" }, "consequence": "Change the envelope geometry once, and all 160 cladding bays follow.", "variant": "object", "hero": "model",
       "zoom": [{ "title": "Lansdowne Road Stadium", "m": 211, "basis": "model", "place": "Dublin" }] },
     { "slug": "forest-green-rovers", "title": "Forest Green Rovers Stadium", "sources": ["Forest Green Rovers Stadium"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "Forest Green Rovers Stadium", "m": 450, "basis": "estimate", "place": "Stroud" }] },
@@ -17,11 +17,11 @@
       "zoom": [{ "title": "Racetrack design tool", "m": 3000, "basis": "estimate", "place": "Silverstone" }] },
     { "slug": "sg50", "title": "SG50", "sources": ["SG50"], "variant": "consequence", "hero": "image", "consequence": "Ten dated steps, 4 May to 18 June 2015: the structure refined until it could be built.",
       "zoom": [{ "title": "SG50", "m": 61, "basis": "model", "place": "Singapore" }] },
-    { "slug": "singapore-domes", "title": "Singapore Domes", "sources": ["Singapore Domes"], "variant": "object", "hero": "image",
+    { "slug": "singapore-domes", "title": "Singapore Domes", "sources": ["Singapore Domes"], "consequence": "One geometry, from the architect's model to the contractor.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "Singapore Domes", "m": 2000, "basis": "estimate", "place": "Singapore" }] },
     { "slug": "hotel-columns", "title": "Hotel Columns", "sources": ["Hotel Columns"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "Hotel Columns", "m": 12, "basis": "estimate", "place": "Singapore" }] },
-    { "slug": "daegu-library", "title": "Daegu Library", "sources": ["DaeguLibrary"], "variant": "object", "hero": "image",
+    { "slug": "daegu-library", "title": "Daegu Library", "sources": ["DaeguLibrary"], "consequence": "Scan a ceramic sculpture, rationalise it as subdivision geometry, and the cladding, structure and services layout follow.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "Daegu Library", "m": 190, "basis": "estimate", "place": "Daegu" }] },
     { "slug": "sheet-metal-facades", "title": "Folded sheet-metal facades", "sources": ["SQ_85", "Sheet metal tools"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "Folded sheet-metal facades (SQ_85)", "m": 2.2, "basis": "estimate", "place": "Bogotá", "sources": ["SQ_85"] }] },
@@ -31,7 +31,7 @@
       "zoom": [{ "title": "Miami Shade", "m": 600, "basis": "estimate", "place": "Bogotá + Maine" }] },
     { "slug": "chicago-kiosk", "title": "Chicago Kiosk", "sources": ["ChicagoKiosk"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "Chicago Kiosk", "m": 4.5, "basis": "estimate", "place": "Chicago" }] },
-    { "slug": "lost-city", "title": "Lost City", "sources": ["Lost City"], "variant": "object", "hero": "image",
+    { "slug": "lost-city", "title": "Lost City", "sources": ["Lost City"], "consequence": "Measure what each village could see, and the hierarchy of settlements shows in the landscape.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "Lost City", "m": 2000, "basis": "estimate", "place": "Sierra Nevada, Colombia" }] },
     { "slug": "smartgeometry-troy", "title": "SmartGeometry Troy", "sources": ["SmartGeometryTroy"], "variant": "object", "hero": "image",
       "zoom": [{ "title": "SmartGeometry ceramics", "m": 0.3, "basis": "estimate", "place": "Troy, USA" }] },
@@ -52,7 +52,7 @@
       "zoom": [{ "title": "Clima-Colombia", "m": 1800000, "basis": "estimate", "place": "Colombia" }] },
     { "slug": "climate-classification", "title": "Climate classification", "sources": ["Climate Classification App"], "variant": "link-out", "hero": "image",
       "zoom": [{ "title": "Climate classification", "m": 1800000, "basis": "estimate", "place": "Colombia" }] },
-    { "slug": "colombia-climate-data", "title": "Colombia climate data processing", "sources": ["Colombia Climate Data Processing"], "variant": "link-out", "hero": "image",
+    { "slug": "colombia-climate-data", "title": "Colombia climate data processing", "sources": ["Colombia Climate Data Processing"], "consequence": "Combine IDEAM's patchy 15 years with NOAA's global records, and one weather station becomes weather files for Colombia.", "variant": "link-out", "hero": "image",
       "zoom": [{ "title": "Colombia climate data processing", "m": 1800000, "basis": "estimate", "place": "Colombia" }] }
   ],
   "other": [

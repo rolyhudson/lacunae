@@ -5,6 +5,7 @@
       "slug": "lansdowne-road",
       "title": "Lansdowne Road",
       "variant": "object",
+      "consequence": "Change the envelope geometry once, and all 160 cladding bays follow.",
       "hero": "model",
       "years": [
         2006,
@@ -776,6 +777,7 @@
       "slug": "singapore-domes",
       "title": "Singapore Domes",
       "variant": "object",
+      "consequence": "One geometry, from the architect's model to the contractor.",
       "hero": "image",
       "years": [
         2008,
@@ -938,6 +940,7 @@
       "slug": "daegu-library",
       "title": "Daegu Library",
       "variant": "object",
+      "consequence": "Scan a ceramic sculpture, rationalise it as subdivision geometry, and the cladding, structure and services layout follow.",
       "hero": "image",
       "years": [
         2014,
@@ -1435,6 +1438,7 @@
       "slug": "lost-city",
       "title": "Lost City",
       "variant": "object",
+      "consequence": "Measure what each village could see, and the hierarchy of settlements shows in the landscape.",
       "hero": "image",
       "years": [
         2018,
@@ -2050,6 +2054,7 @@
       "slug": "colombia-climate-data",
       "title": "Colombia climate data processing",
       "variant": "link-out",
+      "consequence": "Combine IDEAM's patchy 15 years with NOAA's global records, and one weather station becomes weather files for Colombia.",
       "hero": "image",
       "years": [
         2018,
