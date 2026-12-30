@@ -200,7 +200,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
 - [x] Named byline: stays "Lacunae" only (Roly 2026-12-30, confirms the 2026-12-21 decision)
 - [x] Scope beyond 2019: keep the 2006–2019 archive; one "Since 2019" line on About pointing to LinkedIn (Roly 2026-12-30)
-- [x] IASS 2016 gridshell paper (Poirriez): link-only, links to the IASS proceedings on Ingenta (Roly 2026-12-30; the publisher's own host, preferred over Thomas Wortmann's ResearchGate copy). Ingenta blocks scripts, so click it once in a browser
+- [x] IASS 2016 gridshell paper (Poirriez): link-only, links to the IASS proceedings on Ingenta (Roly 2026-12-30; the publisher's own host, preferred over Thomas Wortmann's ResearchGate copy). checked in a browser by Roly 2026-12-30: correct
 - [-] Second reviewer: dropped 2026-12-22
 - [x] Bands vs reviewed sizes: resolved 2026-12-22 (new thresholds; see decisions log)
 
@@ -251,6 +251,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | 1.6 questions 1–5 decided (heading, size 211 m measured, 2006–2008, copy to 5.4, prerender in 3.1); size updated in `sizes.ts` |
 | 2026-12-23 | Claude + Roly | Lansdowne Road confirmed as the model for all project pages (template shared, hero by variant; image-led pages on the stage) |
 | 2026-12-29 | Claude + Roly | Gate 1.7 approved after local review of the sketches; Phase 1 closed |
+| 2026-12-30 | Claude + Roly | IASS 2016 Ingenta link checked by Roly: correct. 2.6 closed; Phase 3 starts at 3.1 |
 | 2026-12-30 | Claude | Byline, domain, post-2019 scope and client rules logged; IASS 2016 paper flipped to link-only (10 PDFs, 11.3 MB; link awaited) |
 | 2026-12-30 | Claude | Clima paper year set to 2016 (Roly); eCAADe/ACADIA question closed (CumInCAD links) |
 | 2026-12-30 | Claude | Clima-Colombia paper citation completed (Springer, Humanizing Digital Reality, pp. 349-360) |
