@@ -1,27 +1,21 @@
 // The route table, shared by the browser entry (main.tsx) and the prerenderer (entry-server.tsx).
 // A data router (createBrowserRouter / createStaticRouter), because view transitions never run on a
-// plain <BrowserRouter>. Phase 3.2 gives these placeholder pages their layout, nav and content.
+// plain <BrowserRouter>. The shell is the layout route (3.2); the pages inside it are filled in 3.3 to 3.5.
 //
 // Rule for anything routed from here: it must render on the server. Three.js and anything that needs
 // `window` loads lazily on the client (see src/viewer), never at module scope.
-import { Outlet, type RouteObject } from 'react-router'
-import { About, Home, NotFound, OtherWork, ProjectIndex, ProjectPage, Publications } from './pages/placeholders'
+import type { RouteObject } from 'react-router'
+import Home from './pages/Home'
+import { About, NotFound, OtherWork, ProjectIndex, ProjectPage, Publications } from './pages/placeholders'
+import Shell from './shell/Shell'
 import { projectBySlug } from './content'
-
-function Root() {
-  return (
-    <main>
-      <Outlet />
-    </main>
-  )
-}
 
 export const routes: RouteObject[] = [
   {
     path: '/',
-    element: <Root />,
+    element: <Shell />,
     children: [
-      { index: true, element: <Home /> },
+      { index: true, element: <Home />, handle: { landing: true } },
       { path: 'projects', element: <ProjectIndex /> },
       { path: 'projects/:slug', element: <ProjectPage /> },
       { path: 'publications', element: <Publications /> },

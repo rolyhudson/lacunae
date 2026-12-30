@@ -1,0 +1,52 @@
+/* The site shell (3.2): skip link, mast with the sketch-label menu, footer, landing frame, view transitions.
+   From the approved 1.5 wireframes (round 3: one nav system site-wide). Tokens only. */
+
+/* ---- Skip link ---- */
+.skip { position: absolute; left: var(--s-4); top: -10rem; z-index: 20; }
+.skip:focus { top: var(--s-4); background: var(--paper); padding: var(--s-2) var(--s-3); }
+
+/* ---- Mast: wordmark + the sketch-label menu, on every page ---- */
+.mast { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-5) var(--s-3); font: var(--t-s) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-caps); }
+.mast .wordmark { font-weight: 700; text-decoration: none; view-transition-name: wordmark; }
+.shell:not(.shell--landing) .mast { padding-bottom: var(--s-4); border-bottom: var(--hair) solid var(--rule); }
+
+.sketch-menu { position: relative; }
+.sketch-menu .tag { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--grey); background: none; border: 0; padding: var(--s-1) 0; cursor: pointer; }
+.sketch-menu .tag:hover, .sketch-menu[data-open='true'] .tag { color: var(--ink); }
+.sketch-menu ul { position: absolute; right: 0; top: 100%; z-index: 20; min-width: 100%; background: var(--paper); border: var(--hair) solid var(--rule); }
+.sketch-menu li + li { border-top: var(--hair) solid var(--rule); }
+.sketch-menu a { display: block; padding: var(--s-3) var(--s-4); text-decoration: none; }
+.sketch-menu a:hover { background: var(--wash); }
+.sketch-menu a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+/* With JavaScript the menu opens on demand (index.html adds .js). Without it the links just sit in the mast. */
+.js .sketch-menu:not([data-open='true']) ul { display: none; }
+html:not(.js) .sketch-menu .tag { pointer-events: none; }
+html:not(.js) .sketch-menu ul { position: static; display: flex; flex-wrap: wrap; border: 0; }
+html:not(.js) .sketch-menu li + li { border-top: 0; }
+html:not(.js) .mast { flex-wrap: wrap; }
+
+/* ---- Footer: inner pages only; no navigation (the menu has it) ---- */
+.ftr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-5); padding: var(--s-4) var(--s-5); margin-top: var(--s-8); border-top: var(--hair) solid var(--rule); font-size: var(--t-xs); }
+.ftr ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+
+/* ---- Landing frame: one screen, no footer (scrolling there drives the zoom) ---- */
+.shell--landing { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.shell--landing > main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.statement { padding: 0 var(--s-5) var(--s-4); border-bottom: var(--hair) solid var(--rule); }
+.statement h1 { max-width: 44ch; font-weight: 800; font-stretch: 88%; font-size: clamp(1.15rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.015em; }
+.statement p { margin-top: 0.4rem; max-width: 90ch; font: 0.75rem / 1.4 var(--mono); color: var(--grey); }
+.statement .index-link { color: var(--ink); }
+
+/* ---- Handoff: the square carries over (decided 2026-12-23). Reduced motion: a plain cut. ---- */
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---- Under 700 px (checked at 375 in the wireframes) ---- */
+@media (max-width: 700px) {
+  .mast { padding: var(--s-3) var(--s-3) var(--s-2); font-size: var(--t-xs); }
+  .statement { padding: 0 var(--s-3) var(--s-3); }
+  .statement .second { display: none; }
+  .ftr { padding: var(--s-4) var(--s-3); }
+}

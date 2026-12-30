@@ -1,0 +1,30 @@
+/* Shared page primitives (3.2), lifted from the approved 1.5 wireframes (sketches/wireframes/src/wf.css)
+   so every page uses one set. Tokens only: no colour or size literals beyond layout widths. */
+
+html { scroll-behavior: smooth; }
+body { font-size: var(--t-m); line-height: 1.45; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+:root { accent-color: var(--ink); }
+main { outline: none; }
+
+.mono { font-family: var(--mono); }
+.small { font-size: var(--t-xs); }
+.grey { color: var(--grey); }
+.eyebrow { font: var(--t-s) / 1.2 var(--mono); text-transform: uppercase; letter-spacing: var(--track-caps); margin: 0 0 var(--s-3); }
+.display { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.82; font-size: var(--t-3xl); }
+.consequence { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9; font-size: var(--t-2xl); max-width: 16ch; }
+.lede { font: var(--t-m) / 1.45 var(--mono); max-width: 52ch; margin-top: var(--s-4); }
+.link { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+.btn { display: inline-block; font: 700 var(--t-s) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-caps); padding: var(--s-3) var(--s-4); border: var(--hair) solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--wash); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-4); }
+
+/* Page column: wide (index, project) or narrow (text pages) */
+.page { padding: var(--s-6) var(--s-5) 0; max-width: 90rem; margin: 0 auto; }
+.page > * + * { margin-top: var(--s-6); }
+.page.narrow { max-width: 48rem; }
+@media (max-width: 700px) {
+  .page { padding: var(--s-5) var(--s-4) 0; }
+}
