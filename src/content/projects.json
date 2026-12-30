@@ -619,6 +619,7 @@
       "slug": "racetrack-design-tool",
       "title": "Racetrack design tool",
       "variant": "object",
+      "consequence": "Change the surface or the speed, and the car's stopping point moves, and so does the safe place to stand.",
       "hero": "image",
       "years": [
         2009,
@@ -859,6 +860,7 @@
       "slug": "hotel-columns",
       "title": "Hotel Columns",
       "variant": "object",
+      "consequence": "Pull the surface, and the Penrose pattern subdivides itself wherever a panel grows too big.",
       "hero": "image",
       "years": [
         2014,
@@ -943,7 +945,7 @@
       "slug": "daegu-library",
       "title": "Daegu Library",
       "variant": "object",
-      "consequence": "Scan a ceramic sculpture, rationalise it as subdivision geometry, and the cladding, structure and services layout follow.",
+      "consequence": "Scan a ceramic sculpture, rebuild with subdivision geometry, drive the architecture and building systems.",
       "hero": "image",
       "years": [
         2014,
@@ -1058,6 +1060,7 @@
       "slug": "sheet-metal-facades",
       "title": "Folded sheet-metal facades",
       "variant": "object",
+      "consequence": "Six panel types, a unique perforation on every one, and each goes to fabrication as a drawing.",
       "hero": "image",
       "years": [
         2017,
@@ -1164,6 +1167,7 @@
       "slug": "towers",
       "title": "Towers",
       "variant": "object",
+      "consequence": "Change the tower's geometry, and the glazing pattern and the count of panels that can match are recalculated.",
       "hero": "image",
       "years": [
         2007,
@@ -1303,6 +1307,7 @@
       "slug": "miami-shade",
       "title": "Miami Shade",
       "variant": "object",
+      "consequence": "Run the sun through the canopy, and the shade thins where the light is wanted.",
       "hero": "image",
       "years": [
         2016,
@@ -1496,6 +1501,7 @@
       "slug": "smartgeometry-troy",
       "title": "SmartGeometry Troy",
       "variant": "object",
+      "consequence": "Change a ceramic component's density and porosity, and it handles heat and humidity differently.",
       "hero": "image",
       "years": [
         2012,
@@ -1569,6 +1575,7 @@
       "slug": "free-labs",
       "title": "Free labs",
       "variant": "object",
+      "consequence": "Draw a curve, and a saw cuts it.",
       "hero": "image",
       "years": [
         2010,
@@ -1654,6 +1661,7 @@
       "slug": "daylight-acoustic-optimisation",
       "title": "Daylight and acoustic optimisation",
       "variant": "object",
+      "consequence": "Change the room's form and orientation, and its daylight is scored again for four times of day.",
       "hero": "image",
       "years": [
         2016,
@@ -1775,6 +1783,7 @@
       "slug": "bim-dashboard",
       "title": "Distributed BIM dashboard",
       "variant": "object",
+      "consequence": "Update one Revit model, and the whole master plan shows it.",
       "hero": "image",
       "years": [
         2018,
@@ -1888,6 +1897,7 @@
       "slug": "photo-sculptures",
       "title": "Photo sculptures",
       "variant": "object",
+      "consequence": "Feed in a photograph, and a sculpture comes out.",
       "hero": "image",
       "years": [
         2016,
@@ -2006,6 +2016,7 @@
       "slug": "climate-classification",
       "title": "Climate classification",
       "variant": "link-out",
+      "consequence": "Ask the climate data for patterns, and each one points to a design strategy.",
       "hero": "image",
       "years": [
         2018,
