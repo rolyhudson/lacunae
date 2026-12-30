@@ -12,7 +12,6 @@ import About from './pages/About'
 import Publications from './pages/Publications'
 import ProjectPage from './pages/project/ProjectPage'
 import Shell from './shell/Shell'
-import { projectBySlug } from './content'
 
 export const routes: RouteObject[] = [
   {
@@ -39,21 +38,3 @@ export const staticPaths = (slugs: string[]) => [
   '/about',
   ...slugs.map((s) => `/projects/${s}`),
 ]
-
-/** The <title> for a path below the base (3.6 replaces this with full per-route head tags). */
-export function titleFor(path: string): string {
-  const p = path.replace(/\/+$/, '') || '/'
-  const slug = /^\/projects\/([^/]+)$/.exec(p)?.[1]
-  const fixed: Record<string, string> = {
-    '/': 'Lacunae',
-    '/projects': 'Projects · Lacunae',
-    '/publications': 'Publications · Lacunae',
-    '/other-work': 'Other work · Lacunae',
-    '/about': 'About · Lacunae',
-  }
-  if (slug) {
-    const project = projectBySlug(slug)
-    return project ? `${project.title} · Lacunae` : 'Not found · Lacunae'
-  }
-  return fixed[p] ?? 'Not found · Lacunae'
-}

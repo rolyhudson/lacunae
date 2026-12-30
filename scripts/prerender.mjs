@@ -29,10 +29,26 @@ if (!template.includes(SLOT) || !TITLE.test(template)) {
   console.error(`prerender: dist/index.html lacks "${SLOT}" or a <title>; the shell changed`)
   process.exit(1)
 }
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-const page = ({ html, hydration, title }) =>
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+const loc = (path) => origin + base.replace(/\/$/, '') + (path === '/' ? '/' : path + '/')
+// 3.6: description, canonical, Open Graph, Twitter card and robots. No og:image yet: images stay
+// unpublished until the 5.4 review, so link previews are text only.
+const tags = ({ title, description, noindex }, path) =>
+  [
+    `<meta name="description" content="${esc(description)}" />`,
+    noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${loc(path)}" />`,
+    '<meta property="og:site_name" content="Lacunae" />',
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    noindex ? '' : `<meta property="og:url" content="${loc(path)}" />`,
+    '<meta name="twitter:card" content="summary" />',
+  ]
+    .filter(Boolean)
+    .join('\n    ')
+const page = ({ html, hydration, head }, path) =>
   template
-    .replace(TITLE, () => `<title>${esc(title)}</title>`)
+    .replace(TITLE, () => `<title>${esc(head.title)}</title>\n    ${tags(head, path)}`)
     .replace('</head>', () => `<script>window.__HYDRATION__=${JSON.stringify(hydration).replace(/</g, '\\u003c')}</script></head>`)
     .replace(SLOT, () => `<div id="root">${html}</div>`)
 const write = (file, text) => {
@@ -40,10 +56,9 @@ const write = (file, text) => {
   writeFileSync(file, text)
 }
 
-for (const path of paths) write(path === '/' ? join(dist, 'index.html') : join(dist, path, 'index.html'), page(await render(path, base)))
-write(join(dist, '404.html'), page(await render('/not-found', base)))
+for (const path of paths) write(path === '/' ? join(dist, 'index.html') : join(dist, path, 'index.html'), page(await render(path, base), path))
+write(join(dist, '404.html'), page(await render('/not-found', base), '/not-found'))
 
-const loc = (path) => origin + base.replace(/\/$/, '') + (path === '/' ? '/' : path + '/')
 write(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${loc(p)}</loc></url>`).join('\n')}\n</urlset>\n`)
 write(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${origin}${base.replace(/\/$/, '')}/sitemap.xml\n`)
 

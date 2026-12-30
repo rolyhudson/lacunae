@@ -2,6 +2,7 @@
 // screen with no footer, because scrolling there drives the zoom and would never reach one.
 import { useEffect, useRef } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router'
+import { headFor } from '../head'
 import Footer from './Footer'
 import SketchMenu from './SketchMenu'
 import './shell.css'
@@ -19,9 +20,20 @@ function useRouteFocus() {
   }, [pathname])
 }
 
+/** Keep the tab title and description in step with the route (the static head covers the first load). */
+function useRouteHead() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const { title, description } = headFor(pathname)
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+  }, [pathname])
+}
+
 export default function Shell() {
   const landing = useMatches().some((m) => (m.handle as { landing?: boolean } | undefined)?.landing)
   useRouteFocus()
+  useRouteHead()
   return (
     <>
     <div className={landing ? 'shell shell--landing' : 'shell'}>
