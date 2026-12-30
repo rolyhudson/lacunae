@@ -130,21 +130,24 @@
           "file": "05_Hudson.pdf",
           "source": "Lansdowne Road Stadium",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "link-only",
+          "openUrl": "https://doi.org/10.1260/1478-0771.9.2.187"
         },
         {
           "name": "IJAC paper 2",
           "file": "04_Shepherd.pdf",
           "source": "Lansdowne Road Stadium",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "link-only",
+          "openUrl": "https://doi.org/10.1260/1478-0771.9.2.167"
         },
         {
           "name": "Chapter from Phd Thesis",
           "file": "Lansdowne Road Stadium Chapter from RHudsonEThesis-5.pdf",
           "source": "Lansdowne Road Stadium",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },
@@ -425,7 +428,8 @@
           "file": "simulatinghumanexperience.pdf",
           "source": "SeatView",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },
@@ -595,7 +599,8 @@
           "file": "StadiumSeating Bowl Modeller Chapter from RHudsonEThesis-5.pdf",
           "source": "Stadium Seating Design Tool",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },
@@ -661,7 +666,8 @@
           "file": "ACADIA_2011_racetrack modellerPAPER.pdf",
           "source": "Racetrack design tool",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },
@@ -1024,7 +1030,8 @@
           "file": "ecaade2015_81.content.compressed.pdf",
           "source": "DaeguLibrary",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },
@@ -1250,21 +1257,24 @@
           "file": "Blackfriars Tower Section from RHudsonEThesis.pdf",
           "source": "Blackfriars Tower",
           "location": "publications",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         },
         {
           "name": "Section from Phd Thesis",
           "file": "Gazprom Tower Section from RHudsonEThesis.pdf",
           "source": "Gazprom Tower",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         },
         {
           "name": "Section from Phd Thesis",
           "file": "Moscow Tower Section from RHudsonEThesis.pdf",
           "source": "Moscow Tower",
           "location": "folder",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },
@@ -1524,7 +1534,8 @@
           "file": "acadia12_97.content.pdf",
           "source": "SmartGeometryTroy",
           "location": "publications",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },
@@ -1952,7 +1963,8 @@
           "file": "Modellingandrepresentingclimaticdatainthetropics.pdf",
           "source": "Clima-Colombia",
           "location": "publications",
-          "permission": "unknown"
+          "permission": "granted",
+          "openUrl": null
         }
       ]
     },

@@ -27,6 +27,7 @@ const exists = (p) => stat(p).then(() => true, () => false)
 
 const mergeMap = await json('content/merge-map.json')
 const tagMap = await json('content/tag-map.json')
+const pubMap = await json('content/publications-map.json') // 2.6: default permission for hosted PDFs
 // 2.5b link dispositions: both files are gitignored (they can name clients); absent = links pass through unresolved
 const linkFixes = (await exists(join(root, 'content/link-fixes.json'))) ? await json('content/link-fixes.json') : {}
 const linkAudit = new Map(((await exists(join(root, 'content/.link-audit.json'))) ? await json('content/.link-audit.json') : []).map((a) => [`${a.folder}#${a.i}`, a]))
@@ -135,7 +136,7 @@ for (const p of mergeMap.projects) {
       // A download sits in its folder's DOWNLOADS, or in the shared downloads/publications.
       const where = (await exists(join(SRC, f, 'DOWNLOADS', file))) ? 'folder' : (await exists(join(SRC, 'downloads', 'publications', file))) ? 'publications' : null
       if (!where) missingDownloads.push(`${f}: "${file}" (${d.name})`)
-      downloads.push({ name: d.name, file, source: f, location: where, permission: 'unknown' })
+      downloads.push({ name: d.name, file, source: f, location: where, permission: where ? (pubMap.permissions[file] ?? pubMap.defaultPermission) : 'unknown', openUrl: pubMap.openUrls?.[file] ?? null })
     }
   }
   projects.push({
@@ -198,7 +199,7 @@ const fates = {}
 for (const c of Object.values(legacyCopy)) for (const l of c.links) fates[l.fate] = (fates[l.fate] ?? 0) + 1
 console.log(`content: ${projects.length} pages, ${other.length} other-work items, ${mergeMap.dropped.length} dropped -> src/content/projects.json`)
 console.log(`  tags: ${new Set(projects.flatMap((p) => p.tags.map((t) => t.slug))).size} distinct on pages; ${unusedKeys.length} tag-map keys unused by the archive`)
-console.log(`  downloads: ${projects.reduce((n, p) => n + p.downloads.length, 0)} (all permission "unknown")`)
+console.log(`  downloads: ${projects.reduce((n, p) => n + p.downloads.length, 0)} (permission "${pubMap.defaultPermission}" where the file exists)`)
 if (missingDownloads.length) console.log(`  downloads listed but not in the archive (${missingDownloads.length}):\n    ${missingDownloads.join('\n    ')}`)
 if (droppedDead.length) console.log(`  dead-host media/main images left out of projects.json (${droppedDead.length}):\n    ${droppedDead.join('\n    ')}`)
 console.log(`  links (2.5b): ${Object.entries(fates).map(([k, v]) => `${v} ${k}`).join(', ')}${linkAudit.size ? '' : ' (no audit file: unresolved)'}`)

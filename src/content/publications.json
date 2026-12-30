@@ -1,0 +1,218 @@
+{
+  "generated": "npm run publications: do not edit",
+  "publications": [
+    {
+      "id": "strategies-for-parametric-design-in-architecture-2010",
+      "type": "PhD Thesis",
+      "year": 2010,
+      "title": "Strategies for parametric design in architecture",
+      "citation": "Hudson, R. 2010. Strategies for parametric design in architecture. Ph.D. thesis, University of Bath.",
+      "openUrl": "https://researchportal.bath.ac.uk/en/studentTheses/strategies-for-parametric-design-in-architecture-an-application-o/",
+      "pdf": null
+    },
+    {
+      "id": "aviva-stadium-a-parametric-success-2011",
+      "type": "Articles in Refereed Publications",
+      "year": 2011,
+      "title": "Aviva Stadium: A parametric success",
+      "citation": "Shepherd, P., Hudson, R., Hines, D. 2011. Aviva Stadium: A parametric success. International journal of architectural computing, 9(2), 167-185",
+      "openUrl": "https://doi.org/10.1260/1478-0771.9.2.167",
+      "pdf": null
+    },
+    {
+      "id": "aviva-stadium-a-case-study-in-2011",
+      "type": "Articles in Refereed Publications",
+      "year": 2011,
+      "title": "Aviva Stadium: A case study in integrated parametric design",
+      "citation": "Hudson, R., Shepherd, P., Hines, D. 2011. Aviva Stadium: A case study in integrated parametric design. International journal of architectural computing, 9(2), 187-203.",
+      "openUrl": "https://doi.org/10.1260/1478-0771.9.2.187",
+      "pdf": null
+    },
+    {
+      "id": "parametric-development-of-problem-descriptions-2009",
+      "type": "Articles in Refereed Publications",
+      "year": 2009,
+      "title": "Parametric development of problem descriptions",
+      "citation": "Hudson, R. 2009. Parametric development of problem descriptions. International journal of architectural computing, 7(2), 199-216.",
+      "openUrl": "http://papers.cumincad.org/data/works/att/ijac20097201.content.pdf",
+      "pdf": null
+    },
+    {
+      "id": "knowledge-acquisition-and-parametric-model-development-2008",
+      "type": "Articles in Refereed Publications",
+      "year": 2008,
+      "title": "Knowledge acquisition and parametric model development",
+      "citation": "Hudson, R. 2008. Knowledge acquisition and parametric model development. International journal of architectural computing, 6(4), 435-451.",
+      "openUrl": "http://papers.cumincad.org/data/works/att/ijac20086404.content.pdf",
+      "pdf": null
+    },
+    {
+      "id": "metrics-of-human-experience-occupant-driven-2012",
+      "type": "Book Chapters",
+      "year": 2012,
+      "title": "Metrics of human experience; occupant driven parametric design processes",
+      "citation": "Hudson, R., Westlake, M. 2012. Metrics of human experience; occupant driven parametric design processes. In: Peters, T. and Peters, B. (eds), Inside Smart Geometry.Chichester: Blackwell-Wiley.",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "distributed-intelligence-or-a-simple-coherent-2011",
+      "type": "Book Chapters",
+      "year": 2011,
+      "title": "Distributed intelligence or a simple coherent mental model",
+      "citation": "Williams, C., Hudson, R. 2011. Distributed intelligence or a simple coherent mental model. In: Kocaturk, T (ed), Distributed intelligence in design. Chichester: Blackwell-Wiley.",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "modelling-and-representing-climatic-data-in-2017",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2017,
+      "title": "Modelling and representing climatic data in the tropics: a web based pilot project for Colombia",
+      "citation": "Hudson, R., Velasco, R. 2017. Modelling and representing climatic data in the tropics: a web based pilot project for Colombia. In: Humanizing Digital Reality: Design Modelling Symposium Paris 2017, pp. 349-360. Springer.",
+      "openUrl": "https://www.researchgate.net/publication/334521377_Modelling_and_representing_climatic_data_in_the_tropics_A_web_based_pilot_project_for_Colombia",
+      "pdf": {
+        "file": "Modellingandrepresentingclimaticdatainthetropics.pdf",
+        "kb": 575,
+        "permission": "granted"
+      }
+    },
+    {
+      "id": "from-complex-shape-to-simple-construction-2016",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2016,
+      "title": "From complex shape to simple construction: fast track design of \"the future of us\" gridshell in Singapore",
+      "citation": "Poirrez, C. Bouzida, Y. Hudson, R. Wortmann, T. 2016. From complex shape to simple construction: fast track design of \"the future of us\" gridshell in Singapore. In: Proceedings of the IASS Annual Symposium. 26-30 September, Tokyo, Japan.",
+      "openUrl": null,
+      "pdf": {
+        "file": "IASS2016_PAPER_POIRRIEZ_A3.pdf",
+        "kb": 7116,
+        "permission": "granted"
+      }
+    },
+    {
+      "id": "subdivision-surface-modeling-to-foster-responsive-2015",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2015,
+      "title": "Subdivision Surface Modeling to Foster Responsive Design Solutions in an Integrated Multi-disciplinary Team",
+      "citation": "Hudson, R. Schaefer, G. Kroeker, R. Forest, N. Burnay, D. 2015. Subdivision Surface Modeling to Foster Responsive Design Solutions in an Integrated Multi-disciplinary Team, eCAADe 2015 [Proceedings of the 33rd Annual Conference] Vienna (Austria) 16th-18th September.",
+      "openUrl": "http://papers.cumincad.org/data/works/att/ecaade2015_81.content.pdf",
+      "pdf": {
+        "file": "ecaade2015_81.content.compressed.pdf",
+        "kb": 345,
+        "permission": "granted"
+      }
+    },
+    {
+      "id": "simulating-human-visual-experience-in-stadiums-2015",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2015,
+      "title": "Simulating Human Visual Experience in Stadiums",
+      "citation": "Hudson, R., Westlake, M. 2015. Simulating Human Visual Experience in Stadiums, SIMAUD 2015 [Proceedings of the Symposium on Simulation for Architecture and Urban Design- ISBN: 978-1-329-04938-3] Washington USA April 13-15 2015. pp. 207-214",
+      "openUrl": null,
+      "pdf": {
+        "file": "simulatinghumanexperience.pdf",
+        "kb": 1036,
+        "permission": "granted"
+      }
+    },
+    {
+      "id": "knowledge-based-strategies-for-parametric-design-2014",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2014,
+      "title": "Knowledge Based Strategies for Parametric Design in Architecture",
+      "citation": "Hudson, R. 2014. Knowledge Based Strategies for Parametric Design in Architecture, SIGraDi 2014 [Proceedings of the 18th Conference of the Iberoamerican Society of Digital Graphics] Uruguay- Montevideo 12,13,14 November 2014, pp. 77-81",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "ceramic-perspiration-multi-scalar-development-of-ceramic-2012",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2012,
+      "title": "Ceramic Perspiration: multi-scalar development of ceramic material",
+      "citation": "Lilley, B., Hudson, R., Plucknett, K., Macdonald, R. 2012. Ceramic Perspiration: multi-scalar development of ceramic material. ACADIA 2012 Conference Proceedings.",
+      "openUrl": "http://papers.cumincad.org/data/works/att/acadia12_97.content.pdf",
+      "pdf": {
+        "file": "acadia12_97.content.pdf",
+        "kb": 515,
+        "permission": "granted"
+      }
+    },
+    {
+      "id": "race-track-modeller-2011",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2011,
+      "title": "Race track modeller",
+      "citation": "Hudson, R., MacDonald, D., Humphreys, M. 2011. Race track modeller. Developing an Iterative Design Workflow Combining a Game Engine and Parametric Design, Parametricism ACADIA Regional 2011 Conference Proceedings (SPC) .",
+      "openUrl": "http://papers.cumincad.org/data/works/att/acadiaregional2011_020.content.pdf",
+      "pdf": {
+        "file": "ACADIA_2011_racetrack modellerPAPER.pdf",
+        "kb": 744,
+        "permission": "granted"
+      }
+    },
+    {
+      "id": "frameworks-for-practical-parametric-design-in-2008",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2008,
+      "title": "Frameworks for practical parametric design in architecture",
+      "citation": "Hudson, R. 2008. Frameworks for practical parametric design in architecture. Pages 17-20 of: Pottman, H., Hofer, M., & Kilian, A. (eds), Advances in architectural geometry.",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "frameworks-for-practical-parametric-design-in-2008-v2",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2008,
+      "title": "Frameworks for practical parametric design in architecture",
+      "citation": "Hudson, R. 2008. Frameworks for practical parametric design in architecture. Pages 847-854 of: Muylle, M (ed), Education in computer aided architectural design in Europe, vol.1. Antwerp Belgium: Antilope.",
+      "openUrl": "http://papers.cumincad.org/data/works/att/ecaade2008_012.content.pdf",
+      "pdf": null
+    },
+    {
+      "id": "parametric-definition-of-lansdowne-road-stadium-2007",
+      "type": "Peer Reviewed Conference Papers",
+      "year": 2007,
+      "title": "Parametric definition of Lansdowne road stadium",
+      "citation": "Shepherd, P., Hudson, R. 2007. Parametric definition of Lansdowne road stadium. In: International association of shell and spatial structures, vol. 1. Venice, Italy: CD-ROM.",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "capturing-unknown-knowledge-in-design-2011",
+      "type": "Review Article",
+      "year": 2011,
+      "title": "Capturing unknown knowledge in design",
+      "citation": "Hudson, R. 2011. Capturing unknown knowledge in design. Ehituskunst (Estonian Architectural Review) 53/54 Arhitektuursed Dialoogid.",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "new-metrics-for-view-quality-in-2013",
+      "type": "Technical Papers",
+      "year": 2013,
+      "title": "New metrics for view quality in spectator seating facilities in sports venues",
+      "citation": "Hudson, R. Westlake, M. 2013 New metrics for view quality in spectator seating facilities in sports venues. Pan Stadia Journal.",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "leadership-in-energy-environmental-design-2012",
+      "type": "Technical Papers",
+      "year": 2012,
+      "title": "Leadership in Energy & Environmental Design (LEED) Considerations on the Beneficial use of Passive Optical LAN (POL) in building construction",
+      "citation": "Hudson, R., Schaefer, G. 2012. Leadership in Energy & Environmental Design (LEED) Considerations on the Beneficial use of Passive Optical LAN (POL) in building construction.",
+      "openUrl": null,
+      "pdf": null
+    },
+    {
+      "id": "leadership-in-energy-environmental-design-2011",
+      "type": "Technical Papers",
+      "year": 2011,
+      "title": "Leadership in Energy & Environmental Design (LEED) Considerations on the Beneficial use of Tire Derived Aggregate (TDA) in building construction and site development",
+      "citation": "Hudson, R., Simmons, J. 2011. Leadership in Energy & Environmental Design (LEED) Considerations on the Beneficial use of Tire Derived Aggregate (TDA) in building construction and site development.",
+      "openUrl": null,
+      "pdf": null
+    }
+  ]
+}

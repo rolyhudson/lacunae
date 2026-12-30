@@ -1,0 +1,49 @@
+{
+  "_": "2.6: which PDF belongs to which legacy publication, plus per-entry overrides. Edit here, then npm run content && npm run publications.",
+  "defaultPermission": "granted",
+  "permissionNote": "Roly 2026-12-30: every hosted PDF is granted, except the two IJAC 2011 papers (link-only, DOI links verified against Crossref). `permissions` and `openUrls` are keyed by publication id or by PDF file name (project downloads); link-only files are not hosted.",
+  "permissions": {
+    "aviva-stadium-a-parametric-success-2011": "link-only",
+    "aviva-stadium-a-case-study-in-2011": "link-only",
+    "04_Shepherd.pdf": "link-only",
+    "05_Hudson.pdf": "link-only"
+  },
+  "files": {
+    "simulatinghumanexperience": "simulatinghumanexperience.pdf",
+    "http://papers.cumincad.org/data/works/att/ecaade2015_81.content.pdf": "ecaade2015_81.content.compressed.pdf",
+    "http://papers.cumincad.org/data/works/att/acadia12_97.content.pdf": "acadia12_97.content.pdf",
+    "http://papers.cumincad.org/data/works/att/acadiaregional2011_020.content.pdf": "ACADIA_2011_racetrack modellerPAPER.pdf"
+  },
+  "titles": {},
+  "extra": [
+    {
+      "type": "Peer Reviewed Conference Papers",
+      "text": "Hudson, R., Velasco, R. 2017. Modelling and representing climatic data in the tropics: a web based pilot project for Colombia. In: Humanizing Digital Reality: Design Modelling Symposium Paris 2017, pp. 349-360. Springer.",
+      "year": 2017,
+      "title": "Modelling and representing climatic data in the tropics: a web based pilot project for Colombia",
+      "file": "Modellingandrepresentingclimaticdatainthetropics.pdf"
+    }
+  ],
+  "noHost": [
+    "strategies-for-parametric-design-in-architecture-2010"
+  ],
+  "openUrls": {
+    "strategies-for-parametric-design-in-architecture-2010": "https://researchportal.bath.ac.uk/en/studentTheses/strategies-for-parametric-design-in-architecture-an-application-o/",
+    "modelling-and-representing-climatic-data-in-2017": "https://www.researchgate.net/publication/334521377_Modelling_and_representing_climatic_data_in_the_tropics_A_web_based_pilot_project_for_Colombia",
+    "aviva-stadium-a-parametric-success-2011": "https://doi.org/10.1260/1478-0771.9.2.167",
+    "aviva-stadium-a-case-study-in-2011": "https://doi.org/10.1260/1478-0771.9.2.187",
+    "04_Shepherd.pdf": "https://doi.org/10.1260/1478-0771.9.2.167",
+    "05_Hudson.pdf": "https://doi.org/10.1260/1478-0771.9.2.187"
+  },
+  "_noHost": "ids listed here are not hosted: the entry links out (openUrls) instead. `openUrls` overrides or adds an open copy by id or file name.",
+  "citationFixes": [
+    {
+      "from": ", 2(9), ",
+      "to": ", 9(2), "
+    },
+    {
+      "from": ", 2(7), ",
+      "to": ", 7(2), "
+    }
+  ]
+}
