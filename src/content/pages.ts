@@ -41,6 +41,8 @@ export interface PageCopy {
   lede?: string
   body?: string[]
   model?: PageModel
+  /** an interactive section in place of a model: the Seating Bowl Generator (4.5a) */
+  widget?: 'bowl'
   embeds?: { kind: 'sketchfab' | 'youtube'; id: string; title: string }[]
   papers?: PagePaper[]
 }
@@ -93,5 +95,10 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       caption: 'Ten dated exports from the working model',
     },
   },
-  'seating-bowl-generator': { heading: 'Ask for a better view, and the stand climbs' },
+  'seating-bowl-generator': {
+    heading: 'Ask for a better view, and the stand climbs',
+    // The Stretch sketch's lede (approved 2026-12-22), for the 5.4 pass like the rest of this copy.
+    lede: 'Every row must see over the head in front. Change how much, and watch what it costs in height, steepness and distance.',
+    widget: 'bowl',
+  },
 }

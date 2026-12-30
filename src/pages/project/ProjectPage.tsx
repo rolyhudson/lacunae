@@ -4,10 +4,11 @@
 //
 // Hero by variant: a page with a 3D model opens on the stage (poster, load on click). Pages with no model or
 // lead image yet show the heading block only, and carry the view-transition name `sq-<slug>` on it so the
-// zoom card's square still lands somewhere. Seating Bowl (Stretch), SG50 (step-through) and the climate
-// link-outs get their own heroes in 4.4, 4.5a and Phase 6.
+// zoom card's square still lands somewhere. SG50 (step-through, 4.4) and the climate link-outs (Phase 6)
+// get their own heroes; Seating Bowl (4.5a) shows the Stretch widget under its heading.
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import StepPanel from '../../viewer/StepPanel'
+import Bowl from '../../bowl/Bowl'
 import { Link, useParams } from 'react-router'
 import { BANDS, bandOf } from '../../content/bands'
 import { atScale, FILTER_GROUPS } from '../../content/entries'
@@ -118,6 +119,8 @@ export default function ProjectPage() {
             {head}
           </header>
         )}
+
+        {copy.widget === 'bowl' && <Bowl />}
 
         <section aria-label="Facts">
           <dl className="facts">
