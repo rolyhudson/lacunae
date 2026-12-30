@@ -1,19 +1,5 @@
-// Placeholder pages inside the 3.2 shell. 3.3 to 3.5 replace each of these (the 404 is already final).
-import { Link, useParams } from 'react-router'
-import { projectBySlug } from '../content'
-
-export function ProjectPage() {
-  const { slug = '' } = useParams()
-  const p = projectBySlug(slug)
-  if (!p) return <NotFound />
-  return (
-    <div className="page">
-      <h1 className="consequence">{p.title}</h1>
-      <p className="lede">{p.years[0] === p.years[1] ? p.years[0] : `${p.years[0]}–${p.years[1]}`}</p>
-      <Link to="/projects">All projects</Link>
-    </div>
-  )
-}
+// Placeholder pages inside the 3.2 shell. 3.5 replaces each of these (the 404 is already final).
+import { Link } from 'react-router'
 
 export const Publications = () => (
   <div className="page narrow">

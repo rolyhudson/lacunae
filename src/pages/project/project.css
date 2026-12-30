@@ -1,0 +1,66 @@
+/* The project page template (3.4), from the approved 1.5 wireframes and the 1.6 Lansdowne Road prototype.
+   Tokens only. */
+.p-head { max-width: 60rem; }
+.p-head .lede { width: 100%; }
+.caption { font-size: var(--t-xs); color: var(--grey); margin-top: var(--s-2); }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: var(--s-4) 0; border-top: var(--hair) solid var(--rule); border-bottom: var(--hair) solid var(--rule); }
+.facts .wide { grid-column: 1 / -1; }
+.facts dt { margin-bottom: var(--s-1); }
+.facts dd { margin: 0; font-size: var(--t-s); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--mono); }
+
+.body { display: grid; gap: var(--s-4); }
+.prose { max-width: 65ch; }
+.prose p { line-height: 1.55; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+.thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--wash); }
+.thumb:hover img { opacity: 0.85; }
+.embeds { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+.papers { display: grid; gap: var(--s-3); }
+.papers li { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); align-items: baseline; font-size: var(--t-s); }
+.papers a, .papers li > span:first-child { font-weight: 700; }
+
+/* Lineage strip: steps in date order, the current page marked by a hot bar, not a colour alone */
+.line-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--s-4); counter-reset: step; }
+.line-steps > li { display: grid; gap: var(--s-1); align-content: start; border-top: var(--hair) solid var(--rule); padding-top: var(--s-3); }
+.line-steps > li.here { border-top: 3px solid var(--hot); background: var(--wash); padding-inline: var(--s-2); }
+.line-steps > li > a, .line-name { font-weight: 700; font-size: var(--t-l); line-height: 1.1; }
+.line-role { font-size: var(--t-s); color: var(--ink-soft); }
+.line-links { display: grid; gap: var(--s-1); margin-top: var(--s-2); }
+
+.walk { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); border-top: var(--hair) solid var(--rule); padding-top: var(--s-4); }
+.walk a { display: grid; gap: var(--s-1); text-decoration: none; font-weight: 700; font-size: var(--t-l); line-height: 1.1; padding-block: var(--s-1); }
+.walk a:hover { text-decoration: underline; }
+.walk a .eyebrow { margin: 0; font-weight: 400; }
+.walk a .grey { font-weight: 400; font-size: var(--t-xs); }
+.walk .r { text-align: right; }
+
+/* Lightbox */
+.lightbox { width: min(96vw, 80rem); max-height: 94vh; padding: var(--s-4); border: var(--hair) solid var(--rule); background: var(--paper); color: var(--ink); }
+.lightbox::backdrop { background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.lightbox figure { margin: 0; display: grid; gap: var(--s-3); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 9rem); width: auto; height: auto; margin: 0 auto; }
+.lightbox figcaption { display: flex; justify-content: space-between; gap: var(--s-4); font-size: var(--t-xs); }
+.lb-actions { display: flex; gap: var(--s-2); justify-content: flex-end; margin-top: var(--s-3); }
+.lb-actions .btn { min-width: 2.75rem; min-height: 2.75rem; }
+
+/* Stage screen: the first screen under the header (height set from the measured header). */
+.stage-screen { height: calc(100dvh - 3.2rem); min-height: 22rem; display: flex; flex-direction: column; }
+.stage-screen > .model-hero { flex: 1 1 auto; min-height: 0; }
+.stage-head-narrow { padding: var(--s-4) var(--s-4) var(--s-3); }
+.stage-head-narrow .consequence { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+.stage-head-narrow .lede { font-size: var(--t-s); margin-top: var(--s-2); }
+
+@media (max-width: 700px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+  .embeds { grid-template-columns: 1fr; }
+  .walk { grid-template-columns: 1fr; }
+  .walk .r { text-align: left; }
+  .stage-screen { min-height: 34rem; }
+  .model-hero--stage .model-stage { min-height: 14rem; }
+  .model-hero--stage .model-bar { padding: var(--s-2) var(--s-4); }
+}

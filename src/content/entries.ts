@@ -2,6 +2,7 @@
 // two entries (Free labs) has two rows and one page. Band is derived from size, never stored (ia.md).
 import { projects } from './index'
 import { bandOf, type BandId } from './bands'
+import { LOG_MAX, LOG_MIN } from '../zoom/model'
 import type { Project, Tag } from './types'
 
 export interface Entry {
@@ -52,3 +53,9 @@ export const FILTER_GROUPS = (
 })
 
 export type FilterParam = (typeof FILTER_GROUPS)[number]['param']
+
+/** The frame that shows an entry well on the zoom (it about a third of the frame), as a `/#w=` link in metres. */
+export function atScale(size: number) {
+  const m = Math.min(10 ** LOG_MAX, Math.max(10 ** LOG_MIN, size / 0.35))
+  return `/#w=${+m.toPrecision(3)}`
+}

@@ -6,7 +6,7 @@
 // layout="stage" (1.6, Roly chose option B): the Plausible stage. The hero fills its parent (the page
 // sizes it to the first screen), the page heading sits over the drawing (`overlay`), and status,
 // controls and caption go in a bar along the bottom, as the sketch's panel.
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 // Type-only: lines.ts pulls in three.js, which must stay in the lazy chunk.
 import type { DecodedLines, LinesHeader } from './lines'
 import type { LineModelHandle } from './LineModel'
@@ -42,6 +42,8 @@ const hasWebGL = () => {
   }
 }
 
+const noSubscribe = () => () => {}
+
 const kb = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`)
 
 // Arrows drawn as icons: IBM Plex Mono has no arrow glyphs, and the fallback showed underscores.
@@ -53,7 +55,8 @@ const Icon = ({ d }: { d: string }) => (
 export default function ModelHero({ header, bin, poster, label, caption, name, layout = 'inline', overlay }: Props) {
   const [state, setState] = useState<State>('poster')
   const [lines, setLines] = useState<DecodedLines | null>(null)
-  const [webgl] = useState(hasWebGL)
+  // null until mounted: the server has no canvas, and the first client render must match the server's HTML.
+  const webgl = useSyncExternalStore(noSubscribe, hasWebGL, () => null)
   const model = useRef<LineModelHandle>(null)
   const stage = useRef<HTMLDivElement>(null)
   const status = useRef<HTMLParagraphElement>(null)
@@ -96,7 +99,7 @@ export default function ModelHero({ header, bin, poster, label, caption, name, l
           <div className="model-poster" role="img" aria-label={label} style={{ maskImage: `url("${poster}")`, WebkitMaskImage: `url("${poster}")` }} />
         )}
         {overlay && <div className="stage-head">{overlay}</div>}
-        {state === 'poster' && webgl && (
+        {state === 'poster' && webgl === true && (
           <button type="button" className="btn on-stage" onClick={load}>
             Load 3D model &middot; {kb(header.bytes)}
           </button>
@@ -120,7 +123,7 @@ export default function ModelHero({ header, bin, poster, label, caption, name, l
       </div>
 
       <div className="model-bar">
-        {state === 'poster' && !webgl && (
+        {state === 'poster' && webgl === false && (
           <p className="model-note mono">The 3D model needs WebGL, which this browser has turned off or doesn&rsquo;t support. The drawing above is the model&rsquo;s opening view.</p>
         )}
         <p className="model-status mono" role="status" tabIndex={-1} ref={status}>

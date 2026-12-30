@@ -7,8 +7,7 @@
 // off, a plain list of every project replaces the live view (a static host cannot filter a query).
 import { Form, Link, useSearchParams } from 'react-router'
 import { BANDS, type BandId } from '../content/bands'
-import { ENTRIES, FILTER_GROUPS, YEAR_MAX, YEAR_MIN, type Entry } from '../content/entries'
-import { LOG_MAX, LOG_MIN } from '../zoom/model'
+import { atScale, ENTRIES, FILTER_GROUPS, YEAR_MAX, YEAR_MIN, type Entry } from '../content/entries'
 import { fmtSize } from '../design/numbers'
 import { useHydrated } from '../shell/useHydrated'
 import './index.css'
@@ -19,12 +18,6 @@ const KIND = (p: Entry) => (p.variant === 'consequence' ? 'Interactive' : p.vari
 const sizeLabel = (p: Entry) => (p.measured ? `${fmtSize(p.size)} (measured)` : `\u2248 ${fmtSize(p.size)}`)
 const bandName = (id: BandId) => BANDS.find((b) => b.id === id)!.name
 const count = (id: BandId) => ENTRIES.filter((e) => e.band === id).length
-
-/** The frame that shows an entry well on the zoom (it about a third of the frame), as a `#w=` value in metres. */
-function atScale(size: number) {
-  const m = Math.min(10 ** LOG_MAX, Math.max(10 ** LOG_MIN, size / 0.35))
-  return `/#w=${+m.toPrecision(3)}`
-}
 
 export default function ProjectIndex() {
   const [params] = useSearchParams()

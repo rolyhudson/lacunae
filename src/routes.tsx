@@ -7,7 +7,8 @@
 import type { RouteObject } from 'react-router'
 import Home from './pages/Home'
 import ProjectIndex from './pages/ProjectIndex'
-import { About, NotFound, OtherWork, ProjectPage, Publications } from './pages/placeholders'
+import { About, NotFound, OtherWork, Publications } from './pages/placeholders'
+import ProjectPage from './pages/project/ProjectPage'
 import Shell from './shell/Shell'
 import { projectBySlug } from './content'
 

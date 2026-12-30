@@ -1,0 +1,72 @@
+// Curated, hand-written page content, keyed by project slug: the parts the generator cannot supply
+// (approved headings, ledes, body copy, chosen embeds, named papers, a 3D model). Everything else on a
+// project page comes from the generated content. A page with no entry here still renders: its heading is
+// the project name and its lede is the consequence line, if one is written.
+//
+// Copy here is the base for the 5.4 edit pass (client names, tone, IP). Lansdowne Road's is the draft
+// Roly accepted on 2026-12-23. Never paste legacy prose in: it can name clients (see content/legacy-copy.json).
+import type { LinesHeader } from '../viewer/lines'
+import lansdowneHeader from '../../public/models/lansdowne-road/panels.json'
+import lansdowneBin from '../../public/models/lansdowne-road/panels.bin?url'
+import lansdownePoster from '../../public/models/lansdowne-road/panels.poster.webp?url'
+
+export interface PageModel {
+  header: LinesHeader
+  /** base-aware asset URLs (imported with ?url) */
+  bin: string
+  poster: string
+  /** what the drawing shows, for screen readers */
+  label: string
+  /** the caption's sentence after the counts */
+  caption: string
+}
+
+export interface PagePaper {
+  title: string
+  venue: string
+  /** a publication id (`src/content/publications.json`): links to its hosted PDF, else its open or publisher link */
+  pub?: string
+  /** a PDF hosted under `public/papers/` */
+  file?: string
+}
+
+export interface PageCopy {
+  /** the display heading where one is approved; the project name moves to the eyebrow */
+  heading?: string
+  lede?: string
+  body?: string[]
+  model?: PageModel
+  embeds?: { kind: 'sketchfab' | 'youtube'; id: string; title: string }[]
+  papers?: PagePaper[]
+}
+
+export const PAGE_COPY: Record<string, PageCopy> = {
+  'lansdowne-road': {
+    heading: 'One model, from first sketch to factory floor',
+    lede: 'A shared parametric model of the stadium\u2019s skin: the datum that structure and cladding were designed to, and the source of the data the contractors built from.',
+    body: [
+      'Lansdowne Road, now the Aviva Stadium, was designed around one shared parametric model. Its geometry was the datum both the structure and the cladding were designed to, from the first concept through to detailed design.',
+      'Because every discipline read the same geometry, the team could test how the fa\u00e7ade ventilated the stands, cut coordination errors and stop redrawing work each time the form moved. At construction stage the same model produced the information the contractors built from: panel data, pack codes and fixing positions.',
+      'For the roof, models automated the definition of the twisted polycarbonate panels and set out their fixing points along the purlins, for each of the 160 cladding bays, feeding straight into the fabricator\u2019s 3D workflow.',
+    ],
+    model: {
+      header: lansdowneHeader as LinesHeader,
+      bin: lansdowneBin,
+      poster: lansdownePoster,
+      label: 'Line drawing of the stadium\u2019s fa\u00e7ade panels from the shared model: a continuous band that curves in plan and rises at one end.',
+      caption: 'The fa\u00e7ade panels from the shared model',
+    },
+    embeds: [
+      { kind: 'sketchfab', id: '88db6174744e422aa8a42d6ee42a938d', title: 'Stadium structure' },
+      { kind: 'sketchfab', id: '964edc348917472e865c3aeb842773c5', title: 'Fa\u00e7ade brackets and tubes' },
+    ],
+    papers: [
+      { title: 'Aviva Stadium: a case study in integrated parametric design', venue: 'Hudson, Shepherd, Hines \u00b7 International Journal of Architectural Computing 9(2), 2011', pub: 'aviva-stadium-a-case-study-in-2011' },
+      { title: 'Aviva Stadium: a parametric success', venue: 'Shepherd, Hudson, Hines \u00b7 International Journal of Architectural Computing 9(2), 2011', pub: 'aviva-stadium-a-parametric-success-2011' },
+      { title: 'Lansdowne Road Stadium', venue: 'Hudson \u00b7 PhD thesis, chapter 5', file: 'Lansdowne Road Stadium Chapter from RHudsonEThesis-5.pdf' },
+    ],
+  },
+  // Approved consequence headings (round 2d, 2026-12-22). Their interactive heroes arrive with 4.4 and 4.5a.
+  sg50: { heading: 'Ten steps to a pavilion that can be built' },
+  'seating-bowl-generator': { heading: 'Ask for a better view, and the stand climbs' },
+}
