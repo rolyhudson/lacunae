@@ -127,6 +127,7 @@ for (const p of mergeMap.projects) {
     title: z.title,
     size: z.m,
     basis: z.basis,
+    place: z.place ?? null,
     year: yearsOf(z.sources ?? p.sources, `${p.slug} / ${z.title}`)[0],
   }))
   const downloads = []
@@ -143,6 +144,7 @@ for (const p of mergeMap.projects) {
     slug: p.slug,
     title: p.title,
     variant: p.variant,
+    ...(p.consequence ? { consequence: p.consequence } : {}),
     hero: p.hero,
     years: yearsOf(p.sources, p.slug),
     places: placesOf(p.sources),

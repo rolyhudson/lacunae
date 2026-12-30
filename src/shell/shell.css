@@ -30,7 +30,8 @@ html:not(.js) .mast { flex-wrap: wrap; }
 .ftr ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 
 /* ---- Landing frame: one screen, no footer (scrolling there drives the zoom) ---- */
-.shell--landing { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.shell--landing { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.runway { height: 1400vh; }
 .shell--landing > main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .statement { padding: 0 var(--s-5) var(--s-4); border-bottom: var(--hair) solid var(--rule); }
 .statement h1 { max-width: 44ch; font-weight: 800; font-stretch: 88%; font-size: clamp(1.15rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.015em; }

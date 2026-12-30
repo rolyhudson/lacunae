@@ -23,6 +23,7 @@ export default function Shell() {
   const landing = useMatches().some((m) => (m.handle as { landing?: boolean } | undefined)?.landing)
   useRouteFocus()
   return (
+    <>
     <div className={landing ? 'shell shell--landing' : 'shell'}>
       <a className="skip" href="#main">
         Skip to content
@@ -39,5 +40,8 @@ export default function Shell() {
       {!landing && <Footer />}
       <ScrollRestoration />
     </div>
+    {/* The landing is fixed to the screen; this tall block gives the page the scroll that drives the zoom. */}
+    {landing && <div className="runway" aria-hidden="true" />}
+    </>
   )
 }

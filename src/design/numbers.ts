@@ -20,3 +20,7 @@ export function groupsOf3(run: string): string[] {
 
 /** For canvas text (hidden from screen readers): group with a thin space character. */
 export const canvasNums = (s: string) => s.replace(LONG_RUN, (r) => groupsOf3(r).join('\u2009'))
+
+/** A size in metres as the site writes it: cm below 1 m, m up to 1 km, then km. */
+export const fmtSize = (m: number) =>
+  m >= 1000 ? `${fmtNum(m / 1000, m >= 10000 ? 0 : 1)} km` : m >= 1 ? `${Math.round(m)} m` : `${Math.round(m * 100)} cm`

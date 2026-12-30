@@ -28,6 +28,10 @@ function subscribe(onChange: () => void) {
 }
 
 /** The colour tokens as plain strings; components re-render when light/dark changes. */
+// On the server (prerender) there is no page to read: empty strings. Nothing draws before hydration, and
+// canvas code should skip a draw while a colour is empty.
+const SERVER: Palette = Object.fromEntries(COLOUR_TOKENS.map((k) => [k, ''])) as Palette
+
 export function usePalette(): Palette {
-  return useSyncExternalStore(subscribe, read)
+  return useSyncExternalStore(subscribe, read, () => SERVER)
 }

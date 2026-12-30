@@ -21,6 +21,8 @@ export type ZoomEntry = {
   basis: SizeBasis
   /** earliest source year */
   year: number
+  /** short place label for the zoom card (hand-set in the merge map; the legacy PLACE lines wait for 5.4) */
+  place: string | null
 }
 
 /** Click-to-load embeds and legacy viewers, classified from the legacy 3D and VIDEOS lines. */
@@ -57,6 +59,8 @@ export type Project = {
   slug: string
   title: string
   variant: 'consequence' | 'object' | 'link-out'
+  /** one line stating what the work shows (consequence pages); shown on the zoom card. Hand-written, checked by Roly */
+  consequence?: string
   hero: 'model' | 'image'
   /** first and last year across the page's sources */
   years: [number, number]

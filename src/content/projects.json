@@ -18,6 +18,7 @@
           "title": "Lansdowne Road Stadium",
           "size": 211,
           "basis": "model",
+          "place": "Dublin",
           "year": 2006
         }
       ],
@@ -168,6 +169,7 @@
           "title": "Forest Green Rovers Stadium",
           "size": 450,
           "basis": "estimate",
+          "place": "Stroud",
           "year": 2016
         }
       ],
@@ -243,6 +245,7 @@
       "slug": "seating-bowl-generator",
       "title": "Seating Bowl Generator",
       "variant": "consequence",
+      "consequence": "Change the bowl and the view from about 15000 seats is scored again.",
       "hero": "image",
       "years": [
         2012,
@@ -254,6 +257,7 @@
           "title": "Seating Bowl Generator",
           "size": 229,
           "basis": "model",
+          "place": "Online + plugins",
           "year": 2012
         }
       ],
@@ -349,6 +353,7 @@
           "title": "SeatView",
           "size": 450,
           "basis": "estimate",
+          "place": "Rhino plugin",
           "year": 2014
         }
       ],
@@ -448,6 +453,7 @@
           "title": "TORO",
           "size": 500,
           "basis": "estimate",
+          "place": "Plugin",
           "year": 2017
         }
       ],
@@ -515,6 +521,7 @@
           "title": "Stadium seating design tool",
           "size": 650,
           "basis": "estimate",
+          "place": "London",
           "year": 2007
         }
       ],
@@ -621,6 +628,7 @@
           "title": "Racetrack design tool",
           "size": 3000,
           "basis": "estimate",
+          "place": "Silverstone",
           "year": 2009
         }
       ],
@@ -675,6 +683,7 @@
       "slug": "sg50",
       "title": "SG50",
       "variant": "consequence",
+      "consequence": "Ten dated steps, 4 May to 18 June 2015: the structure refined until it could be built.",
       "hero": "image",
       "years": [
         2015,
@@ -688,6 +697,7 @@
           "title": "SG50",
           "size": 61,
           "basis": "model",
+          "place": "Singapore",
           "year": 2015
         }
       ],
@@ -779,6 +789,7 @@
           "title": "Singapore Domes",
           "size": 2000,
           "basis": "estimate",
+          "place": "Singapore",
           "year": 2008
         }
       ],
@@ -856,6 +867,7 @@
           "title": "Hotel Columns",
           "size": 12,
           "basis": "estimate",
+          "place": "Singapore",
           "year": 2014
         }
       ],
@@ -939,6 +951,7 @@
           "title": "Daegu Library",
           "size": 190,
           "basis": "estimate",
+          "place": "Daegu",
           "year": 2014
         }
       ],
@@ -1052,6 +1065,7 @@
           "title": "Folded sheet-metal facades (SQ_85)",
           "size": 2.2,
           "basis": "estimate",
+          "place": "Bogotá",
           "year": 2017
         }
       ],
@@ -1159,6 +1173,7 @@
           "title": "Towers: Blackfriars, Gazprom, Moscow",
           "size": 200,
           "basis": "estimate",
+          "place": "London, St Petersburg, Moscow",
           "year": 2007
         }
       ],
@@ -1295,6 +1310,7 @@
           "title": "Miami Shade",
           "size": 600,
           "basis": "estimate",
+          "place": "Bogotá + Maine",
           "year": 2016
         }
       ],
@@ -1353,6 +1369,7 @@
           "title": "Chicago Kiosk",
           "size": 4.5,
           "basis": "estimate",
+          "place": "Chicago",
           "year": 2015
         }
       ],
@@ -1431,6 +1448,7 @@
           "title": "Lost City",
           "size": 2000,
           "basis": "estimate",
+          "place": "Sierra Nevada, Colombia",
           "year": 2018
         }
       ],
@@ -1484,6 +1502,7 @@
           "title": "SmartGeometry ceramics",
           "size": 0.3,
           "basis": "estimate",
+          "place": "Troy, USA",
           "year": 2012
         }
       ],
@@ -1556,12 +1575,14 @@
           "title": "Free labs 1 and 2",
           "size": 1,
           "basis": "estimate",
+          "place": "Halifax",
           "year": 2010
         },
         {
           "title": "Free lab 3",
           "size": 5,
           "basis": "estimate",
+          "place": "Halifax",
           "year": 2012
         }
       ],
@@ -1640,6 +1661,7 @@
           "title": "Home office optimisation",
           "size": 4,
           "basis": "estimate",
+          "place": "Nova Scotia",
           "year": 2019
         }
       ],
@@ -1759,6 +1781,7 @@
           "title": "Distributed BIM dashboard",
           "size": 800,
           "basis": "estimate",
+          "place": "Tunbridge Wells",
           "year": 2018
         }
       ],
@@ -1812,6 +1835,7 @@
           "title": "REschool",
           "size": 80,
           "basis": "estimate",
+          "place": "Botswana",
           "year": 2019
         }
       ],
@@ -1870,6 +1894,7 @@
           "title": "Photo sculptures",
           "size": 0.5,
           "basis": "estimate",
+          "place": "Canada",
           "year": 2016
         }
       ],
@@ -1928,6 +1953,7 @@
           "title": "Clima-Colombia",
           "size": 1800000,
           "basis": "estimate",
+          "place": "Colombia",
           "year": 2018
         }
       ],
@@ -1983,6 +2009,7 @@
           "title": "Climate classification",
           "size": 1800000,
           "basis": "estimate",
+          "place": "Colombia",
           "year": 2018
         }
       ],
@@ -2036,6 +2063,7 @@
           "title": "Colombia climate data processing",
           "size": 1800000,
           "basis": "estimate",
+          "place": "Colombia",
           "year": 2018
         }
       ],

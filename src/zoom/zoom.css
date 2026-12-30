@@ -1,0 +1,54 @@
+/* The home zoom (3.7). Layout from the approved 1.5 wireframes (round 2 and proposals 3, 5), type and card
+   from the Unreasonable sketch. Tokens only. */
+.zoom { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.zoom .mid { position: relative; flex: 1; min-height: 0; }
+.zoom .stage { position: absolute; inset: 0; }
+.zoom .stage canvas { display: block; width: 100%; height: 100%; }
+.zoom .hud { position: absolute; left: var(--s-5); top: var(--s-4); z-index: 1; pointer-events: none; }
+.zoom .hud .eyebrow { margin: 0; }
+/* Scale-driven type: the readout narrows and thickens as the frame grows (--zw, --zg set from the model). */
+.zoom .hud .frame { font-weight: var(--zg, 900); font-stretch: var(--zw, 72%); font-family: var(--sans-condensed); font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; margin: 0.25rem 0; text-transform: uppercase; }
+.zoom .hud .hint { font: 0.85rem / 1.3 var(--mono); max-width: 30ch; margin-top: var(--s-4); }
+
+.zoom .jumps { position: absolute; right: var(--s-5); top: var(--s-4); z-index: 1; display: flex; flex-direction: column; border: var(--hair) solid var(--rule); background: var(--paper); }
+.zoom .jumps button { font: 700 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: left; padding: 0.55rem 0.8rem; background: var(--paper); color: var(--ink); border: 0; cursor: pointer; }
+.zoom .jumps button + button { border-top: var(--hair) solid var(--rule); }
+.zoom .jumps button:hover { background: var(--wash); }
+.zoom .jumps button[aria-current='true'] { background: var(--ink); color: var(--paper); }
+
+/* Time strip: ticks are buttons, a hairline mark inside a wider hit area. */
+.zoom .strip { padding: 0 var(--s-5) var(--s-3); }
+.zoom .time { position: relative; height: 3.25rem; border-top: var(--hair) solid var(--rule); }
+.zoom .tick { position: absolute; top: 0; width: 12px; height: 1.9rem; transform: translateX(-6px); padding: 0; border: 0; background: none; cursor: pointer; }
+.zoom .tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 0.55rem; background: var(--grey); }
+.zoom .tick.on::before { height: 1.3rem; background: var(--ink); }
+.zoom .tick.hi::before { height: 1.9rem; background: var(--ink); }
+.zoom .tip { position: absolute; bottom: 100%; margin-bottom: 0.35rem; font: var(--t-xs) var(--mono); white-space: nowrap; background: var(--paper); border: var(--hair) solid var(--rule); padding: 0.2rem 0.45rem; pointer-events: none; }
+.zoom .yr { position: absolute; bottom: 0; font: 0.7rem var(--mono); color: var(--grey); border-left: var(--hair) solid var(--grey); padding-left: 0.25rem; }
+
+/* Preview card: docked bottom left, above the time strip. */
+.zcard { position: fixed; left: var(--s-5); bottom: 4.75rem; z-index: 10; width: min(24rem, calc(100vw - 3rem)); max-height: calc(100vh - 12rem); overflow: auto; background: var(--paper); border: var(--hair) solid var(--rule); padding: var(--s-4) var(--s-4) var(--s-4); }
+.zcard .eyebrow { margin: 0 2rem 0.4rem 0; font: var(--t-xs) / 1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.zcard h2 { margin: 0 0 var(--s-2); font-size: 1.5rem; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+.zcard .says { margin: 0 0 0.8rem; font: 0.9rem / 1.4 var(--mono); }
+.zcard .plan { display: block; width: 100%; height: 9rem; margin-bottom: 0.8rem; border-top: var(--hair) solid var(--rule); }
+.zcard .x { position: absolute; top: var(--s-2); right: var(--s-2); width: 2rem; height: 2rem; border: 0; background: none; font-size: 1.3rem; cursor: pointer; color: var(--ink); }
+.zcard .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.zcard .acts > * { font: 700 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.55rem 0.9rem; border: var(--hair) solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; }
+.zcard .acts .open { background: var(--ink); color: var(--paper); }
+.zcard .pick { margin: 0; padding: 0; border-top: var(--hair) solid var(--rule); }
+.zcard .pick button { width: 100%; text-align: left; padding: 0.55rem 0; border: 0; border-bottom: var(--hair) solid var(--rule); background: none; color: var(--ink); font: 800 0.95rem var(--sans-condensed); text-transform: uppercase; cursor: pointer; }
+.zcard .pick span { font: 0.75rem var(--mono); margin-right: 0.5rem; }
+
+/* Under 700 px: the jumps leave the drawing for one row beneath it (wireframe proposal 5). */
+@media (max-width: 700px) {
+  .zoom .mid { display: flex; flex-direction: column; }
+  .zoom .hud { position: static; padding: var(--s-3) var(--s-3) 0; }
+  .zoom .hud .hint { margin-top: var(--s-2); font-size: var(--t-xs); max-width: none; }
+  .zoom .stage { position: relative; inset: auto; flex: 1; min-height: 0; }
+  .zoom .jumps { position: static; flex-direction: row; margin: 0 var(--s-3) var(--s-2); }
+  .zoom .jumps button { flex: 1; padding: var(--s-2) 0; text-align: center; font-size: 0.62rem; letter-spacing: 0.02em; }
+  .zoom .jumps button + button { border-top: 0; border-left: var(--hair) solid var(--rule); }
+  .zoom .strip { padding: 0 var(--s-3) var(--s-2); }
+  .zcard { left: var(--s-3); right: var(--s-3); width: auto; bottom: 4.25rem; }
+}

@@ -12,6 +12,7 @@
     "images": "node scripts/images.mjs",
     "images:sheet": "node scripts/image-sheet.mjs",
     "publications": "node scripts/publications.mjs",
+    "zoom:data": "node scripts/zoom-data.mjs",
     "links:audit": "node scripts/link-audit.mjs",
     "preview": "vite preview",
     "sketch": "vite sketches/plausible --config vite.config.ts --base / --port 5181",
