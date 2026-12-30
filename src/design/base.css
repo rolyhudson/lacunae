@@ -25,6 +25,11 @@ main { outline: none; }
 .page { padding: var(--s-6) var(--s-5) 0; max-width: 90rem; margin: 0 auto; }
 .page > * + * { margin-top: var(--s-6); }
 .page.narrow { max-width: 48rem; }
+.page.narrow .display { font-size: var(--t-2xl); line-height: 0.9; }
 @media (max-width: 700px) {
   .page { padding: var(--s-5) var(--s-4) 0; }
 }
+/* Running text: 65 characters a line, paragraphs spaced (project bodies, About) */
+.prose { max-width: 65ch; }
+.prose p { line-height: 1.55; }
+.prose > * + * { margin-top: var(--s-4); }

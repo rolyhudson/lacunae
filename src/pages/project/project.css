@@ -11,8 +11,6 @@
 .tags { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--mono); }
 
 .body { display: grid; gap: var(--s-4); }
-.prose { max-width: 65ch; }
-.prose p { line-height: 1.55; }
 
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
 .thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }

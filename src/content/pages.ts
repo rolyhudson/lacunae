@@ -66,6 +66,15 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       { title: 'Lansdowne Road Stadium', venue: 'Hudson \u00b7 PhD thesis, chapter 5', file: 'Lansdowne Road Stadium Chapter from RHudsonEThesis-5.pdf' },
     ],
   },
+  'lost-city': {
+    papers: [
+      {
+        title: 'Inter-visibility between settlements in pre-Hispanic Sierra Nevada de Santa Marta, Colombia',
+        venue: 'Mazuera, Hudson \u00b7 Journal of Archaeological Science 129, 2021',
+        pub: 'inter-visibility-between-settlements-in-pre-hispanic-sierra-2021',
+      },
+    ],
+  },
   // Approved consequence headings (round 2d, 2026-12-22). Their interactive heroes arrive with 4.4 and 4.5a.
   sg50: { heading: 'Ten steps to a pavilion that can be built' },
   'seating-bowl-generator': { heading: 'Ask for a better view, and the stand climbs' },
