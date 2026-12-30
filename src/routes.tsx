@@ -6,7 +6,8 @@
 // `window` loads lazily on the client (see src/viewer), never at module scope.
 import type { RouteObject } from 'react-router'
 import Home from './pages/Home'
-import { About, NotFound, OtherWork, ProjectIndex, ProjectPage, Publications } from './pages/placeholders'
+import ProjectIndex from './pages/ProjectIndex'
+import { About, NotFound, OtherWork, ProjectPage, Publications } from './pages/placeholders'
 import Shell from './shell/Shell'
 import { projectBySlug } from './content'
 

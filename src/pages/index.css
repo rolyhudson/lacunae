@@ -1,0 +1,47 @@
+/* The project index (3.3), from the approved 1.5 wireframes. Tokens only. */
+.index-live > * + * { margin-top: var(--s-6); }
+html:not(.js) .index-live { display: none; } /* without JavaScript the <noscript> list stands in */
+
+.ruler { display: grid; grid-template-columns: repeat(5, 1fr) minmax(0, 0.8fr); border-top: var(--hair) solid var(--rule); border-bottom: var(--hair) solid var(--rule); }
+.ruler a { display: grid; gap: var(--s-1); padding: var(--s-3); text-decoration: none; }
+.ruler a + a { border-left: var(--hair) solid var(--rule); }
+.ruler a:hover { background: var(--wash); }
+.ruler a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.ruler a[aria-current='page'] .small { color: var(--grey-on-ink); }
+.ruler-filter { border-left-style: double !important; border-left-width: 3px !important; }
+.ruler-name { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; font-size: var(--t-l); line-height: 1; }
+.ruler .dots { letter-spacing: 0.1em; font-size: 0.6rem; word-break: break-all; }
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-5); padding-top: var(--s-5); }
+.filters fieldset { border: var(--hair) solid var(--rule); padding: var(--s-3); margin: 0; display: grid; gap: var(--s-2); align-content: start; min-width: 12rem; }
+.filters fieldset.minor { color: var(--ink-soft); }
+.filters legend { font: var(--t-xs) var(--mono); text-transform: uppercase; letter-spacing: var(--track-caps); padding: 0 var(--s-1); }
+.filters label { font-size: var(--t-s); }
+.filters .years { grid-auto-flow: column; }
+.filters .actions { flex-basis: 100%; margin: 0; }
+
+.index section > .display { margin-bottom: 0; }
+.index section > .rows { margin-top: var(--s-6); border-top: var(--hair) solid var(--rule); }
+.index .band h2 { font-weight: 900; font-family: var(--sans-condensed); font-stretch: var(--condensed); text-transform: uppercase; font-size: var(--t-xl); line-height: 1; padding-bottom: var(--s-2); border-bottom: var(--hair) solid var(--rule); }
+.rows .row { display: grid; grid-template-columns: 4rem minmax(0, 2.4fr) minmax(0, 1.4fr) 9rem 6rem 5rem; gap: var(--s-4); align-items: baseline; padding: var(--s-2) 0; border-bottom: var(--hair) solid var(--rule); font-size: var(--t-s); }
+.rows .row:hover { background: var(--wash); }
+.rows .title { font-size: var(--t-l); font-weight: 700; text-decoration: none; line-height: 1.1; }
+.rows .title:hover { text-decoration: underline; }
+.rows .place, .rows .kind { color: var(--ink-soft); }
+/* The row's two links are at least 24 px tall (WCAG target size); the row padding gives that height back. */
+.rows .title, .rows .scale { padding: var(--s-1) 0; }
+
+@media (max-width: 700px) {
+  .ruler { grid-template-columns: repeat(3, 1fr); gap: var(--hair); background: var(--rule); border: var(--hair) solid var(--rule); }
+  .ruler a { padding: var(--s-2); background: var(--paper); }
+  .ruler a + a { border-left: 0; }
+  .ruler-filter { border-left: 0 !important; }
+  .ruler-name { font-size: var(--t-m); }
+  .ruler .small { font-size: var(--t-2xs); }
+  .filters { gap: var(--s-4); }
+  .filters fieldset { min-width: 0; flex-basis: 100%; }
+  .rows .row { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+  .rows .title { flex-basis: 100%; order: -1; }
+  .rows .kind:empty { display: none; }
+  .rows .yr, .rows .place, .rows .size, .rows .kind, .rows .scale { font-size: var(--t-xs); }
+}
