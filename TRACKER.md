@@ -256,6 +256,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 | 2026-12-23 | Claude + Roly | Lansdowne Road confirmed as the model for all project pages (template shared, hero by variant; image-led pages on the stage) |
 | 2026-12-29 | Claude + Roly | Gate 1.7 approved after local review of the sketches; Phase 1 closed |
 | 2026-12-30 | Claude + Roly | Publication links closed: IASS personal-site wording accepted, Bath thesis and ResearchGate (Clima) links checked in a browser. F1 and F2 stay as follow-ups, not scheduled |
+| 2026-12-30 | Claude + Roly | Tab icon removed (Roly): `index.html` carries an empty `data:,` icon; the Vite template's `favicon.svg` and the unused `icons.svg` deleted |
 | 2026-12-30 | Claude | 3.7 done: home zoom ported (`src/zoom/`), data moved into the merge map, geometry in `public/data/zoom/`; landing Lighthouse mobile 96/100/100/90. Next 3.3 project index |
 | 2026-12-30 | Claude | 3.2 done: shell, menu, footer, base CSS, landing statement and 404 in `src/`; 3.7 (home zoom) added. Next 3.3 project index |
 | 2026-12-30 | Claude | 3.1 done: prerender script, route table, placeholder pages, 404/sitemap/robots, CI fallback step removed. Phase 0 smoke test (`App.tsx`) retired. Next 3.2 router, layout, nav, theming, transitions |
