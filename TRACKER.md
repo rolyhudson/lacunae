@@ -69,7 +69,7 @@ Read `CLAUDE.md` and `CLAUDE.local.md` first, then `docs/design/brief.md` and `d
 - [ ] 3.7 Home: port the Unreasonable zoom (the landing's drawing, scale jumps, time strip, card and the `Open` handoff) into `src/` as the home route. Not in the original plan; the IA needs it (the landing is the front door) and the landing is blank below the statement until it lands. Three.js stays out of the prerendered path
 - [ ] 3.3 Project index with filters
 - [ ] 3.4 Project page template (+ lightbox)
-- [ ] 3.5 Publications, About, 404
+- [ ] 3.5 Publications, About (the 404 page was finished in 3.2; Publications reads `src/content/publications.json`, 2.6)
 - [ ] 3.6 SEO head per route
 
 ## Phase 4: 3D framework
@@ -197,7 +197,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [x] Clima-Colombia paper: venue from Roly 2026-12-30: Humanizing Digital Reality (Springer), pp. 349-360. Year 2016, per Roly 2026-12-30 (ResearchGate shows July 2016; the PDF's text says 2017). The hosted PDF is a Word manuscript, probably the accepted version (Springer allows that on a personal site; not verified)
 - [x] Site identity: "Lacunae" only for now (decided 2026-12-21); revisit a named byline later
 - [x] 2.2 findings resolved by Roly 2026-12-29 (see decisions log): Free lab 3 year, Lansdowne download fix, Clima-Colombia paper, TORO tags, legacy prose kept out of the public repo. Still open: page places come from the legacy `PLACE` lines (some are odd, e.g. "Virtual. Bogota, Colombia + Mount Desert Island, Maine") and wait for the 5.4 edit pass
-- [x] 2.5 link dispositions: decided by Roly 2026-12-29 (decisions log). Still to build: apply them in `scripts/content.mjs` (a drop list in the merge map or a new `content/link-fixes.json`, so it is data, not code) and add `https://` to scheme-less links. Check in a browser first: `lrsdc.ie` (node 200, curl 410), Frontis3d (maybe a new domain; LinkedIn names it), iconourbano/Ramboll/Bath/Silverback redirects to final hosts
+- [x] 2.5 link dispositions: decided by Roly 2026-12-29 (decisions log) and applied in 2.5b. `lrsdc.ie` and Frontis3d dropped 2026-12-30
 - [x] Domain: `lacunae.io` is lapsed (Roly 2026-12-30); the site stays on github.io
 - [x] Zoom-to-page handoff: cut to the page, with the square carried over by a view transition (decided 2026-12-23)
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
