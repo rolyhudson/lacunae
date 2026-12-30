@@ -200,7 +200,7 @@ Source folder names in `S3-dump`. Status per project; `done` = meets definition 
 - [x] Tool downloads (review D3): none hosted; link out to the TORO plugin, Clima Colombia and the climate classification results sites (decided 2026-12-22)
 - [x] Named byline: stays "Lacunae" only (Roly 2026-12-30, confirms the 2026-12-21 decision)
 - [x] Scope beyond 2019: keep the 2006–2019 archive; one "Since 2019" line on About pointing to LinkedIn (Roly 2026-12-30)
-- [ ] IASS 2016 gridshell paper (Poirriez): now link-only but no verified link yet; Roly to supply the IASS proceedings URL (the PDF's own footer says the authors hold copyright, published by IASS with permission). Until then it shows as a citation
+- [x] IASS 2016 gridshell paper (Poirriez): link-only, links to the IASS proceedings on Ingenta (Roly 2026-12-30; the publisher's own host, preferred over Thomas Wortmann's ResearchGate copy). Ingenta blocks scripts, so click it once in a browser
 - [-] Second reviewer: dropped 2026-12-22
 - [x] Bands vs reviewed sizes: resolved 2026-12-22 (new thresholds; see decisions log)
 
