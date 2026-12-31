@@ -101,6 +101,13 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       { title: 'New metrics for view quality in spectator seating facilities in sports venues', venue: 'Hudson, Westlake \u00b7 Pan Stadia Journal, 2013', pub: 'new-metrics-for-view-quality-in-2013' },
     ],
   },
+  seatview: {
+    // No lede: the consequence line is the lede. Images and set approved by Roly 2026-12-31; stadiumView is not Roly's own (5.4 note).
+    body: ['Developed with Mike Westlake, co-author of the method.'],
+    papers: [
+      { title: 'Simulating human visual experience in stadiums', venue: 'Hudson, Westlake \u00b7 SimAUD 2015', pub: 'simulating-human-visual-experience-in-stadiums-2015' },
+    ],
+  },
   'lost-city': {
     papers: [
       {

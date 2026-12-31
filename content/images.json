@@ -150,6 +150,80 @@
         "alt": "Close-up of green generated seating tiers with white gaps cut through them for the aisle openings.",
         "caption": "Aisle openings, cut into the generated bowl"
       }
+    ],
+    "seatview": [
+      {
+        "src": "SeatView/IMG/avalResults.jpg",
+        "id": "aval-results",
+        "alt": "Five stand sections drawn as blocks in two tiers above a green pitch strip, coloured from yellow through green to cyan by a-value, with a colour scale at right.",
+        "caption": "A-value: how much of the view the pitch fills"
+      },
+      {
+        "src": "SeatView/IMG/cvalResults.jpg",
+        "id": "cval-results",
+        "alt": "The same five stand sections coloured by c-value, the sight-line clearance over the head in front, with a colour scale at right.",
+        "caption": "C-value: clearance over the head in front"
+      },
+      {
+        "src": "SeatView/IMG/stadiumView.jpg",
+        "id": "stadium-view",
+        "alt": "Greyscale photograph from the stand looking across the pitch during a match, with spectators’ heads in the foreground.",
+        "caption": "The view being measured"
+      },
+      {
+        "src": "SeatView/IMG/simpleviewclip.svg",
+        "id": "view-frustum",
+        "alt": "Line drawing of a spectator’s eye point with a view frustum projected onto a grey pitch plane, the visible pitch shaded dark.",
+        "caption": "A view frustum, projected onto the pitch"
+      },
+      {
+        "src": "SeatView/IMG/spectatorobstructionclip.svg",
+        "id": "obstruction",
+        "alt": "The same frustum with a spectator’s head in front, projected onto the pitch as an occluded shape.",
+        "caption": "The heads in front, taken out of the view"
+      },
+      {
+        "src": "SeatView/IMG/staticviewconeclip.svg",
+        "id": "view-cone",
+        "alt": "The view drawn as an egg-shaped cone rather than a rectangle, with the visible pitch shaded inside it.",
+        "caption": "A more human view cone"
+      },
+      {
+        "src": "SeatView/IMG/fieldofview.svg",
+        "id": "field-of-view",
+        "alt": "Two outlines of human binocular vision: a wide static field and a narrower dynamic one, with 120 and 60 degree marks.",
+        "caption": "Static and dynamic fields of view"
+      },
+      {
+        "src": "SeatView/IMG/inverseCvalueCalculation.svg",
+        "id": "c-value-geometry",
+        "alt": "Diagram of rows of seats with the row direction, view vector, sight-line and c-value between heads marked.",
+        "caption": "The geometry behind c-value"
+      },
+      {
+        "src": "SeatView/IMG/spectatorTypes.svg",
+        "id": "spectator-types",
+        "alt": "Grid of seat points in black, red and blue, showing where c-value can and cannot be calculated.",
+        "caption": "Which seats can be measured"
+      },
+      {
+        "src": "SeatView/IMG/colorMesh.jpg",
+        "id": "color-mesh",
+        "alt": "A curved block of stand coloured from green to teal by view quality, with aisles as white gaps.",
+        "caption": "The coloured 3D mesh output"
+      },
+      {
+        "src": "SeatView/IMG/visiblePitchImagemap.jpg",
+        "id": "visible-pitch",
+        "alt": "Fans of small green marks, one for each seat, showing the visible pitch, with a magnified patch in one corner.",
+        "caption": "Visible pitch, seat by seat"
+      },
+      {
+        "src": "SeatView/IMG/screenCapture.jpg",
+        "id": "plugin-in-rhino",
+        "alt": "Screenshot of the plugin running inside Rhino: four viewports and a command panel.",
+        "caption": "The plugin in Rhino"
+      }
     ]
   }
 }

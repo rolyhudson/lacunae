@@ -396,6 +396,164 @@
         "caption": "Aisle openings, cut into the generated bowl",
         "animated": false
       }
+    ],
+    "seatview": [
+      {
+        "id": "aval-results",
+        "file": "aval-results.webp",
+        "w": 1400,
+        "h": 541,
+        "thumb": {
+          "file": "aval-results.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 24,
+        "alt": "Five stand sections drawn as blocks in two tiers above a green pitch strip, coloured from yellow through green to cyan by a-value, with a colour scale at right.",
+        "caption": "A-value: how much of the view the pitch fills",
+        "animated": false
+      },
+      {
+        "id": "cval-results",
+        "file": "cval-results.webp",
+        "w": 1200,
+        "h": 464,
+        "thumb": {
+          "file": "cval-results.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 22,
+        "alt": "The same five stand sections coloured by c-value, the sight-line clearance over the head in front, with a colour scale at right.",
+        "caption": "C-value: clearance over the head in front",
+        "animated": false
+      },
+      {
+        "id": "stadium-view",
+        "file": "stadium-view.webp",
+        "w": 724,
+        "h": 407,
+        "thumb": {
+          "file": "stadium-view.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 41,
+        "alt": "Greyscale photograph from the stand looking across the pitch during a match, with spectators’ heads in the foreground.",
+        "caption": "The view being measured",
+        "animated": false
+      },
+      {
+        "id": "view-frustum",
+        "file": "view-frustum.svg",
+        "w": 1200,
+        "h": 700,
+        "thumb": null,
+        "kb": 12,
+        "alt": "Line drawing of a spectator’s eye point with a view frustum projected onto a grey pitch plane, the visible pitch shaded dark.",
+        "caption": "A view frustum, projected onto the pitch",
+        "animated": false
+      },
+      {
+        "id": "obstruction",
+        "file": "obstruction.svg",
+        "w": 1200,
+        "h": 700,
+        "thumb": null,
+        "kb": 16,
+        "alt": "The same frustum with a spectator’s head in front, projected onto the pitch as an occluded shape.",
+        "caption": "The heads in front, taken out of the view",
+        "animated": false
+      },
+      {
+        "id": "view-cone",
+        "file": "view-cone.svg",
+        "w": 1200,
+        "h": 700,
+        "thumb": null,
+        "kb": 19,
+        "alt": "The view drawn as an egg-shaped cone rather than a rectangle, with the visible pitch shaded inside it.",
+        "caption": "A more human view cone",
+        "animated": false
+      },
+      {
+        "id": "field-of-view",
+        "file": "field-of-view.svg",
+        "w": 1200,
+        "h": 700,
+        "thumb": null,
+        "kb": 12,
+        "alt": "Two outlines of human binocular vision: a wide static field and a narrower dynamic one, with 120 and 60 degree marks.",
+        "caption": "Static and dynamic fields of view",
+        "animated": false
+      },
+      {
+        "id": "c-value-geometry",
+        "file": "c-value-geometry.svg",
+        "w": 1200,
+        "h": 700,
+        "thumb": null,
+        "kb": 9,
+        "alt": "Diagram of rows of seats with the row direction, view vector, sight-line and c-value between heads marked.",
+        "caption": "The geometry behind c-value",
+        "animated": false
+      },
+      {
+        "id": "spectator-types",
+        "file": "spectator-types.svg",
+        "w": 1200,
+        "h": 700,
+        "thumb": null,
+        "kb": 174,
+        "alt": "Grid of seat points in black, red and blue, showing where c-value can and cannot be calculated.",
+        "caption": "Which seats can be measured",
+        "animated": false
+      },
+      {
+        "id": "color-mesh",
+        "file": "color-mesh.webp",
+        "w": 913,
+        "h": 371,
+        "thumb": {
+          "file": "color-mesh.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 16,
+        "alt": "A curved block of stand coloured from green to teal by view quality, with aisles as white gaps.",
+        "caption": "The coloured 3D mesh output",
+        "animated": false
+      },
+      {
+        "id": "visible-pitch",
+        "file": "visible-pitch.webp",
+        "w": 724,
+        "h": 728,
+        "thumb": {
+          "file": "visible-pitch.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 166,
+        "alt": "Fans of small green marks, one for each seat, showing the visible pitch, with a magnified patch in one corner.",
+        "caption": "Visible pitch, seat by seat",
+        "animated": false
+      },
+      {
+        "id": "plugin-in-rhino",
+        "file": "plugin-in-rhino.webp",
+        "w": 724,
+        "h": 407,
+        "thumb": {
+          "file": "plugin-in-rhino.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 44,
+        "alt": "Screenshot of the plugin running inside Rhino: four viewports and a command panel.",
+        "caption": "The plugin in Rhino",
+        "animated": false
+      }
     ]
   }
 }
