@@ -176,6 +176,19 @@ export default function ProjectPage() {
 
         {images.length > 0 && <Gallery slug={p.slug} images={images} />}
 
+        {copy.links && copy.links.length > 0 && (
+          <section aria-labelledby="h-get">
+            <h2 id="h-get" className="eyebrow">Get it</h2>
+            <ul className="papers">
+              {copy.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} rel="noreferrer">{l.label} &#8599;</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {copy.embeds && copy.embeds.length > 0 && (
           <section aria-labelledby="h-emb">
             <h2 id="h-emb" className="eyebrow">{copy.embeds.every((e) => e.kind === 'youtube') ? 'Films' : 'Models'}</h2>

@@ -118,6 +118,38 @@
         "alt": "The physical model from above: an oval pitch ringed by a scalloped stand, with masts and trees on a teal base.",
         "caption": "The model in plan"
       }
+    ],
+    "toro": [
+      {
+        "src": "TORO/IMG/aValueMesh.jpg",
+        "id": "avalue-mesh",
+        "alt": "Aerial view of a rounded stadium bowl in three tiers, coloured from blue to red by how much of the pitch each seat sees.",
+        "caption": "View quality across every seat"
+      },
+      {
+        "src": "TORO/IMG/bowl types.jpg",
+        "id": "bowl-types",
+        "alt": "Four bowl layouts from one definition: a rounded rectangle, a larger rounded rectangle, a four-sided bowl split into corner pieces, and a circle.",
+        "caption": "One definition, four bowl types"
+      },
+      {
+        "src": "TORO/IMG/aval.jpg",
+        "id": "a-value",
+        "alt": "Two line diagrams of spectators’ heads in rows, each with an egg-shaped view cone, showing how much of the cone the pitch fills and how much the heads in front block.",
+        "caption": "What the a-value measures"
+      },
+      {
+        "src": "TORO/IMG/curvedScreen.jpg",
+        "id": "curved-screen",
+        "alt": "A curved block of stacked seating rows coloured from orange to blue, beside the Grasshopper canvas that generated it.",
+        "caption": "The result mesh, beside the Grasshopper definition"
+      },
+      {
+        "src": "TORO/IMG/vomitories.jpg",
+        "id": "vomitories",
+        "alt": "Close-up of green generated seating tiers with white gaps cut through them for the aisle openings.",
+        "caption": "Aisle openings, cut into the generated bowl"
+      }
     ]
   }
 }

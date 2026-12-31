@@ -46,6 +46,8 @@ export interface PageCopy {
   embeds?: { kind: 'sketchfab' | 'youtube'; id: string; title: string }[]
   papers?: PagePaper[]
   /** team members or practices credited with a link (kept by Roly's call; both links checked live in 2.5) */
+  /** where to get the thing: downloads and write-ups (rendered as "Get it") */
+  links?: { label: string; href: string }[]
   credits?: { name: string; role: string; href: string }[]
 }
 
@@ -86,6 +88,17 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     embeds: [
       { kind: 'youtube', id: '_lUDrvpDAT8', title: 'Forest Green Rovers stadium, film 1' },
       { kind: 'youtube', id: 'IIA9w92Pyuk', title: 'Forest Green Rovers stadium, film 2' },
+    ],
+  },
+  toro: {
+    // No lede: the consequence line is the lede. Links, papers and images cleared by Roly 2026-12-31.
+    links: [
+      { label: 'Download from Food4Rhino', href: 'https://www.food4rhino.com/app/toro' },
+      { label: 'Details on Grasshopper3d', href: 'https://www.grasshopper3d.com/profiles/blogs/toro-plugin-for-stadium-auditorium-design-and-analysis' },
+    ],
+    papers: [
+      { title: 'Simulating human visual experience in stadiums', venue: 'Hudson, Westlake \u00b7 SimAUD 2015', pub: 'simulating-human-visual-experience-in-stadiums-2015' },
+      { title: 'New metrics for view quality in spectator seating facilities in sports venues', venue: 'Hudson, Westlake \u00b7 Pan Stadia Journal, 2013', pub: 'new-metrics-for-view-quality-in-2013' },
     ],
   },
   'lost-city': {
