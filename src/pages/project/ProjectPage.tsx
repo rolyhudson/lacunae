@@ -178,7 +178,7 @@ export default function ProjectPage() {
 
         {copy.embeds && copy.embeds.length > 0 && (
           <section aria-labelledby="h-emb">
-            <h2 id="h-emb" className="eyebrow">Models</h2>
+            <h2 id="h-emb" className="eyebrow">{copy.embeds.every((e) => e.kind === 'youtube') ? 'Films' : 'Models'}</h2>
             <div className="embeds">
               {copy.embeds.map((e) => (
                 <Embed key={e.id} kind={e.kind} id={e.id} title={e.title} />
@@ -199,6 +199,19 @@ export default function ProjectPage() {
                     <span>{q.title}</span>
                   )}{' '}
                   <span className="mono grey">{q.venue} &middot; {q.hosted ? 'PDF' : 'at the publisher \u2197'}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {copy.credits && copy.credits.length > 0 && (
+          <section aria-labelledby="h-cred">
+            <h2 id="h-cred" className="eyebrow">Team</h2>
+            <ul className="papers">
+              {copy.credits.map((c) => (
+                <li key={c.name}>
+                  <a href={c.href} rel="noreferrer">{c.name}</a> <span className="mono grey">{c.role} &#8599;</span>
                 </li>
               ))}
             </ul>

@@ -137,6 +137,188 @@
         "caption": "Façade and roof as one surface",
         "animated": false
       }
+    ],
+    "forest-green-rovers": [
+      {
+        "id": "eastview",
+        "file": "eastview.webp",
+        "w": 1320,
+        "h": 890,
+        "thumb": {
+          "file": "eastview.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 124,
+        "alt": "Physical model of the stadium seen from the east: a pale timber canopy over the stand, held by white masts and cables, with scalloped openings along the base and a teal landform around the pitch.",
+        "caption": "The model from the east",
+        "animated": false
+      },
+      {
+        "id": "landscape-crater-concept",
+        "file": "landscape-crater-concept.webp",
+        "w": 550,
+        "h": 428,
+        "thumb": {
+          "file": "landscape-crater-concept.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 103,
+        "alt": "Coloured-pencil sketch of a crater-shaped bowl set into green hills, with a river winding past below.",
+        "caption": "Concept: the stadium as a crater in the landscape",
+        "animated": false
+      },
+      {
+        "id": "crater-concept",
+        "file": "crater-concept.webp",
+        "w": 1600,
+        "h": 886,
+        "thumb": {
+          "file": "crater-concept.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 10,
+        "alt": "Grey rendering of a rippled, crater-like depression in a flat surface, the form the bowl grows from.",
+        "caption": "The crater form, studied as a surface",
+        "animated": false
+      },
+      {
+        "id": "east-with-sun",
+        "file": "east-with-sun.webp",
+        "w": 1275,
+        "h": 666,
+        "thumb": {
+          "file": "east-with-sun.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 57,
+        "alt": "The physical model in low profile under a blue sky: masts and cables lift a timber roof above the scalloped base.",
+        "caption": "East elevation of the model",
+        "animated": false
+      },
+      {
+        "id": "stadium-systems1",
+        "file": "stadium-systems1.webp",
+        "w": 1600,
+        "h": 1112,
+        "thumb": {
+          "file": "stadium-systems1.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 170,
+        "alt": "Aerial view of the digital model: a green pitch inside a stepped bowl, with curved screens and masts around the rim, drawn over the site plan.",
+        "caption": "The stadium in its site",
+        "animated": false
+      },
+      {
+        "id": "view-quality-analysis",
+        "file": "view-quality-analysis.webp",
+        "w": 1600,
+        "h": 1119,
+        "thumb": {
+          "file": "view-quality-analysis.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 81,
+        "alt": "Two colour maps of the seating bowl, one for sightline clearance and one for how much of the view is filled by the pitch, with a diagram explaining both measures.",
+        "caption": "View quality, seat by seat",
+        "animated": false
+      },
+      {
+        "id": "long-section-a",
+        "file": "long-section-a.webp",
+        "w": 1600,
+        "h": 712,
+        "thumb": {
+          "file": "long-section-a.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 113,
+        "alt": "Line drawing of a long section: a curved roof on masts and cables over a packed stand.",
+        "caption": "Long section",
+        "animated": false
+      },
+      {
+        "id": "pool",
+        "file": "pool.webp",
+        "w": 1600,
+        "h": 740,
+        "thumb": {
+          "file": "pool.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 78,
+        "alt": "Watercolour of a swimming pool beneath a glazed, rippling wall that looks onto green hills, with people at the water’s edge.",
+        "caption": "Concept: the pool",
+        "animated": false
+      },
+      {
+        "id": "exhibition",
+        "file": "exhibition.webp",
+        "w": 1600,
+        "h": 887,
+        "thumb": {
+          "file": "exhibition.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 136,
+        "alt": "Watercolour of a covered concourse with red and teal masts and two electric cars parked among visitors.",
+        "caption": "Concept: the exhibition concourse",
+        "animated": false
+      },
+      {
+        "id": "sustainable-utility-infrastructure",
+        "file": "sustainable-utility-infrastructure.webp",
+        "w": 1600,
+        "h": 879,
+        "thumb": {
+          "file": "sustainable-utility-infrastructure.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 64,
+        "alt": "Flow diagram linking the pitch, stadium buildings, pool and park to solar, wind, heat, water and waste systems.",
+        "caption": "Energy, water and waste, as one system",
+        "animated": false
+      },
+      {
+        "id": "stadium-systems2",
+        "file": "stadium-systems2.webp",
+        "w": 1600,
+        "h": 1131,
+        "thumb": {
+          "file": "stadium-systems2.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 136,
+        "alt": "Cutaway aerial view of the digital model, showing the bowl, roof masts and surrounding service structures.",
+        "caption": "The stadium’s systems",
+        "animated": false
+      },
+      {
+        "id": "modelplan",
+        "file": "modelplan.webp",
+        "w": 1600,
+        "h": 836,
+        "thumb": {
+          "file": "modelplan.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 79,
+        "alt": "The physical model from above: an oval pitch ringed by a scalloped stand, with masts and trees on a teal base.",
+        "caption": "The model in plan",
+        "animated": false
+      }
     ]
   }
 }

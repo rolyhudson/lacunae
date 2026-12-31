@@ -45,6 +45,8 @@ export interface PageCopy {
   widget?: 'bowl'
   embeds?: { kind: 'sketchfab' | 'youtube'; id: string; title: string }[]
   papers?: PagePaper[]
+  /** team members or practices credited with a link (kept by Roly's call; both links checked live in 2.5) */
+  credits?: { name: string; role: string; href: string }[]
 }
 
 export const PAGE_COPY: Record<string, PageCopy> = {
@@ -71,6 +73,19 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       { title: 'Aviva Stadium: a case study in integrated parametric design', venue: 'Hudson, Shepherd, Hines \u00b7 International Journal of Architectural Computing 9(2), 2011', pub: 'aviva-stadium-a-case-study-in-2011' },
       { title: 'Aviva Stadium: a parametric success', venue: 'Shepherd, Hudson, Hines \u00b7 International Journal of Architectural Computing 9(2), 2011', pub: 'aviva-stadium-a-parametric-success-2011' },
       { title: 'Lansdowne Road Stadium', venue: 'Hudson \u00b7 PhD thesis, chapter 5', file: 'Lansdowne Road Stadium Chapter from RHudsonEThesis-5.pdf' },
+    ],
+  },
+  'forest-green-rovers': {
+    // Lede approved by Roly 2026-12-31, for the 5.4 pass like the rest of this copy. No heading or consequence line yet.
+    lede: 'A stadium treated as a landform: a crater-shaped bowl in the Gloucestershire hills, with the roof lifted on masts and the floodlights aimed to keep the sky dark.',
+    credits: [
+      { name: 'Richard Kroeker Design', role: 'Design team', href: 'https://www.richardkroekerdesign.com' },
+      { name: 'Archineers (Trevor Butler)', role: 'Design team', href: 'https://www.archineers.com' },
+    ],
+    // Two of the six legacy videos, chosen by Roly 2026-12-31.
+    embeds: [
+      { kind: 'youtube', id: '_lUDrvpDAT8', title: 'Forest Green Rovers stadium, film 1' },
+      { kind: 'youtube', id: 'IIA9w92Pyuk', title: 'Forest Green Rovers stadium, film 2' },
     ],
   },
   'lost-city': {

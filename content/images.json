@@ -56,6 +56,68 @@
         "alt": "The finished façade sweeping up into the roof against a pale sky.",
         "caption": "Façade and roof as one surface"
       }
+    ],
+    "forest-green-rovers": [
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Eastview.jpg",
+        "alt": "Physical model of the stadium seen from the east: a pale timber canopy over the stand, held by white masts and cables, with scalloped openings along the base and a teal landform around the pitch.",
+        "caption": "The model from the east"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Landscape Crater Concept.jpg",
+        "alt": "Coloured-pencil sketch of a crater-shaped bowl set into green hills, with a river winding past below.",
+        "caption": "Concept: the stadium as a crater in the landscape"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Crater Concept.jpg",
+        "alt": "Grey rendering of a rippled, crater-like depression in a flat surface, the form the bowl grows from.",
+        "caption": "The crater form, studied as a surface"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/East with sun.jpg",
+        "alt": "The physical model in low profile under a blue sky: masts and cables lift a timber roof above the scalloped base.",
+        "caption": "East elevation of the model"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Stadium_systems1.jpg",
+        "alt": "Aerial view of the digital model: a green pitch inside a stepped bowl, with curved screens and masts around the rim, drawn over the site plan.",
+        "caption": "The stadium in its site"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/View_Quality_Analysis.jpg",
+        "alt": "Two colour maps of the seating bowl, one for sightline clearance and one for how much of the view is filled by the pitch, with a diagram explaining both measures.",
+        "caption": "View quality, seat by seat"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/long_section_A.jpg",
+        "alt": "Line drawing of a long section: a curved roof on masts and cables over a packed stand.",
+        "caption": "Long section"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Pool.jpg",
+        "alt": "Watercolour of a swimming pool beneath a glazed, rippling wall that looks onto green hills, with people at the water’s edge.",
+        "caption": "Concept: the pool"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Exhibition.jpg",
+        "alt": "Watercolour of a covered concourse with red and teal masts and two electric cars parked among visitors.",
+        "caption": "Concept: the exhibition concourse"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Sustainable_Utility_Infrastructure.jpg",
+        "alt": "Flow diagram linking the pitch, stadium buildings, pool and park to solar, wind, heat, water and waste systems.",
+        "caption": "Energy, water and waste, as one system"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/Stadium_systems2.jpg",
+        "alt": "Cutaway aerial view of the digital model, showing the bowl, roof masts and surrounding service structures.",
+        "caption": "The stadium’s systems"
+      },
+      {
+        "src": "Forest Green Rovers Stadium/IMG/modelplan.jpg",
+        "alt": "The physical model from above: an oval pitch ringed by a scalloped stand, with masts and trees on a teal base.",
+        "caption": "The model in plan"
+      }
     ]
   }
 }
