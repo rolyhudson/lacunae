@@ -224,6 +224,80 @@
         "alt": "Screenshot of the plugin running inside Rhino: four viewports and a command panel.",
         "caption": "The plugin in Rhino"
       }
+    ],
+    "stadium-tools": [
+      {
+        "src": "Stadium Seating Design Tool/IMG/cvalue_analyis.svg",
+        "id": "cvalue-analysis",
+        "alt": "A curved block of stand coloured from red through yellow and green to blue by c-value, with a table of values for two rows laid over it.",
+        "caption": "C-value across a block of seats"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/bowl_types.svg",
+        "id": "bowl-types",
+        "alt": "Line plans of seven stadium bowl layouts: rounded rectangles, split stands, a circle and an oval.",
+        "caption": "The bowl layouts the tool handles"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/seating_blocks.svg",
+        "id": "seating-blocks",
+        "alt": "Plan of a curved stand in green seat blocks, with gangways and aisle openings cutting through it.",
+        "caption": "Seating blocks, gangways and vomitories"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/cvalue.svg",
+        "id": "cvalue-section",
+        "alt": "Section through raked seating showing the sight-line from a focal point, with eye position, row width and c-value marked.",
+        "caption": "The sight-line section behind c-value"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/tier_transition.svg",
+        "id": "tier-transition",
+        "alt": "Dimensioned section where one tier of seating steps up to the next, with eye levels, set-outs and row numbers labelled.",
+        "caption": "Where one tier meets the next"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/sightlines_from_superriser.svg",
+        "id": "sightlines",
+        "alt": "Two sections of raked seating comparing sight-lines parallel to the rake with sight-lines from an offset focal point.",
+        "caption": "Two ways to aim the sight-lines"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/vomitory_configs.svg",
+        "id": "vomitory-configs",
+        "alt": "Six axonometric panels showing how a gangway, vomitory, super-riser and wheelchair platform combine.",
+        "caption": "Six ways an aisle and a vomitory meet"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/struct_vomitory_block_relationships.svg",
+        "id": "blocks",
+        "alt": "Plan of a curved stand in numbered blocks with the raker beams and vomitory positions marked.",
+        "caption": "Blocks, rakers and vomitories"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/rules_at_boundaries.svg",
+        "id": "boundary-rules",
+        "alt": "Two dimensioned sections of the front of a stand, one with a barrier, showing gradient rules at the pitch boundary.",
+        "caption": "Rules at the pitch boundary"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/system_overview.svg",
+        "id": "system-overview",
+        "alt": "Flow diagram of the tool’s steps, from pitch boundary and seating bowl section to colour analysis, seat counts, tunnels and seat models.",
+        "caption": "How the tool is built, step by step"
+      },
+      {
+        "src": "Stadium Seating Design Tool/IMG/spectator_sim.svg",
+        "id": "spectator-sim",
+        "alt": "Perspective line drawing of rows of simulated spectators in a raked stand.",
+        "caption": "Simulated spectators, row on row"
+      },
+      {
+        "src": "Hockey Rink Tool/IMG/hockeyrink.jpg",
+        "id": "hockey-rink",
+        "alt": "Screenshot of a Revit plugin with a dialog of bowl parameters beside a three-dimensional arena seating bowl.",
+        "caption": "The same idea as a Revit plugin"
+      }
     ]
   }
 }

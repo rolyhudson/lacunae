@@ -108,6 +108,16 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       { title: 'Simulating human visual experience in stadiums', venue: 'Hudson, Westlake \u00b7 SimAUD 2015', pub: 'simulating-human-visual-experience-in-stadiums-2015' },
     ],
   },
+  'stadium-tools': {
+    // No lede: the consequence line is the lede. Set, images and thesis hosting approved by Roly 2026-12-31.
+    // Voucher and Dalhousie sentence dropped by Roly; stadiumcomp left out (not his).
+    body: [
+      'The rules came from a panel of expert stadium designers: formal regulations and informal personal methods, written down once and run as a parametric model in Generative Components.',
+    ],
+    papers: [
+      { title: 'Stadium seating bowl modeller', venue: 'Hudson \u00b7 PhD thesis, chapter 5', file: 'StadiumSeating Bowl Modeller Chapter from RHudsonEThesis-5.pdf' },
+    ],
+  },
   'lost-city': {
     papers: [
       {

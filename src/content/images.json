@@ -554,6 +554,144 @@
         "caption": "The plugin in Rhino",
         "animated": false
       }
+    ],
+    "stadium-tools": [
+      {
+        "id": "cvalue-analysis",
+        "file": "cvalue-analysis.svg",
+        "w": 452,
+        "h": 212,
+        "thumb": null,
+        "kb": 319,
+        "alt": "A curved block of stand coloured from red through yellow and green to blue by c-value, with a table of values for two rows laid over it.",
+        "caption": "C-value across a block of seats",
+        "animated": false
+      },
+      {
+        "id": "bowl-types",
+        "file": "bowl-types.svg",
+        "w": 390,
+        "h": 105,
+        "thumb": null,
+        "kb": 42,
+        "alt": "Line plans of seven stadium bowl layouts: rounded rectangles, split stands, a circle and an oval.",
+        "caption": "The bowl layouts the tool handles",
+        "animated": false
+      },
+      {
+        "id": "seating-blocks",
+        "file": "seating-blocks.svg",
+        "w": 439,
+        "h": 218,
+        "thumb": null,
+        "kb": 1329,
+        "alt": "Plan of a curved stand in green seat blocks, with gangways and aisle openings cutting through it.",
+        "caption": "Seating blocks, gangways and vomitories",
+        "animated": false
+      },
+      {
+        "id": "cvalue-section",
+        "file": "cvalue-section.svg",
+        "w": 425,
+        "h": 190,
+        "thumb": null,
+        "kb": 23,
+        "alt": "Section through raked seating showing the sight-line from a focal point, with eye position, row width and c-value marked.",
+        "caption": "The sight-line section behind c-value",
+        "animated": false
+      },
+      {
+        "id": "tier-transition",
+        "file": "tier-transition.svg",
+        "w": 425,
+        "h": 313,
+        "thumb": null,
+        "kb": 29,
+        "alt": "Dimensioned section where one tier of seating steps up to the next, with eye levels, set-outs and row numbers labelled.",
+        "caption": "Where one tier meets the next",
+        "animated": false
+      },
+      {
+        "id": "sightlines",
+        "file": "sightlines.svg",
+        "w": 425,
+        "h": 251,
+        "thumb": null,
+        "kb": 40,
+        "alt": "Two sections of raked seating comparing sight-lines parallel to the rake with sight-lines from an offset focal point.",
+        "caption": "Two ways to aim the sight-lines",
+        "animated": false
+      },
+      {
+        "id": "vomitory-configs",
+        "file": "vomitory-configs.svg",
+        "w": 451,
+        "h": 267,
+        "thumb": null,
+        "kb": 450,
+        "alt": "Six axonometric panels showing how a gangway, vomitory, super-riser and wheelchair platform combine.",
+        "caption": "Six ways an aisle and a vomitory meet",
+        "animated": false
+      },
+      {
+        "id": "blocks",
+        "file": "blocks.svg",
+        "w": 405,
+        "h": 256,
+        "thumb": null,
+        "kb": 179,
+        "alt": "Plan of a curved stand in numbered blocks with the raker beams and vomitory positions marked.",
+        "caption": "Blocks, rakers and vomitories",
+        "animated": false
+      },
+      {
+        "id": "boundary-rules",
+        "file": "boundary-rules.svg",
+        "w": 425,
+        "h": 361,
+        "thumb": null,
+        "kb": 35,
+        "alt": "Two dimensioned sections of the front of a stand, one with a barrier, showing gradient rules at the pitch boundary.",
+        "caption": "Rules at the pitch boundary",
+        "animated": false
+      },
+      {
+        "id": "system-overview",
+        "file": "system-overview.svg",
+        "w": 592,
+        "h": 306,
+        "thumb": null,
+        "kb": 11,
+        "alt": "Flow diagram of the tool’s steps, from pitch boundary and seating bowl section to colour analysis, seat counts, tunnels and seat models.",
+        "caption": "How the tool is built, step by step",
+        "animated": false
+      },
+      {
+        "id": "spectator-sim",
+        "file": "spectator-sim.svg",
+        "w": 393,
+        "h": 204,
+        "thumb": null,
+        "kb": 568,
+        "alt": "Perspective line drawing of rows of simulated spectators in a raked stand.",
+        "caption": "Simulated spectators, row on row",
+        "animated": false
+      },
+      {
+        "id": "hockey-rink",
+        "file": "hockey-rink.webp",
+        "w": 720,
+        "h": 405,
+        "thumb": {
+          "file": "hockey-rink.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 62,
+        "alt": "Screenshot of a Revit plugin with a dialog of bowl parameters beside a three-dimensional arena seating bowl.",
+        "caption": "The same idea as a Revit plugin",
+        "animated": false
+      }
     ]
   }
 }
