@@ -13,6 +13,9 @@ import sg50Poster from '../../public/models/sg50/steps.poster.webp?url'
 import lansdowneHeader from '../../public/models/lansdowne-road/panels.json'
 import lansdowneBin from '../../public/models/lansdowne-road/panels.bin?url'
 import lansdownePoster from '../../public/models/lansdowne-road/panels.poster.webp?url'
+import columnsHeader from '../../public/models/hotel-columns/panels.json'
+import columnsBin from '../../public/models/hotel-columns/panels.bin?url'
+import columnsPoster from '../../public/models/hotel-columns/panels.poster.webp?url'
 
 export interface PageModel {
   /** a line model, or the step model (SG50, 4.4): then the page shows the step panel instead of a caption */
@@ -128,6 +131,17 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     ],
   },
   // Approved consequence headings (round 2d, 2026-12-22). Their interactive heroes arrive with 4.4 and 4.5a.
+  'hotel-columns': {
+    // Model-led, on the Lansdowne Road stage (Roly 2027-01-01). No lede: the consequence line is the lede. Body line paraphrases the legacy description, for the 5.4 pass. The mesh is drawn as its face edges.
+    body: ['Cast-in-place formwork for a hotel lobby in South-East Asia. A 2D Penrose tiling was mapped onto a structurally form-found surface, and a recursive subdivision split any panel that strayed too far from it.'],
+    model: {
+      header: columnsHeader as LinesHeader,
+      bin: columnsBin,
+      poster: columnsPoster,
+      label: 'Wire drawing of three column surfaces, each a mesh of thin triangles that is finer where the surface curves, one with a large arched opening.',
+      caption: 'The column surfaces, as the triangles that became formwork',
+    },
+  },
   'singapore-domes': {
     // No lede: the consequence line is the lede. Credit, chapter and image set approved by Roly 2027-01-01; names as used at the time (Cool Dry, Cool Moist).
     credits: [{ name: 'Chris Williams', role: 'Geometric basis: the single-equation form \u00b7 supervisor, University of Bath' }],

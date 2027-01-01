@@ -430,6 +430,26 @@
         "alt": "The same surface ribbed in the other direction.",
         "caption": "Longitudinal ribs"
       }
+    ],
+    "hotel-columns": [
+      {
+        "src": "Hotel Columns/IMG/geometric_data_extraction.jpg",
+        "id": "panel-sheet",
+        "alt": "A sheet of about three hundred numbered cells, each holding one thin triangle outlined on white: every panel laid flat.",
+        "caption": "Every panel, laid flat and numbered"
+      },
+      {
+        "src": "Hotel Columns/IMG/geometric_data_extraction (2).jpg",
+        "id": "panel-detail",
+        "alt": "Twelve numbered cells in a grid, each with a single thin triangle at a different angle and size.",
+        "caption": "Each panel, one triangle"
+      },
+      {
+        "src": "Hotel Columns/IMG/numeric_data_extraction.jpg",
+        "id": "panel-data",
+        "alt": "A spreadsheet listing, for panels 0, 1 and 2, the 2D and 3D coordinates of each corner.",
+        "caption": "Then the numbers: 2D and 3D corners for each"
+      }
     ]
   }
 }

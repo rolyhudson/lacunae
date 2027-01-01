@@ -953,6 +953,53 @@
         "caption": "Longitudinal ribs",
         "animated": false
       }
+    ],
+    "hotel-columns": [
+      {
+        "id": "panel-sheet",
+        "file": "panel-sheet.webp",
+        "w": 724,
+        "h": 674,
+        "thumb": {
+          "file": "panel-sheet.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 48,
+        "alt": "A sheet of about three hundred numbered cells, each holding one thin triangle outlined on white: every panel laid flat.",
+        "caption": "Every panel, laid flat and numbered",
+        "animated": false
+      },
+      {
+        "id": "panel-detail",
+        "file": "panel-detail.webp",
+        "w": 724,
+        "h": 535,
+        "thumb": {
+          "file": "panel-detail.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 11,
+        "alt": "Twelve numbered cells in a grid, each with a single thin triangle at a different angle and size.",
+        "caption": "Each panel, one triangle",
+        "animated": false
+      },
+      {
+        "id": "panel-data",
+        "file": "panel-data.webp",
+        "w": 724,
+        "h": 420,
+        "thumb": {
+          "file": "panel-data.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 34,
+        "alt": "A spreadsheet listing, for panels 0, 1 and 2, the 2D and 3D coordinates of each corner.",
+        "caption": "Then the numbers: 2D and 3D corners for each",
+        "animated": false
+      }
     ]
   }
 }

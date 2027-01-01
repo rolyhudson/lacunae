@@ -1,4 +1,5 @@
 // Converts a legacy line model (`var coords=[x,y,z, x,y,z, ...]`, one segment per 6 numbers,
+// or a three.js JSON mesh, drawn as its face edges,
 // Z-up CAD millimetres) into a compact binary plus a small JSON header for src/viewer.
 //
 //   LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name>
@@ -21,9 +22,35 @@ if (!SRC || !file || !outDir || !name) {
 }
 
 const text = readFileSync(join(SRC, file), 'utf8')
-const m = text.match(/var\s+coords\s*=\s*\[([\s\S]*?)\]/)
-if (!m) throw new Error(`no coords array in ${file}`)
-const raw = m[1].split(',').map(Number).filter(Number.isFinite)
+// Two inputs: a legacy line file (`var coords=[...]`), or a three.js JSON (format 3) triangle/quad mesh,
+// which is drawn as its face edges (so the line viewer and poster serve it: Hotel Columns).
+let raw
+if (/^\s*\{/.test(text)) {
+  const mesh = JSON.parse(text)
+  const V = mesh.vertices
+  const F = mesh.faces
+  raw = []
+  const edge = (p, q) => raw.push(V[p * 3], V[p * 3 + 1], V[p * 3 + 2], V[q * 3], V[q * 3 + 1], V[q * 3 + 2])
+  for (let i = 0; i < F.length; ) {
+    const t = F[i++]
+    const quad = t & 1
+    const n = quad ? 4 : 3
+    const ids = F.slice(i, i + n)
+    i += n
+    if (t & 2) i++ // material
+    if (t & 4) i++ // face uv
+    if (t & 8) i += n // vertex uvs
+    if (t & 16) i++ // face normal
+    if (t & 32) i += n // vertex normals
+    if (t & 64) i++ // face colour
+    if (t & 128) i += n // vertex colours
+    for (let k = 0; k < n; k++) edge(ids[k], ids[(k + 1) % n])
+  }
+} else {
+  const m = text.match(/var\s+coords\s*=\s*\[([\s\S]*?)\]/)
+  if (!m) throw new Error(`no coords array in ${file}`)
+  raw = m[1].split(',').map(Number).filter(Number.isFinite)
+}
 const nums = raw.slice(0, raw.length - (raw.length % 6)) // whole segments only
 
 // Weld vertices at 1 mm, in source units (mm), before any transform.
