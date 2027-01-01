@@ -9,27 +9,27 @@
   "indexOffset": 3488,
   "min": [
     -9.329,
-    -12.754,
-    -2.622
+    -2.622,
+    -12.754
   ],
   "max": [
     9.329,
-    12.754,
-    2.622
+    2.622,
+    12.754
   ],
   "radius": 16.018,
   "precisionMm": 0.2,
   "bytes": 9440,
   "view": {
-    "azimuth": 30,
-    "elevation": 24,
+    "azimuth": 25,
+    "elevation": 3,
     "fov": 35,
     "aspect": 1.7777777777777777,
-    "fit": 0.85,
+    "fit": 0.495,
     "target": [
-      0.56,
-      1.13,
-      -0.9
+      -3.1,
+      0.33,
+      1.42
     ]
   },
   "poster": "panels.poster.webp"

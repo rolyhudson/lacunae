@@ -138,7 +138,7 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       header: columnsHeader as LinesHeader,
       bin: columnsBin,
       poster: columnsPoster,
-      label: 'Wire drawing of three column surfaces, each a mesh of thin triangles that is finer where the surface curves, one with a large arched opening.',
+      label: 'Wire drawing of three columns at eye level, each narrow at its base and flaring towards the top, drawn as a mesh of thin triangles.',
       caption: 'The column surfaces, as the triangles that became formwork',
     },
   },

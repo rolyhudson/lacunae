@@ -2,7 +2,7 @@
 // or a three.js JSON mesh, drawn as its face edges,
 // Z-up CAD millimetres) into a compact binary plus a small JSON header for src/viewer.
 //
-//   LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name>
+//   LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name> [--up-y]
 //
 // Reads from LACUNAE_SRC (never modified). Writes <out-dir>/<name>.bin and <name>.json.
 // Output is Y-up metres centred on the model's bounding box: (x, z, -y) / 1000.
@@ -14,10 +14,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
-const [file, outDir, name] = process.argv.slice(2)
+const [file, outDir, name, ...flags] = process.argv.slice(2)
+const upY = flags.includes('--up-y') // the source is already Y-up (Hotel Columns); default is Z-up CAD
 const SRC = process.env.LACUNAE_SRC
 if (!SRC || !file || !outDir || !name) {
-  console.error('Usage: LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name>')
+  console.error('Usage: LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name> [--up-y]')
   process.exit(1)
 }
 
@@ -87,7 +88,7 @@ const pos = new Float64Array(verts.length)
 const lo = [Infinity, Infinity, Infinity]
 const hi = [-Infinity, -Infinity, -Infinity]
 for (let v = 0; v < n; v++) {
-  const p = [verts[v * 3] / 1000, verts[v * 3 + 2] / 1000, -verts[v * 3 + 1] / 1000]
+  const p = upY ? [verts[v * 3] / 1000, verts[v * 3 + 1] / 1000, verts[v * 3 + 2] / 1000] : [verts[v * 3] / 1000, verts[v * 3 + 2] / 1000, -verts[v * 3 + 1] / 1000]
   for (let a = 0; a < 3; a++) {
     pos[v * 3 + a] = p[a]
     lo[a] = Math.min(lo[a], p[a])
