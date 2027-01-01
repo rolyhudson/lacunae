@@ -81,7 +81,9 @@ for (const [slug, list] of Object.entries(curation.pages)) {
       errors.push(`${slug}: source image not found: ${img.src}`)
       continue
     }
-    const isSvg = /\.svg$/i.test(img.src)
+    // An SVG that only wraps a linked raster (Illustrator export, <image href="x.jpeg">) cannot load its file when used as an <img>, so it is rasterised like a photo.
+    const wrapsRaster = /\.svg$/i.test(img.src) && /<image\b[^>]*href="(?!data:)/i.test(await readFile(from, 'utf8'))
+    const isSvg = /\.svg$/i.test(img.src) && !wrapsRaster
     const fullName = isSvg ? `${id}.svg` : `${id}.webp`
     const thumbName = `${id}.thumb.webp`
     const prev = manifest[slug]?.find((e) => e.id === id)
@@ -110,8 +112,8 @@ for (const [slug, list] of Object.entries(curation.pages)) {
           .composite(bufs.map((input, i) => ({ input, left: (i % 2) * (cw + gap), top: Math.floor(i / 2) * (ch + gap) })))
           .png().toBuffer()
       }
-      const base = sharp(input, { animated: false }).rotate()
-      const meta = await sharp(input).metadata()
+      const base = sharp(input, { animated: false, ...(wrapsRaster ? { density: 192 } : {}) }).rotate()
+      const meta = await sharp(input, wrapsRaster ? { density: 192 } : {}).metadata()
       const full = await base.clone().resize({ width: FULL.px, height: FULL.px, fit: 'inside', withoutEnlargement: true }).webp({ quality: FULL.quality }).toFile(join(outDir, fullName))
       const thumb = await base.clone().resize({ width: THUMB.w, height: THUMB.h, fit: 'cover', withoutEnlargement: true }).webp({ quality: THUMB.quality }).toFile(join(outDir, thumbName))
       e = {

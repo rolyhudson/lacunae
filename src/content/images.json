@@ -1019,11 +1019,15 @@
       },
       {
         "id": "bef79ac2",
-        "file": "bef79ac2.svg",
-        "w": 842,
-        "h": 595,
-        "thumb": null,
-        "kb": 1,
+        "file": "bef79ac2.webp",
+        "w": 1600,
+        "h": 1131,
+        "thumb": {
+          "file": "bef79ac2.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 68,
         "alt": "Shaded surface model of a branching column meeting a round opening, cut into a grid of panels.",
         "caption": "A branch of the surface, panelised",
         "animated": false
