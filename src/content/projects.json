@@ -781,7 +781,7 @@
       "slug": "singapore-domes",
       "title": "Singapore Domes",
       "variant": "object",
-      "consequence": "One geometry, from the architect's model to the contractor.",
+      "consequence": "Architects’ piecewise tangent curves, reduced to one equation, so one geometry runs from the architect’s model to the contractor.",
       "hero": "image",
       "years": [
         2008,

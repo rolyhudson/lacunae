@@ -374,6 +374,62 @@
         "alt": "Aerial view of the pavilion among paths and parkland, its lattice shell half-glazed and a crane still standing beside it.",
         "caption": "From above, with the crane still on site"
       }
+    ],
+    "singapore-domes": [
+      {
+        "src": "Singapore Domes/IMG/cooldry.jpg",
+        "id": "cool-dry",
+        "alt": "A glazed dome on a white ground: dark arched ribs sweeping over a diamond grid of glass.",
+        "caption": "The Cool Dry dome, as modelled"
+      },
+      {
+        "src": "Singapore Domes/IMG/coolmoist.jpg",
+        "id": "cool-moist",
+        "alt": "The second dome from the side, its arched ribs and glazing drawn in the same way.",
+        "caption": "The Cool Moist dome"
+      },
+      {
+        "src": "Singapore Domes/IMG/internal.jpg",
+        "id": "internal",
+        "alt": "Looking up inside the shell: dark ribs sweeping overhead with a fine grid of glazing bars between them.",
+        "caption": "Inside the shell"
+      },
+      {
+        "src": "Singapore Domes/IMG/CoolDryRevsurf.svg",
+        "id": "cool-dry-surface",
+        "alt": "Three views of a green dome surface: on its own, cut by a grey plane, and as an outline with its construction lines.",
+        "caption": "The Cool Dry dome as one surface"
+      },
+      {
+        "src": "Singapore Domes/IMG/CoolMoistRevsurf.svg",
+        "id": "cool-moist-surface",
+        "alt": "The same three views for the Cool Moist dome.",
+        "caption": "The same, for Cool Moist"
+      },
+      {
+        "src": "Singapore Domes/IMG/CoolDryCurves.svg",
+        "id": "cool-dry-curves",
+        "alt": "Two faint circles with a lens-shaped profile between them, and an inset showing the closed curve against its construction lines.",
+        "caption": "The profile curve behind it"
+      },
+      {
+        "src": "Singapore Domes/IMG/CoolMoistCurves.svg",
+        "id": "cool-moist-curves",
+        "alt": "The equivalent profile curves for the Cool Moist dome.",
+        "caption": "And for Cool Moist"
+      },
+      {
+        "src": "Singapore Domes/IMG/CoolMoistLatitudinal.svg",
+        "id": "latitudinal",
+        "alt": "An egg-shaped surface ribbed with fine closely spaced lines, with construction curves behind it.",
+        "caption": "Latitudinal ribs"
+      },
+      {
+        "src": "Singapore Domes/IMG/CoolMoistLongitudinal.svg",
+        "id": "longitudinal",
+        "alt": "The same surface ribbed in the other direction.",
+        "caption": "Longitudinal ribs"
+      }
     ]
   }
 }

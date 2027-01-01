@@ -840,6 +840,119 @@
         "caption": "From above, with the crane still on site",
         "animated": false
       }
+    ],
+    "singapore-domes": [
+      {
+        "id": "cool-dry",
+        "file": "cool-dry.webp",
+        "w": 1222,
+        "h": 554,
+        "thumb": {
+          "file": "cool-dry.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 114,
+        "alt": "A glazed dome on a white ground: dark arched ribs sweeping over a diamond grid of glass.",
+        "caption": "The Cool Dry dome, as modelled",
+        "animated": false
+      },
+      {
+        "id": "cool-moist",
+        "file": "cool-moist.webp",
+        "w": 920,
+        "h": 554,
+        "thumb": {
+          "file": "cool-moist.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 72,
+        "alt": "The second dome from the side, its arched ribs and glazing drawn in the same way.",
+        "caption": "The Cool Moist dome",
+        "animated": false
+      },
+      {
+        "id": "internal",
+        "file": "internal.webp",
+        "w": 1222,
+        "h": 554,
+        "thumb": {
+          "file": "internal.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 224,
+        "alt": "Looking up inside the shell: dark ribs sweeping overhead with a fine grid of glazing bars between them.",
+        "caption": "Inside the shell",
+        "animated": false
+      },
+      {
+        "id": "cool-dry-surface",
+        "file": "cool-dry-surface.svg",
+        "w": 592,
+        "h": 207,
+        "thumb": null,
+        "kb": 21,
+        "alt": "Three views of a green dome surface: on its own, cut by a grey plane, and as an outline with its construction lines.",
+        "caption": "The Cool Dry dome as one surface",
+        "animated": false
+      },
+      {
+        "id": "cool-moist-surface",
+        "file": "cool-moist-surface.svg",
+        "w": 592,
+        "h": 226,
+        "thumb": null,
+        "kb": 23,
+        "alt": "The same three views for the Cool Moist dome.",
+        "caption": "The same, for Cool Moist",
+        "animated": false
+      },
+      {
+        "id": "cool-dry-curves",
+        "file": "cool-dry-curves.svg",
+        "w": 592,
+        "h": 228,
+        "thumb": null,
+        "kb": 292,
+        "alt": "Two faint circles with a lens-shaped profile between them, and an inset showing the closed curve against its construction lines.",
+        "caption": "The profile curve behind it",
+        "animated": false
+      },
+      {
+        "id": "cool-moist-curves",
+        "file": "cool-moist-curves.svg",
+        "w": 592,
+        "h": 271,
+        "thumb": null,
+        "kb": 280,
+        "alt": "The equivalent profile curves for the Cool Moist dome.",
+        "caption": "And for Cool Moist",
+        "animated": false
+      },
+      {
+        "id": "latitudinal",
+        "file": "latitudinal.svg",
+        "w": 464,
+        "h": 227,
+        "thumb": null,
+        "kb": 1130,
+        "alt": "An egg-shaped surface ribbed with fine closely spaced lines, with construction curves behind it.",
+        "caption": "Latitudinal ribs",
+        "animated": false
+      },
+      {
+        "id": "longitudinal",
+        "file": "longitudinal.svg",
+        "w": 414,
+        "h": 230,
+        "thumb": null,
+        "kb": 493,
+        "alt": "The same surface ribbed in the other direction.",
+        "caption": "Longitudinal ribs",
+        "animated": false
+      }
     ]
   }
 }

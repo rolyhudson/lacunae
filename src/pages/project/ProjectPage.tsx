@@ -224,7 +224,7 @@ export default function ProjectPage() {
             <ul className="papers">
               {copy.credits.map((c) => (
                 <li key={c.name}>
-                  <a href={c.href} rel="noreferrer">{c.name}</a> <span className="mono grey">{c.role} &#8599;</span>
+                  {c.href ? <a href={c.href} rel="noreferrer">{c.name}</a> : c.name} <span className="mono grey">{c.role}{c.href ? " \u2197" : ""}</span>
                 </li>
               ))}
             </ul>

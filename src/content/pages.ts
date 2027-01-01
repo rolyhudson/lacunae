@@ -48,7 +48,7 @@ export interface PageCopy {
   /** team members or practices credited with a link (kept by Roly's call; both links checked live in 2.5) */
   /** where to get the thing: downloads and write-ups (rendered as "Get it") */
   links?: { label: string; href: string }[]
-  credits?: { name: string; role: string; href: string }[]
+  credits?: { name: string; role: string; href?: string }[]
 }
 
 export const PAGE_COPY: Record<string, PageCopy> = {
@@ -128,6 +128,13 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     ],
   },
   // Approved consequence headings (round 2d, 2026-12-22). Their interactive heroes arrive with 4.4 and 4.5a.
+  'singapore-domes': {
+    // No lede: the consequence line is the lede. Credit, chapter and image set approved by Roly 2027-01-01; names as used at the time (Cool Dry, Cool Moist).
+    credits: [{ name: 'Chris Williams', role: 'Geometric basis: the single-equation form \u00b7 supervisor, University of Bath' }],
+    papers: [
+      { title: 'Distributed intelligence or a simple coherent mental model', venue: 'Williams, Hudson \u00b7 Distributed Intelligence in Design, 2011', pub: 'distributed-intelligence-or-a-simple-coherent-2011' },
+    ],
+  },
   sg50: {
     heading: 'Ten steps to a pavilion that can be built',
     // The sketch's lede (approved 2026-12-22), for the 5.4 pass like the rest of this copy.
