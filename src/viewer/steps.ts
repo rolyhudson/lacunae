@@ -23,7 +23,7 @@ export interface StepInfo {
   carried: number | null
   added: number | null
   removed: number | null
-  at: { segments: number; isNew: number; dropped: number; droppedCount: number }
+  at: { segments: number; isNew: number; dropped: number; droppedCount: number; /** mesh steps: Uint16[faces * 9] */ tris?: number }
 }
 
 export interface StepsHeader {
@@ -51,6 +51,8 @@ export interface StepGeometry {
   added: THREE.BufferGeometry
   /** in the previous step and gone from this one */
   dropped: THREE.BufferGeometry
+  /** mesh steps: the triangles, drawn as a translucent fill under the edges */
+  faces?: THREE.BufferGeometry
 }
 
 export interface DecodedSteps {
@@ -81,7 +83,12 @@ export function decodeSteps(header: StepsHeader, buf: ArrayBuffer): DecodedSteps
       const seg = all.subarray(i * 6, i * 6 + 6)
       if (isNew[i]) { added.set(seg, a); a += 6 } else { base.set(seg, b); b += 6 }
     }
-    return { base: geom(base), added: geom(added), dropped: geom(dropped.slice()) }
+    return {
+      base: geom(base),
+      added: geom(added),
+      dropped: geom(dropped.slice()),
+      ...(s.at.tris !== undefined && s.faces ? { faces: geom(new Uint16Array(buf, s.at.tris, s.faces * 9).slice()) } : {}),
+    }
   })
   const [x0, y0, z0] = header.min
   const [x1, y1, z1] = header.max

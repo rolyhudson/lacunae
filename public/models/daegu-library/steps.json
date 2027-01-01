@@ -16,7 +16,7 @@
     91.262
   ],
   "radius": 154.824,
-  "bytes": 233108,
+  "bytes": 446012,
   "steps": [
     {
       "id": "step-01",
@@ -36,7 +36,8 @@
         "segments": 0,
         "isNew": 89880,
         "dropped": 97372,
-        "droppedCount": 0
+        "droppedCount": 0,
+        "tris": 97372
       }
     },
     {
@@ -54,10 +55,11 @@
       "added": null,
       "removed": null,
       "at": {
-        "segments": 97372,
-        "isNew": 105064,
-        "dropped": 105708,
-        "droppedCount": 0
+        "segments": 187264,
+        "isNew": 194956,
+        "dropped": 195600,
+        "droppedCount": 0,
+        "tris": 195600
       }
     },
     {
@@ -75,10 +77,11 @@
       "added": null,
       "removed": null,
       "at": {
-        "segments": 105708,
-        "isNew": 223308,
-        "dropped": 233108,
-        "droppedCount": 0
+        "segments": 202836,
+        "isNew": 320436,
+        "dropped": 330236,
+        "droppedCount": 0,
+        "tris": 330236
       }
     }
   ],

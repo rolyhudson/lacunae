@@ -4,7 +4,7 @@
 //   LACUNAE_SRC=<archive> node scripts/convert-steps.mjs <out-dir> <name> [sg50|daegu]
 //
 // Presets: sg50 (default) is the ten dated line exports. daegu is three three.js JSON meshes (decimated scan,
-// refined control mesh, refined subdivision surface) drawn as their unique face edges, undated, in the
+// refined control mesh, refined subdivision surface) drawn as their unique face edges plus a translucent fill of the triangles (at.tris, Uint16[faces * 9]), undated, in the
 // sculpture's own units taken as metres (estimate), Y-up as exported.
 //
 // Reads LACUNAE_SRC (never modified). Writes <out-dir>/<name>.bin and <name>.json. Z-up mm -> Y-up m,
@@ -71,11 +71,14 @@ const STEPS = P.steps
 // A three.js JSON (format 3) mesh as segments: each unique edge once (shared edges are drawn once, not per face).
 const meshEdges = (text) => {
   const { vertices: V, faces: F } = JSON.parse(text)
-  const out = [], seen = new Set()
+  const out = [], seen = new Set(), tris = []
+  const tri = (a, b, c) => tris.push(V[a * 3], V[a * 3 + 1], V[a * 3 + 2], V[b * 3], V[b * 3 + 1], V[b * 3 + 2], V[c * 3], V[c * 3 + 1], V[c * 3 + 2])
   for (let i = 0; i < F.length; ) {
     const t = F[i++], n = t & 1 ? 4 : 3
     const ids = F.slice(i, i + n)
     i += n + (t & 2 ? 1 : 0) + (t & 4 ? 1 : 0) + (t & 8 ? n : 0) + (t & 16 ? 1 : 0) + (t & 32 ? n : 0) + (t & 64 ? 1 : 0) + (t & 128 ? n : 0)
+    tri(ids[0], ids[1], ids[2])
+    if (n === 4) tri(ids[0], ids[2], ids[3])
     for (let k = 0; k < n; k++) {
       const a = ids[k], b = ids[(k + 1) % n], id = a < b ? a * 1e6 + b : b * 1e6 + a
       if (a === b || seen.has(id)) continue
@@ -83,8 +86,10 @@ const meshEdges = (text) => {
       out.push(V[a * 3], V[a * 3 + 1], V[a * 3 + 2], V[b * 3], V[b * 3 + 1], V[b * 3 + 2])
     }
   }
+  triRaw.push(tris)
   return out
 }
+const triRaw = []
 const meshFaces = (text) => JSON.parse(text).faces.length && (() => { const { faces: F } = JSON.parse(text); let n = 0; for (let i = 0; i < F.length; n++) { const t = F[i], q = t & 1 ? 4 : 3; i += 1 + q + (t & 2 ? 1 : 0) + (t & 4 ? 1 : 0) + (t & 8 ? q : 0) + (t & 16 ? 1 : 0) + (t & 32 ? q : 0) + (t & 64 ? 1 : 0) + (t & 128 ? q : 0) } return n })()
 const faceCounts = []
 const read = (file) => {
@@ -158,6 +163,7 @@ raw.forEach((c, n) => {
   const segAt = push(quant(c))
   const newAt = push(flags)
   const dropAt = push(quant(dropped))
+  const triAt = P.mesh ? push(quant(triRaw[n])) : undefined
   steps.push({
     id: `step-${String(n + 1).padStart(2, '0')}`,
     date: STEPS[n][1],
@@ -171,7 +177,7 @@ raw.forEach((c, n) => {
     carried: prevKeys ? carried : null,
     added: comparable ? flags.reduce((a, b) => a + b, 0) : null,
     removed: comparable ? dropped.length / 6 : null,
-    at: { segments: segAt, isNew: newAt, dropped: dropAt, droppedCount: dropped.length / 6 },
+    at: { segments: segAt, isNew: newAt, dropped: dropAt, droppedCount: dropped.length / 6, ...(P.mesh ? { tris: triAt } : {}) },
   })
   prevKeys = keys; prev = c
 })

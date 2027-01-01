@@ -89,17 +89,19 @@ function Scene({ header, lines, step, handle }: { header: LinesHeader | StepsHea
 
   const material = useMemo(() => new THREE.LineBasicMaterial(), [])
   const hot = useMemo(() => new THREE.LineBasicMaterial(), [])
+  const fill = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }), [])
   const ghost = useMemo(() => new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 }), [])
   useEffect(() => {
     material.color.set(c.ink)
     hot.color.set(c.hot)
     ghost.color.set(c.ghost)
+    fill.color.set(c.ink)
     invalidate()
-  }, [c.ink, c.hot, c.ghost, material, hot, ghost, invalidate])
-  useEffect(() => () => { material.dispose(); hot.dispose(); ghost.dispose() }, [material, hot, ghost])
+  }, [c.ink, c.hot, c.ghost, material, hot, ghost, fill, invalidate])
+  useEffect(() => () => { material.dispose(); hot.dispose(); ghost.dispose(); fill.dispose() }, [material, hot, ghost, fill])
   useEffect(() => () => {
     if ('geometry' in lines) lines.geometry.dispose()
-    else for (const s of lines.steps) { s.base.dispose(); s.added.dispose(); s.dropped.dispose() }
+    else for (const s of lines.steps) { s.base.dispose(); s.added.dispose(); s.dropped.dispose(); s.faces?.dispose() }
   }, [lines])
   useEffect(() => { invalidate() }, [step, invalidate])
   const current = 'steps' in lines ? lines.steps[Math.min(step, lines.steps.length - 1)] : null
@@ -109,6 +111,8 @@ function Scene({ header, lines, step, handle }: { header: LinesHeader | StepsHea
       {'geometry' in lines && <lineSegments geometry={lines.geometry} material={material} matrix={lines.toMetres} matrixAutoUpdate={false} />}
       {current && 'steps' in lines && (
         <group matrix={lines.toMetres} matrixAutoUpdate={false}>
+          {/* mesh steps: the faces, a translucent fill under the edges */}
+          {current.faces && <mesh geometry={current.faces} material={fill} renderOrder={-1} />}
           {/* in the previous step, not in this one */}
           <lineSegments geometry={current.dropped} material={ghost} />
           {/* carried over */}
