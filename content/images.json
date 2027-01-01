@@ -523,7 +523,8 @@
         "id": "section",
         "alt": "Black line drawing on white: a section through the building, its organic shell drawn as a fine mesh above a flat base.",
         "caption": "Section through the building",
-        "paper": true
+        "paper": true,
+        "simplify": true
       }
     ]
   }
