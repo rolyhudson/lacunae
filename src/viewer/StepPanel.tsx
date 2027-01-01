@@ -14,16 +14,20 @@ const dayGap = (a: string, b: string) => {
 const long = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 interface Props {
+  title?: string
+  noun?: string
   steps: StepInfo[]
   step: number
   onStep: (i: number) => void
 }
 
-export default function StepPanel({ steps, step: i, onStep }: Props) {
+export default function StepPanel({ title = 'Rationalisation steps', noun = 'line segments', steps, step: i, onStep }: Props) {
   const s = steps[i]
   const prev = steps[i - 1]
-  const t0 = Date.parse(steps[0].date)
-  const span = Date.parse(steps[steps.length - 1].date) - t0
+  const dated = steps.every((x) => x.date)
+  const anyDiff = steps.some((x) => x.comparable)
+  const t0 = dated ? Date.parse(steps[0].date!) : 0
+  const span = dated ? Date.parse(steps[steps.length - 1].date!) - t0 : 1
 
   // Arrow keys step through, unless the reader is in a field or a modifier is held.
   useEffect(() => {
@@ -39,42 +43,53 @@ export default function StepPanel({ steps, step: i, onStep }: Props) {
   }, [i, steps.length, onStep])
 
   return (
-    <section className="step-panel" aria-label="Rationalisation steps">
-      <div className="rail" aria-hidden="true">
-        {steps.map((x, k) => (
-          <span key={x.id} className={k === i ? 'mark on' : 'mark'} style={{ left: `${((Date.parse(x.date) - t0) / span) * 100}%` }} />
-        ))}
-      </div>
-      <div className="rail-labels" aria-hidden="true">
-        <span>{long(steps[0].date)}</span>
-        <span>{long(steps[steps.length - 1].date)}</span>
-      </div>
+    <section className="step-panel" aria-label={title}>
+      {dated && (
+        <>
+          <div className="rail" aria-hidden="true">
+            {steps.map((x, k) => (
+              <span key={x.id} className={k === i ? 'mark on' : 'mark'} style={{ left: `${((Date.parse(x.date!) - t0) / span) * 100}%` }} />
+            ))}
+          </div>
+          <div className="rail-labels" aria-hidden="true">
+            <span>{long(steps[0].date!)}</span>
+            <span>{long(steps[steps.length - 1].date!)}</span>
+          </div>
+        </>
+      )}
 
       <ol className="steps">
         {steps.map((x, k) => (
           <li key={x.id}>
-            <button type="button" className={k === i ? 'on' : ''} aria-current={k === i ? 'step' : undefined} aria-label={`Step ${k + 1}, ${long(x.date)}: ${x.caption}`} onClick={() => onStep(k)}>
+            <button type="button" className={k === i ? 'on' : ''} aria-current={k === i ? 'step' : undefined} aria-label={`Step ${k + 1}${x.date ? `, ${long(x.date)}` : ''}: ${x.caption}`} onClick={() => onStep(k)}>
               <span className="n">{k + 1}</span>
-              <span className="gap">{k === 0 ? 'start' : dayGap(steps[k - 1].date, x.date)}</span>
+              <span className="gap">{x.label ?? (k === 0 ? 'start' : dayGap(steps[k - 1].date!, x.date!))}</span>
             </button>
           </li>
         ))}
       </ol>
 
       <p className="step-caption">
-        <span className="date">{long(s.date)}</span>
+        {s.date && <span className="date">{long(s.date)}</span>}
         {s.caption}
       </p>
 
       <div className="conseq" aria-live="polite">
         <div className="stat">
           <span className="stat-n"><Nums>{fmt(s.segments)}</Nums></span>
-          <span className="stat-l">line segments</span>
+          <span className="stat-l">{noun}</span>
         </div>
-        <div className="stat">
-          <span className="stat-n"><Nums>{fmt(s.lengthM)}</Nums><small> m</small></span>
-          <span className="stat-l">of linework</span>
-        </div>
+        {s.faces !== undefined ? (
+          <div className="stat">
+            <span className="stat-n"><Nums>{fmt(s.faces)}</Nums></span>
+            <span className="stat-l">triangles</span>
+          </div>
+        ) : (
+          <div className="stat">
+            <span className="stat-n"><Nums>{fmt(s.lengthM)}</Nums><small> m</small></span>
+            <span className="stat-l">of linework</span>
+          </div>
+        )}
         {s.comparable ? (
           <div className="stat">
             <span className="stat-n hot">+<Nums>{fmt(s.added ?? 0)}</Nums></span>
@@ -83,20 +98,22 @@ export default function StepPanel({ steps, step: i, onStep }: Props) {
         ) : (
           <div className="stat wide">
             <span className="stat-l">
-              <Nums>{prev
+              <Nums>{s.note ?? (prev
                 ? `A different layer of the model, so it is not compared with the previous step. Only ${fmt(s.carried ?? 0)} of its ${fmt(prev.segments)} segments carry over.`
-                : 'The starting point: the proposal received from the architect\u2019s team.'}</Nums>
+                : 'The starting point: the proposal received from the architect\u2019s team.')}</Nums>
             </span>
           </div>
         )}
       </div>
 
-      <ul className="legend" aria-label="Legend">
-        <li><i className="k carried" /> carried over from the previous step</li>
-        <li><i className="k added" /> added by this step</li>
-        <li><i className="k gone" /> in the previous step, not in this one</li>
-      </ul>
-      <p className="fine mono">Arrow keys step through. Counts are line segments in each exported step.</p>
+      {anyDiff && (
+        <ul className="legend" aria-label="Legend">
+          <li><i className="k carried" /> carried over from the previous step</li>
+          <li><i className="k added" /> added by this step</li>
+          <li><i className="k gone" /> in the previous step, not in this one</li>
+        </ul>
+      )}
+      <p className="fine mono">Arrow keys step through. Counts are {noun} in each exported step.</p>
     </section>
   )
 }

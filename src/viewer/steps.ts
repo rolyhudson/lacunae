@@ -6,9 +6,16 @@ import type { View } from './lines'
 
 export interface StepInfo {
   id: string
-  /** ISO date */
-  date: string
+  /** ISO date; null when the exports are undated (Daegu Library) */
+  date: string | null
   caption: string
+  /** short button label under the step number, where there is no date gap to show */
+  label?: string
+  /** replaces the generic "not compared" sentence for a step that is not a diff of the previous one */
+  note?: string
+  /** mesh steps: triangles and distinct vertices in the source mesh */
+  faces?: number
+  vertices?: number
   segments: number
   lengthM: number
   /** false when the export is a different layer of the model, so a diff with the previous step would lie */
@@ -22,6 +29,10 @@ export interface StepInfo {
 export interface StepsHeader {
   format: 'lacunae-steps/1'
   source: string
+  /** the panel's aria label; default "Rationalisation steps" */
+  title?: string
+  /** what a segment is called in the counts; default "line segments" */
+  noun?: string
   units: 'm'
   up: 'y'
   min: [number, number, number]

@@ -10,6 +10,9 @@ import type { StepsHeader } from '../viewer/steps'
 import sg50Header from '../../public/models/sg50/steps.json'
 import sg50Bin from '../../public/models/sg50/steps.bin?url'
 import sg50Poster from '../../public/models/sg50/steps.poster.webp?url'
+import daeguHeader from '../../public/models/daegu-library/steps.json'
+import daeguBin from '../../public/models/daegu-library/steps.bin?url'
+import daeguPoster from '../../public/models/daegu-library/steps.poster.webp?url'
 import lansdowneHeader from '../../public/models/lansdowne-road/panels.json'
 import lansdowneBin from '../../public/models/lansdowne-road/panels.bin?url'
 import lansdownePoster from '../../public/models/lansdowne-road/panels.poster.webp?url'
@@ -140,6 +143,17 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       poster: columnsPoster,
       label: 'Wire drawing of three columns at eye level, each narrow at its base and flaring towards the top, drawn as a mesh of thin triangles.',
       caption: 'The column surfaces, as the triangles that became formwork',
+    },
+  },
+  'daegu-library': {
+    // SG50's step stage, reused (Roly 2027-01-01): three undated mesh exports from the sculpture-to-surface process. Units taken as metres (the zoom scale is an estimate). Body line paraphrases the legacy description, for the 5.4 pass.
+    body: ['Competition entry for the Daegu Gosan Public Library, Korea (2014). A ceramic sculpture was scanned and the mesh decimated, then a coarse control mesh was fitted to it and subdivided into the smooth surface that the architecture and building systems follow.'],
+    model: {
+      header: daeguHeader as unknown as StepsHeader,
+      bin: daeguBin,
+      poster: daeguPoster,
+      label: 'Wire drawing of a flat, branching form with round openings, drawn as a mesh of thin triangles: the decimated scan of the ceramic sculpture.',
+      caption: 'Three exports from the scan-to-surface process',
     },
   },
   'singapore-domes': {

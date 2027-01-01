@@ -104,7 +104,7 @@ export default function ProjectPage() {
             overlay={narrow ? undefined : <div className="head-text">{head}</div>}
             header={copy.model.header}
             step={step}
-            panel={copy.model.header.format === 'lacunae-steps/1' ? <StepPanel steps={copy.model.header.steps} step={step} onStep={setStep} /> : undefined}
+            panel={copy.model.header.format === 'lacunae-steps/1' ? <StepPanel title={copy.model.header.title} noun={copy.model.header.noun} steps={copy.model.header.steps} step={step} onStep={setStep} /> : undefined}
             bin={copy.model.bin}
             poster={copy.model.poster}
             name={`sq-${p.slug}`}

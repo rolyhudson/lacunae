@@ -1,0 +1,98 @@
+{
+  "format": "lacunae-steps/1",
+  "source": "Daegu Library process exports (three.js JSON meshes)",
+  "title": "Mesh refinement steps",
+  "noun": "mesh edges",
+  "units": "m",
+  "up": "y",
+  "min": [
+    -107.607,
+    -63.737,
+    -91.262
+  ],
+  "max": [
+    107.607,
+    63.737,
+    91.262
+  ],
+  "radius": 154.824,
+  "bytes": 233108,
+  "steps": [
+    {
+      "id": "step-01",
+      "date": null,
+      "caption": "Decimated scan",
+      "label": "scan",
+      "note": "The scan of the ceramic sculpture, decimated to a mesh light enough to work with.",
+      "faces": 4994,
+      "vertices": 2491,
+      "segments": 7490,
+      "lengthM": 44685,
+      "comparable": false,
+      "carried": null,
+      "added": null,
+      "removed": null,
+      "at": {
+        "segments": 0,
+        "isNew": 89880,
+        "dropped": 97372,
+        "droppedCount": 0
+      }
+    },
+    {
+      "id": "step-02",
+      "date": null,
+      "caption": "Refined control mesh",
+      "label": "control",
+      "note": "A coarse control mesh fitted to the scan: few enough points to push and pull by hand.",
+      "faces": 402,
+      "vertices": 214,
+      "segments": 641,
+      "lengthM": 14396,
+      "comparable": false,
+      "carried": 0,
+      "added": null,
+      "removed": null,
+      "at": {
+        "segments": 97372,
+        "isNew": 105064,
+        "dropped": 105708,
+        "droppedCount": 0
+      }
+    },
+    {
+      "id": "step-03",
+      "date": null,
+      "caption": "Refined subdivision surface",
+      "label": "subdiv",
+      "note": "The control mesh subdivided into a smooth surface that follows the scan.",
+      "faces": 6432,
+      "vertices": 3343,
+      "segments": 9800,
+      "lengthM": 49130,
+      "comparable": false,
+      "carried": 0,
+      "added": null,
+      "removed": null,
+      "at": {
+        "segments": 105708,
+        "isNew": 223308,
+        "dropped": 233108,
+        "droppedCount": 0
+      }
+    }
+  ],
+  "view": {
+    "azimuth": 30,
+    "elevation": 24,
+    "fov": 35,
+    "aspect": 1.7777777777777777,
+    "fit": 0.435,
+    "target": [
+      3.61,
+      -3.02,
+      -0.52
+    ]
+  },
+  "poster": "steps.poster.webp"
+}
