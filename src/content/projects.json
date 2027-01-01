@@ -872,13 +872,13 @@
       "zoom": [
         {
           "title": "Hotel Columns",
-          "size": 12,
-          "basis": "estimate",
+          "size": 26,
+          "basis": "model",
           "place": "Singapore",
           "year": 2014
         }
       ],
-      "size": 12,
+      "size": 26,
       "tags": [
         {
           "group": "does",

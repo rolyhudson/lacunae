@@ -20,7 +20,7 @@
     { "slug": "singapore-domes", "title": "Singapore Domes", "sources": ["Singapore Domes"], "consequence": "Architects’ piecewise tangent curves, reduced to one equation, so one geometry runs from the architect’s model to the contractor.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "Singapore Domes", "m": 2000, "basis": "estimate", "place": "Singapore" }] },
     { "slug": "hotel-columns", "title": "Hotel Columns", "sources": ["Hotel Columns"], "consequence": "Pull the surface, and the Penrose pattern subdivides itself wherever a panel grows too big.", "variant": "object", "hero": "image",
-      "zoom": [{ "title": "Hotel Columns", "m": 12, "basis": "estimate", "place": "Singapore" }] },
+      "zoom": [{ "title": "Hotel Columns", "m": 26, "basis": "model", "place": "Singapore" }] },
     { "slug": "daegu-library", "title": "Daegu Library", "sources": ["DaeguLibrary"], "consequence": "Scan a ceramic sculpture, rebuild with subdivision geometry, drive the architecture and building systems.", "variant": "object", "hero": "image",
       "zoom": [{ "title": "Daegu Library", "m": 190, "basis": "estimate", "place": "Daegu" }] },
     { "slug": "sheet-metal-facades", "title": "Folded sheet-metal facades", "sources": ["SQ_85", "Sheet metal tools"], "consequence": "Six panel types, a unique perforation on every one, and each goes to fabrication as a drawing.", "variant": "object", "hero": "image",
