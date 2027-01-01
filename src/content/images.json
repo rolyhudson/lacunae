@@ -793,6 +793,53 @@
         "caption": "Velocity, vertical profile and curvature, side by side",
         "animated": false
       }
+    ],
+    "sg50": [
+      {
+        "id": "on-site",
+        "file": "on-site.webp",
+        "w": 1600,
+        "h": 719,
+        "thumb": {
+          "file": "on-site.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 171,
+        "alt": "Panorama of the half-clad pavilion on site: a curved lattice shell with cranes either side and a tall curved tower block rising behind it.",
+        "caption": "On site, mid-build",
+        "animated": false
+      },
+      {
+        "id": "lattice",
+        "file": "lattice.webp",
+        "w": 1600,
+        "h": 965,
+        "thumb": {
+          "file": "lattice.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 235,
+        "alt": "The finished pavilion seen through trees from ground level: a diamond lattice shell with glazed panels and green machinery at its foot.",
+        "caption": "The lattice, from the path",
+        "animated": false
+      },
+      {
+        "id": "aerial",
+        "file": "aerial.webp",
+        "w": 1600,
+        "h": 914,
+        "thumb": {
+          "file": "aerial.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 184,
+        "alt": "Aerial view of the pavilion among paths and parkland, its lattice shell half-glazed and a crane still standing beside it.",
+        "caption": "From above, with the crane still on site",
+        "animated": false
+      }
     ]
   }
 }

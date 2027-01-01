@@ -354,6 +354,26 @@
         "alt": "Four lines over the lap: velocity in red, vertical profile in blue, permitted curvature in green and proposed curvature in pink, which spikes above the permitted line at several corners.",
         "caption": "Velocity, vertical profile and curvature, side by side"
       }
+    ],
+    "sg50": [
+      {
+        "src": "SG50/IMG/IMG_3453a.jpg",
+        "id": "on-site",
+        "alt": "Panorama of the half-clad pavilion on site: a curved lattice shell with cranes either side and a tall curved tower block rising behind it.",
+        "caption": "On site, mid-build"
+      },
+      {
+        "src": "SG50/IMG/IMG_3475a.jpg",
+        "id": "lattice",
+        "alt": "The finished pavilion seen through trees from ground level: a diamond lattice shell with glazed panels and green machinery at its foot.",
+        "caption": "The lattice, from the path"
+      },
+      {
+        "src": "SG50/IMG/IMG_3479.JPG",
+        "id": "aerial",
+        "alt": "Aerial view of the pavilion among paths and parkland, its lattice shell half-glazed and a crane still standing beside it.",
+        "caption": "From above, with the crane still on site"
+      }
     ]
   }
 }

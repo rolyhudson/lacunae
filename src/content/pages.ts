@@ -132,6 +132,8 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     heading: 'Ten steps to a pavilion that can be built',
     // The sketch's lede (approved 2026-12-22), for the 5.4 pass like the rest of this copy.
     lede: 'Rationalising the geometry of Singapore\u2019s 50th anniversary pavilion. Each step is a dated export from the working model, 4 May to 18 June 2015.',
+    // Three site photographs, cleared by Roly 2027-01-01: Passage Projects (the photographer) gave permission. No link known, so the credit is a body line.
+    body: ['Site photographs by Passage Projects, used with permission.'],
     model: {
       header: sg50Header as unknown as StepsHeader,
       bin: sg50Bin,
