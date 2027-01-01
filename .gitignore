@@ -53,8 +53,7 @@ sketches/prototype/public/img/
 content/legacy-copy.json
 content/.link-audit.json
 
-# 2.4 optimised page images and contact sheets: client imagery stays unpublished until the 5.4 review
-public/img/
+# 2.4 contact sheets (page images in public/img/ are published since the 5.4 pass, 2027-01-01)
 .contact/
 
 # 2.5b per-host link overrides (host names can identify clients)

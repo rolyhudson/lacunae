@@ -10,7 +10,7 @@
 //          SVGs are copied as they are (line drawings stay crisp); animated GIFs become still WebP
 //          (first frame) and are flagged `animated` so the page can offer a pause/click-to-play later.
 //          src/content/images.json              manifest (dimensions, alt, caption, kB); committed
-// An SVG entry may set `simplify: true` (svgo, 1 decimal: for CAD exports with thousands of hairlines) and/or `paper: true` to put a white ground behind a transparent line drawing.
+// An SVG entry may set `simplify: true` (svgo, 1 decimal: for CAD exports with thousands of hairlines) and/or `paper: false` to leave out the white ground every SVG gets by default.
 // A list entry may instead give `compose: [src, ...]` (with an explicit id): the sources are tiled 2 columns wide
 //          into one image (for step-by-step screen grabs that read better as a single figure). Always rebuilt.
 // Read-only on the archive. public/img/ is gitignored until the 5.4 imagery review clears client images.
@@ -46,8 +46,8 @@ try {
   /* first run */
 }
 
-// `paper: true` on an SVG entry: a white ground behind a line drawing whose background is transparent, so black lines
-// stay legible on a dark lightbox or page. The drawing's own colours are untouched.
+// Every SVG gets a white ground behind it (`paper: false` on the entry opts out): most legacy drawings have a transparent
+// background, so their black lines vanished on the dark lightbox and the grey tiles. The drawing's own colours are untouched.
 const paperSvg = (text) => text.replace(/<svg\b([^>]*)>/, (_, attrs) => `<svg${attrs}><rect width="100%" height="100%" fill="#ffffff"/>`)
 
 const errors = []
@@ -101,10 +101,10 @@ for (const [slug, list] of Object.entries(curation.pages)) {
       e = { ...prev, alt: img.alt, caption: img.caption ?? null }
       skipped++
     } else if (isSvg) {
-      if (img.paper || img.simplify) {
+      if (img.paper !== false || img.simplify) {
         let text = await readFile(from, 'utf8')
         if (img.simplify) text = optimize(text, { multipass: true, floatPrecision: 1 }).data
-        await writeFile(join(outDir, fullName), img.paper ? paperSvg(text) : text)
+        await writeFile(join(outDir, fullName), img.paper !== false ? paperSvg(text) : text)
       } else await copyFile(from, join(outDir, fullName))
       const kb = Math.round((await stat(join(outDir, fullName))).size / 1024)
       if (kb > SVG_WARN_KB) console.warn(`  ! ${slug}/${fullName} is ${kb} KB; consider rasterising or simplifying`)

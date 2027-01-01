@@ -241,6 +241,7 @@
       {
         "src": "Stadium Seating Design Tool/IMG/seating_blocks.svg",
         "id": "seating-blocks",
+        "simplify": true,
         "alt": "Plan of a curved stand in green seat blocks, with gangways and aisle openings cutting through it.",
         "caption": "Seating blocks, gangways and vomitories"
       },
@@ -421,6 +422,7 @@
       {
         "src": "Singapore Domes/IMG/CoolMoistLatitudinal.svg",
         "id": "latitudinal",
+        "simplify": true,
         "alt": "An egg-shaped surface ribbed with fine closely spaced lines, with construction curves behind it.",
         "caption": "Latitudinal ribs"
       },
@@ -523,7 +525,6 @@
         "id": "section",
         "alt": "Black line drawing on white: a section through the building, its organic shell drawn as a fine mesh above a flat base.",
         "caption": "Section through the building",
-        "paper": true,
         "simplify": true
       }
     ]

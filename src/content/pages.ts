@@ -59,6 +59,8 @@ export interface PageCopy {
 
 export const PAGE_COPY: Record<string, PageCopy> = {
   'lansdowne-road': {
+    // David Hines took the site and factory photographs and gave permission to use all of them (Roly 2027-01-01).
+    credits: [{ name: 'David Hines', role: 'Site and factory photographs, used with permission' }],
     heading: 'One model, from first sketch to factory floor',
     lede: 'A shared parametric model of the stadium\u2019s skin: the datum that structure and cladding were designed to, and the source of the data the contractors built from.',
     body: [
@@ -108,8 +110,8 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     ],
   },
   seatview: {
-    // No lede: the consequence line is the lede. Images and set approved by Roly 2026-12-31; stadiumView is not Roly's own (5.4 note).
-    body: ['Developed with Mike Westlake, co-author of the method.'],
+    // No lede: the consequence line is the lede. Images and set approved by Roly 2026-12-31; stadiumView was taken by Mike Westlake, used with permission (Roly 2027-01-01).
+    body: ['Developed with Mike Westlake, co-author of the method, who also took the photograph of the view from the stand.'],
     papers: [
       { title: 'Simulating human visual experience in stadiums', venue: 'Hudson, Westlake \u00b7 SimAUD 2015', pub: 'simulating-human-visual-experience-in-stadiums-2015' },
     ],
@@ -146,6 +148,13 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     },
   },
   'daegu-library': {
+    // Credit line added in the 5.4 pass (Roly 2027-01-01): names from the legacy page; roles for Schaefer and Burnay are not known, so both read "Competition team".
+    credits: [
+      { name: 'Richard Kroeker', role: 'Competition team', href: 'https://www.richardkroekerdesign.com' },
+      { name: 'Neil Forrest', role: 'Competition team \u00b7 ceramic sculptures' },
+      { name: 'Gavin Schaefer', role: 'Competition team' },
+      { name: 'Diogo Burnay', role: 'Competition team' },
+    ],
     // SG50's step stage, reused (Roly 2027-01-01): three undated mesh exports from the sculpture-to-surface process. Units taken as metres (the zoom scale is an estimate). Body line paraphrases the legacy description, for the 5.4 pass.
     body: ['Competition entry for the Daegu Gosan Public Library, Korea (2014). A ceramic sculpture was scanned and the mesh decimated, then a coarse control mesh was fitted to it and subdivided into the smooth surface that the architecture and building systems follow.'],
     model: {
