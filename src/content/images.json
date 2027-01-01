@@ -1000,6 +1000,165 @@
         "caption": "Then the numbers: 2D and 3D corners for each",
         "animated": false
       }
+    ],
+    "daegu-library": [
+      {
+        "id": "3dsketches",
+        "file": "3dsketches.webp",
+        "w": 1275,
+        "h": 555,
+        "thumb": {
+          "file": "3dsketches.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 55,
+        "alt": "Two pencil and crayon sketches of a branching, bone-like form: a grey graphite study on the left, a blue, orange and yellow colour study on the right.",
+        "caption": "First sketches of the form",
+        "animated": false
+      },
+      {
+        "id": "bef79ac2",
+        "file": "bef79ac2.svg",
+        "w": 842,
+        "h": 595,
+        "thumb": null,
+        "kb": 1,
+        "alt": "Shaded surface model of a branching column meeting a round opening, cut into a grid of panels.",
+        "caption": "A branch of the surface, panelised",
+        "animated": false
+      },
+      {
+        "id": "forrestclay-plaster",
+        "file": "forrestclay-plaster.webp",
+        "w": 1400,
+        "h": 1046,
+        "thumb": {
+          "file": "forrestclay-plaster.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 59,
+        "alt": "Two plaster-white and green ceramic branching sculptures on a studio table, with people working behind.",
+        "caption": "The ceramic sculptures the scan starts from",
+        "animated": false
+      },
+      {
+        "id": "kroekersketch-forrestmodel",
+        "file": "kroekersketch-forrestmodel.webp",
+        "w": 1400,
+        "h": 1046,
+        "thumb": {
+          "file": "kroekersketch-forrestmodel.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 154,
+        "alt": "Top view of a sketchbook page of plans and diagrams beside three small branching ceramic models, a mouse and a laptop.",
+        "caption": "Sketchbook and sculptures on the desk",
+        "animated": false
+      },
+      {
+        "id": "kroekersketch",
+        "file": "kroekersketch.webp",
+        "w": 1600,
+        "h": 1015,
+        "thumb": {
+          "file": "kroekersketch.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 80,
+        "alt": "Pen sketch of a building shaped like a cluster of rounded lobes with a circular window, set among trees beside a sweeping ramp.",
+        "caption": "The building as a sketch in its landscape",
+        "animated": false
+      },
+      {
+        "id": "plansketches",
+        "file": "plansketches.webp",
+        "w": 1400,
+        "h": 908,
+        "thumb": {
+          "file": "plansketches.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 118,
+        "alt": "A whiteboard covered in plan sketches: a branching, star-shaped plan outline with annotations and notes around it.",
+        "caption": "Plan sketches on the whiteboard",
+        "animated": false
+      },
+      {
+        "id": "bone1",
+        "file": "bone1.webp",
+        "w": 1280,
+        "h": 720,
+        "thumb": {
+          "file": "bone1.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 50,
+        "alt": "A smooth white curved, branching sculpture beside three wireframe views showing the mesh being rebuilt around a branch junction.",
+        "caption": "Scan to mesh: rebuilding a branch",
+        "animated": false
+      },
+      {
+        "id": "subdivision-modelling",
+        "file": "subdivision-modelling.webp",
+        "w": 1456,
+        "h": 822,
+        "thumb": {
+          "file": "subdivision-modelling.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 134,
+        "alt": "Four screen grabs of Rhino in sequence: a dense scanned branch mesh, a reduced mesh, the mesh beside a simple box template, and the branch rebuilt as coarse green control polygons.",
+        "caption": "Setting up subdivision modelling, step by step",
+        "animated": false
+      },
+      {
+        "id": "inside",
+        "file": "inside.webp",
+        "w": 724,
+        "h": 303,
+        "thumb": {
+          "file": "inside.thumb.webp",
+          "w": 480,
+          "h": 303
+        },
+        "kb": 22,
+        "alt": "Rendered interior: a pale, curved hall with panelled walls and ceiling, people standing and seated at tables.",
+        "caption": "Inside: the rendered interior",
+        "animated": false
+      },
+      {
+        "id": "outside",
+        "file": "outside.webp",
+        "w": 912,
+        "h": 512,
+        "thumb": {
+          "file": "outside.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 55,
+        "alt": "Rendered exterior: an orange, branching, lobed building with a round window, people gathered on a plaza under autumn trees.",
+        "caption": "Outside: the rendered building",
+        "animated": false
+      },
+      {
+        "id": "section",
+        "file": "section.svg",
+        "w": 1023,
+        "h": 477,
+        "thumb": null,
+        "kb": 1440,
+        "alt": "Line drawing of a section through the building, its organic shell drawn as a fine mesh above a flat base.",
+        "caption": "Section through the building",
+        "animated": false
+      }
     ]
   }
 }

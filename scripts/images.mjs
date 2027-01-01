@@ -10,6 +10,8 @@
 //          SVGs are copied as they are (line drawings stay crisp); animated GIFs become still WebP
 //          (first frame) and are flagged `animated` so the page can offer a pause/click-to-play later.
 //          src/content/images.json              manifest (dimensions, alt, caption, kB); committed
+// A list entry may instead give `compose: [src, ...]` (with an explicit id): the sources are tiled 2 columns wide
+//          into one image (for step-by-step screen grabs that read better as a single figure). Always rebuilt.
 // Read-only on the archive. public/img/ is gitignored until the 5.4 imagery review clears client images.
 import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -73,7 +75,8 @@ for (const [slug, list] of Object.entries(curation.pages)) {
   const entries = []
   for (const img of list) {
     const id = img.id ?? idOf(img.src)
-    const from = join(SRC, img.src)
+    const tiles = img.compose?.map((t) => join(SRC, t))
+    const from = tiles ? tiles[0] : join(SRC, img.src)
     if (!(await mtime(from))) {
       errors.push(`${slug}: source image not found: ${img.src}`)
       continue
@@ -83,7 +86,7 @@ for (const [slug, list] of Object.entries(curation.pages)) {
     const thumbName = `${id}.thumb.webp`
     const prev = manifest[slug]?.find((e) => e.id === id)
     const fresh =
-      !force && prev && (await mtime(join(outDir, fullName))) > (await mtime(from)) && (isSvg || (await mtime(join(outDir, thumbName))) > 0)
+      !tiles && !force && prev && (await mtime(join(outDir, fullName))) > (await mtime(from)) && (isSvg || (await mtime(join(outDir, thumbName))) > 0)
 
     let e
     if (fresh) {
@@ -97,8 +100,18 @@ for (const [slug, list] of Object.entries(curation.pages)) {
       e = { id, file: fullName, w: meta.width ?? 0, h: meta.height ?? 0, thumb: null, kb, alt: img.alt, caption: img.caption ?? null, animated: false }
       built++
     } else {
-      const base = sharp(from, { animated: false }).rotate()
-      const meta = await sharp(from).metadata()
+      let input = from
+      if (tiles) {
+        const bufs = await Promise.all(tiles.map((t) => sharp(t).rotate().toBuffer()))
+        const ms = await Promise.all(bufs.map((b) => sharp(b).metadata()))
+        const cw = Math.max(...ms.map((m) => m.width)), ch = Math.max(...ms.map((m) => m.height)), gap = 8
+        const rows = Math.ceil(bufs.length / 2)
+        input = await sharp({ create: { width: cw * 2 + gap, height: ch * rows + gap * (rows - 1), channels: 3, background: '#ffffff' } })
+          .composite(bufs.map((input, i) => ({ input, left: (i % 2) * (cw + gap), top: Math.floor(i / 2) * (ch + gap) })))
+          .png().toBuffer()
+      }
+      const base = sharp(input, { animated: false }).rotate()
+      const meta = await sharp(input).metadata()
       const full = await base.clone().resize({ width: FULL.px, height: FULL.px, fit: 'inside', withoutEnlargement: true }).webp({ quality: FULL.quality }).toFile(join(outDir, fullName))
       const thumb = await base.clone().resize({ width: THUMB.w, height: THUMB.h, fit: 'cover', withoutEnlargement: true }).webp({ quality: THUMB.quality }).toFile(join(outDir, thumbName))
       e = {

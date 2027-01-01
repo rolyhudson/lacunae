@@ -450,6 +450,80 @@
         "alt": "A spreadsheet listing, for panels 0, 1 and 2, the 2D and 3D coordinates of each corner.",
         "caption": "Then the numbers: 2D and 3D corners for each"
       }
+    ],
+    "daegu-library": [
+      {
+        "src": "DaeguLibrary/IMG/3dsketches.jpg",
+        "id": "3dsketches",
+        "alt": "Two pencil and crayon sketches of a branching, bone-like form: a grey graphite study on the left, a blue, orange and yellow colour study on the right.",
+        "caption": "First sketches of the form"
+      },
+      {
+        "src": "DaeguLibrary/IMG/BEF79AC2.svg",
+        "id": "bef79ac2",
+        "alt": "Shaded surface model of a branching column meeting a round opening, cut into a grid of panels.",
+        "caption": "A branch of the surface, panelised"
+      },
+      {
+        "src": "DaeguLibrary/IMG/Forrestclay-plaster.jpg",
+        "id": "forrestclay-plaster",
+        "alt": "Two plaster-white and green ceramic branching sculptures on a studio table, with people working behind.",
+        "caption": "The ceramic sculptures the scan starts from"
+      },
+      {
+        "src": "DaeguLibrary/IMG/Kroekersketch-Forrestmodel.jpg",
+        "id": "kroekersketch-forrestmodel",
+        "alt": "Top view of a sketchbook page of plans and diagrams beside three small branching ceramic models, a mouse and a laptop.",
+        "caption": "Sketchbook and sculptures on the desk"
+      },
+      {
+        "src": "DaeguLibrary/IMG/Kroekersketch.jpg",
+        "id": "kroekersketch",
+        "alt": "Pen sketch of a building shaped like a cluster of rounded lobes with a circular window, set among trees beside a sweeping ramp.",
+        "caption": "The building as a sketch in its landscape"
+      },
+      {
+        "src": "DaeguLibrary/IMG/PlanSketches.jpg",
+        "id": "plansketches",
+        "alt": "A whiteboard covered in plan sketches: a branching, star-shaped plan outline with annotations and notes around it.",
+        "caption": "Plan sketches on the whiteboard"
+      },
+      {
+        "src": "DaeguLibrary/IMG/bone1.jpg",
+        "id": "bone1",
+        "alt": "A smooth white curved, branching sculpture beside three wireframe views showing the mesh being rebuilt around a branch junction.",
+        "caption": "Scan to mesh: rebuilding a branch"
+      },
+      {
+        "compose": [
+          "DaeguLibrary/IMG/setting_up_subdivision_modelling (1).jpg",
+          "DaeguLibrary/IMG/setting_up_subdivision_modelling (2).jpg",
+          "DaeguLibrary/IMG/setting_up_subdivision_modelling (3).jpg",
+          "DaeguLibrary/IMG/setting_up_subdivision_modelling (4).jpg"
+        ],
+        "src": "DaeguLibrary/IMG/setting_up_subdivision_modelling (1).jpg",
+        "id": "subdivision-modelling",
+        "alt": "Four screen grabs of Rhino in sequence: a dense scanned branch mesh, a reduced mesh, the mesh beside a simple box template, and the branch rebuilt as coarse green control polygons.",
+        "caption": "Setting up subdivision modelling, step by step"
+      },
+      {
+        "src": "DaeguLibrary/IMG/inside.jpg",
+        "id": "inside",
+        "alt": "Rendered interior: a pale, curved hall with panelled walls and ceiling, people standing and seated at tables.",
+        "caption": "Inside: the rendered interior"
+      },
+      {
+        "src": "DaeguLibrary/IMG/outside.jpg",
+        "id": "outside",
+        "alt": "Rendered exterior: an orange, branching, lobed building with a round window, people gathered on a plaza under autumn trees.",
+        "caption": "Outside: the rendered building"
+      },
+      {
+        "src": "DaeguLibrary/IMG/section.svg",
+        "id": "section",
+        "alt": "Line drawing of a section through the building, its organic shell drawn as a fine mesh above a flat base.",
+        "caption": "Section through the building"
+      }
     ]
   }
 }
