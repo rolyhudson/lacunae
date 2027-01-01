@@ -10,6 +10,7 @@
 //          SVGs are copied as they are (line drawings stay crisp); animated GIFs become still WebP
 //          (first frame) and are flagged `animated` so the page can offer a pause/click-to-play later.
 //          src/content/images.json              manifest (dimensions, alt, caption, kB); committed
+// An SVG entry may set `invert: true` for a light-on-dark copy of a black line drawing.
 // A list entry may instead give `compose: [src, ...]` (with an explicit id): the sources are tiled 2 columns wide
 //          into one image (for step-by-step screen grabs that read better as a single figure). Always rebuilt.
 // Read-only on the archive. public/img/ is gitignored until the 5.4 imagery review clears client images.
@@ -42,6 +43,13 @@ try {
   manifest = JSON.parse(await readFile(manifestPath, 'utf8')).pages ?? {}
 } catch {
   /* first run */
+}
+
+// `invert: true` on an SVG entry: a light-on-dark copy of a black line drawing. Every #rrggbb colour is flipped channel by
+// channel (black -> white, greys keep their order), unpainted shapes are painted white, and the ink colour goes behind it.
+const invertSvg = (text) => {
+  const flipped = text.replace(/#([0-9a-f]{6})\b/gi, (_, h) => '#' + [0, 2, 4].map((i) => (255 - parseInt(h.slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join(''))
+  return flipped.replace(/<svg\b([^>]*)>/, (_, attrs) => `<svg${attrs} fill="#ffffff"><rect width="100%" height="100%" fill="#0a0a0a"/>`)
 }
 
 const errors = []
@@ -95,7 +103,8 @@ for (const [slug, list] of Object.entries(curation.pages)) {
       e = { ...prev, alt: img.alt, caption: img.caption ?? null }
       skipped++
     } else if (isSvg) {
-      await copyFile(from, join(outDir, fullName))
+      if (img.invert) await writeFile(join(outDir, fullName), invertSvg(await readFile(from, 'utf8')))
+      else await copyFile(from, join(outDir, fullName))
       const kb = Math.round((await stat(join(outDir, fullName))).size / 1024)
       if (kb > SVG_WARN_KB) console.warn(`  ! ${slug}/${fullName} is ${kb} KB; consider rasterising or simplifying`)
       const meta = await sharp(from).metadata() // SVG intrinsic size

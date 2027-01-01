@@ -521,8 +521,9 @@
       {
         "src": "DaeguLibrary/IMG/section.svg",
         "id": "section",
-        "alt": "Line drawing of a section through the building, its organic shell drawn as a fine mesh above a flat base.",
-        "caption": "Section through the building"
+        "alt": "Light line drawing on a dark ground: a section through the building, its organic shell drawn as a fine mesh above a flat base.",
+        "caption": "Section through the building",
+        "invert": true
       }
     ]
   }
