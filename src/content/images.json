@@ -692,6 +692,107 @@
         "caption": "The same idea as a Revit plugin",
         "animated": false
       }
+    ],
+    "racetrack-design-tool": [
+      {
+        "id": "crash-trajectories",
+        "file": "crash-trajectories.svg",
+        "w": 1343,
+        "h": 518,
+        "thumb": null,
+        "kb": 334,
+        "alt": "A circuit outline in black with a red racing line, and fans of blue lines leaving the track at each corner; an inset enlarges one corner where the fan spreads across the outside.",
+        "caption": "Every way a car could leave the track, at every corner",
+        "animated": false
+      },
+      {
+        "id": "workflow",
+        "file": "workflow.svg",
+        "w": 2304,
+        "h": 644,
+        "thumb": null,
+        "kb": 16,
+        "alt": "Four boxes in a loop: track design, simulation, parametric safety analysis and result interpretation, with inputs such as racing line and telemetry and outputs such as crash trajectories and FIA approval.",
+        "caption": "The design loop, with the simulator inside it",
+        "animated": false
+      },
+      {
+        "id": "one-point",
+        "file": "one-point.svg",
+        "w": 2050,
+        "h": 991,
+        "thumb": null,
+        "kb": 7,
+        "alt": "A curved track edge with a blue line leaving it from point p1, crossing the edge at p2 and running through a grey gravel bed between p3 and p4.",
+        "caption": "One exit point: off the track, into the gravel",
+        "animated": false
+      },
+      {
+        "id": "stop-curves",
+        "file": "stop-curves.svg",
+        "w": 557,
+        "h": 254,
+        "thumb": null,
+        "kb": 26,
+        "alt": "A graph of distance against speed with two curves, one for asphalt and one for gravel, and numbered points marking where the car leaves the track, hits the gravel and leaves it.",
+        "caption": "Stopping distance on asphalt and on gravel",
+        "animated": false
+      },
+      {
+        "id": "algorithm",
+        "file": "algorithm.svg",
+        "w": 1401,
+        "h": 920,
+        "thumb": null,
+        "kb": 9,
+        "alt": "A flowchart of the stopping-distance algorithm: find the exit point, work out the stop distance, then test whether the car leaves the track, enters gravel or leaves it, and look up speeds on the deceleration curves.",
+        "caption": "The algorithm, step by step",
+        "animated": false
+      },
+      {
+        "id": "result-detail",
+        "file": "result-detail.svg",
+        "w": 2020,
+        "h": 980,
+        "thumb": null,
+        "kb": 12,
+        "alt": "A corner with blue trajectory lines crossing a grey gravel bed; a point on the racing line and a queried point 108 m away are marked, with a note giving the speed there.",
+        "caption": "Ask for the speed at any point: here, 108 m from the track",
+        "animated": false
+      },
+      {
+        "id": "velocity-query",
+        "file": "velocity-query.svg",
+        "w": 2304,
+        "h": 816,
+        "thumb": null,
+        "kb": 29,
+        "alt": "Trajectory lines fanning from a corner in two directions, with a note that the speed 60 m from the exit point is 166.24 kph.",
+        "caption": "The same question at 60 m from the exit point",
+        "animated": false
+      },
+      {
+        "id": "speed-profile",
+        "file": "speed-profile.svg",
+        "w": 2304,
+        "h": 600,
+        "thumb": null,
+        "kb": 33,
+        "alt": "A green line graph of speed against distance around the lap, rising on the straights and dropping sharply at each braking zone.",
+        "caption": "Speed around the lap",
+        "animated": false
+      },
+      {
+        "id": "vertical-curvature",
+        "file": "vertical-curvature.svg",
+        "w": 2304,
+        "h": 920,
+        "thumb": null,
+        "kb": 38,
+        "alt": "Four lines over the lap: velocity in red, vertical profile in blue, permitted curvature in green and proposed curvature in pink, which spikes above the permitted line at several corners.",
+        "caption": "Velocity, vertical profile and curvature, side by side",
+        "animated": false
+      }
     ]
   }
 }
