@@ -60,7 +60,10 @@ export interface PageCopy {
 export const PAGE_COPY: Record<string, PageCopy> = {
   'lansdowne-road': {
     // David Hines took the site and factory photographs and gave permission to use all of them (Roly 2027-01-01).
-    credits: [{ name: 'David Hines', role: 'Site and factory photographs, used with permission' }],
+    credits: [
+      { name: 'Populous', role: 'Work done for Populous' },
+      { name: 'David Hines', role: 'Site and factory photographs, used with permission' },
+    ],
     heading: 'One model, from first sketch to factory floor',
     lede: 'A shared parametric model of the stadium\u2019s skin: the datum that structure and cladding were designed to, and the source of the data the contractors built from.',
     body: [
@@ -109,7 +112,15 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       { title: 'New metrics for view quality in spectator seating facilities in sports venues', venue: 'Hudson, Westlake \u00b7 Pan Stadia Journal, 2013', pub: 'new-metrics-for-view-quality-in-2013' },
     ],
   },
+  'racetrack-design-tool': {
+    credits: [
+      { name: 'Populous', role: 'Work done for Populous' },
+    ],
+  },
   seatview: {
+    credits: [
+      { name: 'Populous', role: 'Work done for Populous' },
+    ],
     // No lede: the consequence line is the lede. Images and set approved by Roly 2026-12-31; stadiumView was taken by Mike Westlake, used with permission (Roly 2027-01-01).
     body: ['Developed with Mike Westlake, co-author of the method, who also took the photograph of the view from the stand.'],
     papers: [
@@ -117,6 +128,9 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     ],
   },
   'stadium-tools': {
+    credits: [
+      { name: 'Populous', role: 'Work done for Populous' },
+    ],
     // No lede: the consequence line is the lede. Set, images and thesis hosting approved by Roly 2026-12-31.
     // Voucher and Dalhousie sentence dropped by Roly; stadiumcomp left out (not his).
     body: [
@@ -137,6 +151,7 @@ export const PAGE_COPY: Record<string, PageCopy> = {
   },
   // Approved consequence headings (round 2d, 2026-12-22). Their interactive heroes arrive with 4.4 and 4.5a.
   'hotel-columns': {
+    credits: [{ name: 'Passage Projects', role: 'Project team' }],
     // Model-led, on the Lansdowne Road stage (Roly 2027-01-01). No lede: the consequence line is the lede. Body line paraphrases the legacy description, for the 5.4 pass. The mesh is drawn as its face edges.
     body: ['Cast-in-place formwork for a hotel lobby in South-East Asia. A 2D Penrose tiling was mapped onto a structurally form-found surface, and a recursive subdivision split any panel that strayed too far from it.'],
     model: {
@@ -167,12 +182,17 @@ export const PAGE_COPY: Record<string, PageCopy> = {
   },
   'singapore-domes': {
     // No lede: the consequence line is the lede. Credit, chapter and image set approved by Roly 2027-01-01; names as used at the time (Cool Dry, Cool Moist).
-    credits: [{ name: 'Chris Williams', role: 'Geometric basis: the single-equation form \u00b7 supervisor, University of Bath' }],
+    credits: [
+      { name: 'Wilkinson Eyre', role: 'Architects' },
+      { name: 'Atelier One', role: 'Structural engineers' },
+      { name: 'Chris Williams', role: 'Geometric basis: the single-equation form \u00b7 supervisor, University of Bath' },
+    ],
     papers: [
       { title: 'Distributed intelligence or a simple coherent mental model', venue: 'Williams, Hudson \u00b7 Distributed Intelligence in Design, 2011', pub: 'distributed-intelligence-or-a-simple-coherent-2011' },
     ],
   },
   sg50: {
+    credits: [{ name: 'Passage Projects', role: 'Project team' }],
     heading: 'Ten steps to a pavilion that can be built',
     // The sketch's lede (approved 2026-12-22), for the 5.4 pass like the rest of this copy.
     lede: 'Rationalising the geometry of Singapore\u2019s 50th anniversary pavilion. Each step is a dated export from the working model, 4 May to 18 June 2015.',

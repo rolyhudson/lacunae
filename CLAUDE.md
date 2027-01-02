@@ -35,6 +35,7 @@ Static portfolio site for the Lacunae applied-research body of work. Read `PLAN.
 - All external links checked live; Sketchfab/YouTube use the click-to-load `Embed`.
 - Downloads (PDFs) listed with permission status noted.
 - Client names/imagery reviewed (see `CLAUDE.local.md`).
+- Team section checked with Roly: who was on the project and which company the work was done for (see the standing check in `TRACKER.md`).
 - Lighthouse: Perf >= 90, A11y >= 95 on the page; works at 375 px width; respects `prefers-reduced-motion`.
 - `TRACKER.md` row marked done.
 
