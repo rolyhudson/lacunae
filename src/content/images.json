@@ -1163,6 +1163,143 @@
         "caption": "Section through the building",
         "animated": false
       }
+    ],
+    "sheet-metal-facades": [
+      {
+        "id": "completed-facade",
+        "file": "completed-facade.webp",
+        "w": 1123,
+        "h": 505,
+        "thumb": {
+          "file": "completed-facade.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 66,
+        "alt": "Folded, pale perforated metal panels tilt in bands across a tower facade against a deep blue sky.",
+        "caption": "The finished facade",
+        "animated": false
+      },
+      {
+        "id": "completed-tower",
+        "file": "completed-tower.webp",
+        "w": 1200,
+        "h": 1600,
+        "thumb": {
+          "file": "completed-tower.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 266,
+        "alt": "Looking up the corner of the finished tower: angled grey panels in horizontal bands, a blue sky above.",
+        "caption": "Looking up the finished tower",
+        "animated": false
+      },
+      {
+        "id": "render",
+        "file": "render.webp",
+        "w": 1073,
+        "h": 1451,
+        "thumb": {
+          "file": "render.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 143,
+        "alt": "Rendering of the tower at street level: a glazed ground floor lit from within and horizontal bands of panels above.",
+        "caption": "The architects’ rendering",
+        "animated": false
+      },
+      {
+        "id": "elements",
+        "file": "elements.webp",
+        "w": 919,
+        "h": 333,
+        "thumb": {
+          "file": "elements.thumb.webp",
+          "w": 480,
+          "h": 333
+        },
+        "kb": 44,
+        "alt": "Four diagrams of the same office tower. The existing building is 4500 square metres; then 392 supports, 182 frames and 1600 final panels, each stage drawn on the tower.",
+        "caption": "From the existing building to 1600 panels",
+        "animated": false
+      },
+      {
+        "id": "panel-patterns",
+        "file": "panel-patterns.webp",
+        "w": 1600,
+        "h": 576,
+        "thumb": {
+          "file": "panel-patterns.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 95,
+        "alt": "A row of tall and square panel outlines laid flat, each filled with a different red perforation pattern on grey.",
+        "caption": "Panels laid flat, each with its own perforation",
+        "animated": false
+      },
+      {
+        "id": "component-drawing",
+        "file": "component-drawing.webp",
+        "w": 1114,
+        "h": 1223,
+        "thumb": {
+          "file": "component-drawing.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 72,
+        "alt": "A fabrication drawing of one panel: exploded views of the frame and the folded skin, with dimensions.",
+        "caption": "One panel as a fabrication drawing",
+        "animated": false
+      },
+      {
+        "id": "manufacture",
+        "file": "manufacture.webp",
+        "w": 1057,
+        "h": 884,
+        "thumb": {
+          "file": "manufacture.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 197,
+        "alt": "A tall perforated metal panel stands in a workshop among racks of frames and sheets.",
+        "caption": "A panel in the workshop",
+        "animated": false
+      },
+      {
+        "id": "installation",
+        "file": "installation.webp",
+        "w": 812,
+        "h": 457,
+        "thumb": {
+          "file": "installation.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 100,
+        "alt": "A worker on ropes fixes panels to the side of a concrete building; the folded panels cover one bay.",
+        "caption": "Installation on site",
+        "animated": false
+      },
+      {
+        "id": "class-diagram",
+        "file": "class-diagram.webp",
+        "w": 1600,
+        "h": 977,
+        "thumb": {
+          "file": "class-diagram.thumb.webp",
+          "w": 480,
+          "h": 360
+        },
+        "kb": 58,
+        "alt": "A software class diagram. A pink area marks the implemented classes: Elevation, Band, Panel, Perforation and their parameters; a grey area below marks the prototype, including the Inventor controller.",
+        "caption": "The software that drove the model",
+        "animated": false
+      }
     ]
   }
 }

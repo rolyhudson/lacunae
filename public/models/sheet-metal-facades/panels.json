@@ -1,0 +1,36 @@
+{
+  "format": "lacunae-lines/1",
+  "source": "linedata36.js",
+  "units": "m",
+  "up": "y",
+  "vertices": 259889,
+  "segments": 260696,
+  "index": "uint32",
+  "indexOffset": 1559336,
+  "min": [
+    -0.093,
+    -2.511,
+    -6.444
+  ],
+  "max": [
+    0.093,
+    2.511,
+    6.444
+  ],
+  "radius": 6.917,
+  "precisionMm": 0.1,
+  "bytes": 3644904,
+  "view": {
+    "azimuth": 25,
+    "elevation": 8,
+    "fov": 35,
+    "aspect": 1.7777777777777777,
+    "fit": 0.522,
+    "target": [
+      -1.17,
+      -1.58,
+      0.81
+    ]
+  },
+  "poster": "panels.poster.webp"
+}

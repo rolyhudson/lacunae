@@ -2,7 +2,7 @@
 // or a three.js JSON mesh, drawn as its face edges,
 // Z-up CAD millimetres) into a compact binary plus a small JSON header for src/viewer.
 //
-//   LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name> [--up-y]
+//   LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name> [--up-y] [--metres]
 //
 // Reads from LACUNAE_SRC (never modified). Writes <out-dir>/<name>.bin and <name>.json.
 // Output is Y-up metres centred on the model's bounding box: (x, z, -y) / 1000.
@@ -15,10 +15,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
 const [file, outDir, name, ...flags] = process.argv.slice(2)
+const metres = flags.includes('--metres') // source units are metres, not millimetres (SQ_85 36-panel model)
 const upY = flags.includes('--up-y') // the source is already Y-up (Hotel Columns); default is Z-up CAD
 const SRC = process.env.LACUNAE_SRC
 if (!SRC || !file || !outDir || !name) {
-  console.error('Usage: LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name> [--up-y]')
+  console.error('Usage: LACUNAE_SRC=<archive> node scripts/convert-3d.mjs "<project>/<file>.js" <out-dir> <name> [--up-y] [--metres]')
   process.exit(1)
 }
 
@@ -52,7 +53,7 @@ if (/^\s*\{/.test(text)) {
   if (!m) throw new Error(`no coords array in ${file}`)
   raw = m[1].split(',').map(Number).filter(Number.isFinite)
 }
-const nums = raw.slice(0, raw.length - (raw.length % 6)) // whole segments only
+const nums = raw.slice(0, raw.length - (raw.length % 6)).map((v) => (metres ? v * 1000 : v)) // whole segments only, in mm
 
 // Weld vertices at 1 mm, in source units (mm), before any transform.
 const keyOf = (i) => `${Math.round(nums[i])},${Math.round(nums[i + 1])},${Math.round(nums[i + 2])}`

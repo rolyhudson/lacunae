@@ -109,7 +109,7 @@ export default function ProjectPage() {
             poster={copy.model.poster}
             name={`sq-${p.slug}`}
             label={copy.model.label}
-            caption={copy.model.header.format === 'lacunae-steps/1' ? undefined : <Nums>{`${copy.model.caption}: ${copy.model.header.segments} lines, about ${Math.round(w)} \u00d7 ${Math.round(d)} m in plan. Converted from the original model data.`}</Nums>}
+            caption={copy.model.header.format === 'lacunae-steps/1' ? undefined : <Nums>{`${copy.model.caption}: ${copy.model.header.segments} lines, about ${copy.model.extent ?? `${Math.round(w)} \u00d7 ${Math.round(d)} m in plan`}. Converted from the original model data.`}</Nums>}
           />
         </div>
       ) : null}

@@ -527,6 +527,62 @@
         "caption": "Section through the building",
         "simplify": true
       }
+    ],
+    "sheet-metal-facades": [
+      {
+        "src": "SQ_85/IMG/completed3.JPG",
+        "id": "completed-facade",
+        "alt": "Folded, pale perforated metal panels tilt in bands across a tower facade against a deep blue sky.",
+        "caption": "The finished facade"
+      },
+      {
+        "src": "SQ_85/IMG/completed4.jpg",
+        "id": "completed-tower",
+        "alt": "Looking up the corner of the finished tower: angled grey panels in horizontal bands, a blue sky above.",
+        "caption": "Looking up the finished tower"
+      },
+      {
+        "src": "SQ_85/IMG/Render.jpg",
+        "id": "render",
+        "alt": "Rendering of the tower at street level: a glazed ground floor lit from within and horizontal bands of panels above.",
+        "caption": "The architects’ rendering"
+      },
+      {
+        "src": "SQ_85/IMG/elements_Image_by_Frontis.jpg",
+        "id": "elements",
+        "alt": "Four diagrams of the same office tower. The existing building is 4500 square metres; then 392 supports, 182 frames and 1600 final panels, each stage drawn on the tower.",
+        "caption": "From the existing building to 1600 panels"
+      },
+      {
+        "src": "SQ_85/IMG/panelPatterns.jpg",
+        "id": "panel-patterns",
+        "alt": "A row of tall and square panel outlines laid flat, each filled with a different red perforation pattern on grey.",
+        "caption": "Panels laid flat, each with its own perforation"
+      },
+      {
+        "src": "SQ_85/IMG/Component Drawing_Image_by_Frontis.jpg",
+        "id": "component-drawing",
+        "alt": "A fabrication drawing of one panel: exploded views of the frame and the folded skin, with dimensions.",
+        "caption": "One panel as a fabrication drawing"
+      },
+      {
+        "src": "SQ_85/IMG/Manufacture_Image_by_Frontis.jpg",
+        "id": "manufacture",
+        "alt": "A tall perforated metal panel stands in a workshop among racks of frames and sheets.",
+        "caption": "A panel in the workshop"
+      },
+      {
+        "src": "SQ_85/IMG/Installation_Image_by_Frontis.jpg",
+        "id": "installation",
+        "alt": "A worker on ropes fixes panels to the side of a concrete building; the folded panels cover one bay.",
+        "caption": "Installation on site"
+      },
+      {
+        "src": "SQ_85/IMG/SQ85 Class Diagram.jpg",
+        "id": "class-diagram",
+        "alt": "A software class diagram. A pink area marks the implemented classes: Elevation, Band, Panel, Perforation and their parameters; a grey area below marks the prototype, including the Inventor controller.",
+        "caption": "The software that drove the model"
+      }
     ]
   }
 }

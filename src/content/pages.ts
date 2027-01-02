@@ -19,6 +19,9 @@ import lansdownePoster from '../../public/models/lansdowne-road/panels.poster.we
 import columnsHeader from '../../public/models/hotel-columns/panels.json'
 import columnsBin from '../../public/models/hotel-columns/panels.bin?url'
 import columnsPoster from '../../public/models/hotel-columns/panels.poster.webp?url'
+import sheetHeader from '../../public/models/sheet-metal-facades/panels.json'
+import sheetBin from '../../public/models/sheet-metal-facades/panels.bin?url'
+import sheetPoster from '../../public/models/sheet-metal-facades/panels.poster.webp?url'
 
 export interface PageModel {
   /** a line model, or the step model (SG50, 4.4): then the page shows the step panel instead of a caption */
@@ -30,6 +33,8 @@ export interface PageModel {
   label: string
   /** the caption's sentence after the counts */
   caption: string
+  /** replaces the caption's "about W \u00d7 D m in plan" where plan is the wrong view (a facade strip: 0 \u00d7 13 m) */
+  extent?: string
 }
 
 export interface PagePaper {
@@ -164,6 +169,30 @@ export const PAGE_COPY: Record<string, PageCopy> = {
       label: 'Wire drawing of three columns at eye level, each narrow at its base and flaring towards the top, drawn as a mesh of thin triangles.',
       caption: 'The column surfaces, as the triangles that became formwork',
     },
+  },
+  'sheet-metal-facades': {
+    // No lede: the consequence line is the lede. Image set, credits and films cleared by Roly 2027-01-02: the images are credited to Frontis3d and icono urbano and used with permission; completed*, the class diagram and the models are Roly's. Body is for the 5.4 pass.
+    credits: [
+      { name: 'Frontis3d', role: 'Work done for Frontis3d' },
+      { name: 'icono urbano', role: 'Architects', href: 'https://iconourbano.com/' },
+    ],
+    body: [
+      'A folded, perforated metal facade for an office tower in Bogot\u00e1: 392 supports, 182 frames and 1600 panels over an existing 4500 m\u00b2 building. The panels come in six types, but every one has its own perforation pattern.',
+      'Rhino and Grasshopper held the geometry. Autodesk Inventor, driven from code, folded and unfolded each sheet. Inventor cannot cut up to 300 perforations in one panel as solids, so they travel as 2D circles in the DXF of the flat pattern. The Grasshopper plugins behind this, for Inventor or SolidWorks, were written for Frontis3d and tested on this facade.',
+      'Images by Frontis3d and icono urbano, used with permission.',
+    ],
+    model: {
+      header: sheetHeader as LinesHeader,
+      bin: sheetBin,
+      poster: sheetPoster,
+      label: 'Line drawing of a tall facade strip, thirty-six panels in a frame: each panel is filled with small perforations, thick at one end of the strip and thin at the other.',
+      caption: '36 panels from the model, every perforation drawn',
+      extent: '13 m wide and 5 m high',
+    },
+    embeds: [
+      { kind: 'youtube', id: '4Bp6rBlAq2E', title: 'Sheet metal tools, film 1' },
+      { kind: 'youtube', id: 'dEQfqlzC3oc', title: 'Sheet metal tools, film 2' },
+    ],
   },
   'daegu-library': {
     // Credit line added in the 5.4 pass (Roly 2027-01-01): names from the legacy page; roles for Schaefer and Burnay are not known, so both read "Competition team".
