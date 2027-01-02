@@ -62,6 +62,9 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     // David Hines took the site and factory photographs and gave permission to use all of them (Roly 2027-01-01).
     credits: [
       { name: 'Populous', role: 'Work done for Populous' },
+      { name: 'Buro Happold', role: 'Project team', href: 'http://www.burohappold.com/' },
+      { name: 'William Cox', role: 'Roof contractor' },
+      { name: 'CLAD Engineering', role: 'Roof cladding sub-contractor', href: 'http://www.clad.ch/' },
       { name: 'David Hines', role: 'Site and factory photographs, used with permission' },
     ],
     heading: 'One model, from first sketch to factory floor',
